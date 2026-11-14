@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>מסכמים ישיבה ומתקדמים לביצוע | נתיב</title>
+    <meta name="description" content="יחידת למידה קצרה למנהלים על בחירת ערוץ תקשורת, היערכות לישיבה וסיכום החלטות ומשימות לביצוע.">
+    <meta name="author" content="נופר ואופיר – קורס תכנות 3">
+    <meta name="theme-color" content="#111820">
+
+    <!-- Bootstrap 5.3.2 RTL (local copy from course materials) -->
+    <link rel="stylesheet" href="assets/vendor/bootstrap/bootstrap.rtl.min.css">
+    <!-- Site styles -->
+    <link rel="stylesheet" href="css/styles.css">
+
+    <!-- Bootstrap JS (navbar collapse) + site logic -->
+    <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+
+<!-- Skip link for keyboard and screen-reader users -->
+<a class="skip-link" href="#main">דלגו לתוכן הראשי</a>
+
+<!-- ===== Header & main navigation ===== -->
+<header id="top" class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="ניווט ראשי ביחידת הלמידה">
+        <div class="container">
+            <!-- Brand: typographic logo + path mark -->
+            <a class="navbar-brand brand" href="#intro">
+                <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                    <path d="M4 24 C 12 24, 12 8, 22 8 L 28 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                    <path d="M23 3 L 28 8 L 23 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="brand-name">נתיב</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="פתיחת תפריט הניווט">
+                <span class="toggler-bar" aria-hidden="true"></span>
+                <span class="toggler-bar" aria-hidden="true"></span>
+                <span class="toggler-bar" aria-hidden="true"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#meeting-or-email">ישיבה או מייל?</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#prepare">מגיעים מוכנים</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#decisions">יוצאים עם החלטות</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-cta" href="#assessment">בדיקת יישום</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="main" tabindex="-1">
+
+    <!-- ===== Section 1: Intro ===== -->
+    <section id="intro" class="section section-dark intro" aria-labelledby="intro-title">
+        <div class="container">
+            <div class="row align-items-center gx-4 gy-5">
+                <div class="col-lg-6">
+                    <p class="eyebrow">יחידת למידה למנהלים · כ-10 דקות</p>
+                    <h1 id="intro-title" class="display-title">מסכמים ישיבה<br>ומתקדמים <span class="accent">לביצוע</span></h1>
+                    <p class="lead-text">ישיבה טובה לא נמדדת בזמן שישבנו יחד, אלא במה שהצלחנו לקדם.</p>
+
+                    <p>מכירים את זה? קובעים ישיבה כדי לקדם נושא, מדברים על הרבה דברים, ובסוף לא לגמרי ברור מה הוחלט ומי אמור לעשות מה.</p>
+                    <p>ישיבות הן כלי חשוב לעבודה משותפת, אבל לא כל נושא דורש ישיבה. וגם כשכבר נפגשים, חשוב להגיע מוכנים ולצאת עם החלטות ומשימות ברורות.</p>
+
+                    <p class="mb-2">ביחידה הקצרה הזו נעבור על שלושה דברים שיעזרו להפוך ישיבות לממוקדות ומקדמות יותר:</p>
+                    <ol class="intro-steps">
+                        <li>לבחור נכון מתי לקיים ישיבה ומתי אפשר להסתפק במייל או בערוץ אחר.</li>
+                        <li>להגיע לישיבה עם מטרה והיערכות מתאימה.</li>
+                        <li>לסיים את הישיבה עם החלטות, אחריות ומועד לביצוע.</li>
+                    </ol>
+
+                    <a class="btn btn-lime btn-lg mt-3" href="#meeting-or-email">מתחילים</a>
+                </div>
+
+                <div class="col-lg-6">
+                    <!-- Image placeholder: replace with assets/images/hero-meeting.jpg (see docs/image-prompts.md) -->
+                    <figure class="media-frame ratio ratio-16x9 mb-0">
+                        <div class="img-placeholder" role="img" aria-label="צוות קטן בישיבה ממוקדת, מנהלת מצביעה על רשימה קצרה על הלוח">
+                            <span>תמונה 1 · ישיבת צוות ממוקדת</span>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Section 2: Meeting or email (built in part 2) ===== -->
+    <section id="meeting-or-email" class="section section-light" aria-labelledby="meeting-title">
+        <div class="container">
+            <p class="eyebrow">שלב 1 מתוך 3</p>
+            <h2 id="meeting-title" class="section-title">לא כל דבר צריך ישיבה</h2>
+            <p class="build-note">[מקטע בבנייה – חלק 2]</p>
+        </div>
+    </section>
+
+    <!-- ===== Section 3: Prepare (built in part 3) ===== -->
+    <section id="prepare" class="section section-dark" aria-labelledby="prepare-title">
+        <div class="container">
+            <p class="eyebrow">שלב 2 מתוך 3</p>
+            <h2 id="prepare-title" class="section-title">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
+            <p class="build-note">[מקטע בבנייה – חלק 3]</p>
+        </div>
+    </section>
+
+    <!-- ===== Section 4: Decisions (built in part 4) ===== -->
+    <section id="decisions" class="section section-light" aria-labelledby="decisions-title">
+        <div class="container">
+            <p class="eyebrow">שלב 3 מתוך 3</p>
+            <h2 id="decisions-title" class="section-title">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
+            <p class="build-note">[מקטע בבנייה – חלק 4]</p>
+        </div>
+    </section>
+
+    <!-- ===== Section 5: Assessment (built in part 5) ===== -->
+    <section id="assessment" class="section section-dark" aria-labelledby="assessment-title">
+        <div class="container">
+            <p class="eyebrow">בדיקת יישום</p>
+            <h2 id="assessment-title" class="section-title">האם אפשר להתקדם לביצוע?</h2>
+            <p class="build-note">[מקטע בבנייה – חלק 5]</p>
+        </div>
+    </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+            <div class="col-md-5">
+                <a class="brand brand-footer" href="#top">
+                    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                        <path d="M4 24 C 12 24, 12 8, 22 8 L 28 8" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M23 3 L 28 8 L 23 13" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="brand-name">נתיב</span>
+                </a>
+                <p class="footer-title">מסכמים ישיבה ומתקדמים לביצוע · יחידת למידה למנהלים ולמנהלות</p>
+                <p class="footer-meta">פותח על ידי נופר ואופיר · קורס תכנות 3 · 2026</p>
+            </div>
+
+            <div class="col-md-3">
+                <h2 class="footer-heading">חלקי היחידה</h2>
+                <ul class="footer-links">
+                    <li><a href="#meeting-or-email">ישיבה או מייל?</a></li>
+                    <li><a href="#prepare">מגיעים מוכנים</a></li>
+                    <li><a href="#decisions">יוצאים עם החלטות</a></li>
+                    <li><a href="#assessment">בדיקת יישום</a></li>
+                </ul>
+            </div>
+
+            <div class="col-md-4">
+                <h2 class="footer-heading">קרדיטים</h2>
+                <p class="footer-credits">Bootstrap (MIT) · Bootstrap Icons (MIT) · גופן Heebo (SIL OFL) · התמונות נוצרו באמצעות בינה מלאכותית (ChatGPT)</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
