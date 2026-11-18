@@ -365,8 +365,97 @@
     <section id="assessment" class="section section-dark" aria-labelledby="assessment-title">
         <div class="container">
             <p class="eyebrow">בדיקת יישום</p>
-            <h2 id="assessment-title" class="section-title">האם אפשר להתקדם לביצוע?</h2>
-            <p class="build-note">[מקטע בבנייה – חלק 5]</p>
+            <h2 id="assessment-title" class="section-title mb-3">האם אפשר להתקדם לביצוע?</h2>
+            <p class="muted-text mb-5">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה. קראו כל מקרה בעיון ובחרו או כתבו את התשובה המתאימה.</p>
+
+            <!-- Assessment form: custom validation in js/app.js (novalidate disables the browser's default bubbles) -->
+            <form id="assessmentForm" class="assessment-form" novalidate>
+
+                <!-- Error summary: shown only when the form is incomplete -->
+                <div class="error-summary" id="errorSummary" role="alert" tabindex="-1" hidden>
+                    <p class="error-summary-title" id="errorSummaryText"></p>
+                    <ul id="errorSummaryList"></ul>
+                </div>
+
+                <!-- Question 1: multiple choice (checkboxes) -->
+                <fieldset class="question-card" id="q1" aria-describedby="q1-error">
+                    <legend class="question-legend"><span class="q-num">שאלה 1</span> היערכות לישיבה</legend>
+                    <p class="question-text">מנהלת צוות מתכננת ישיבה בנושא עיכובים בפרויקט. אילו מהפעולות הבאות יעזרו לה להגיע מוכנה ולמקד את הישיבה? <strong>סמנו את כל האפשרויות המתאימות.</strong></p>
+                    <div class="options">
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-1" value="1"><label for="q1-1">להגדיר מה מטרת הישיבה ומה צריך לצאת ממנה.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-2" value="2"><label for="q1-2">להזמין את כל עובדי הארגון, כדי שאף אחד לא יפספס.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-3" value="3"><label for="q1-3">להכין אג'נדה מסודרת ולהעביר אותה למשתתפים מראש.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-4" value="4"><label for="q1-4">לבדוק מי באמת צריך להשתתף בדיון.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-5" value="5"><label for="q1-5">להחליט מראש שאין צורך לתעד החלטות, כי כולם יזכרו אותן.</label></div>
+                    </div>
+                    <p class="field-error" id="q1-error" hidden></p>
+                    <div class="question-feedback" id="q1-feedback" aria-live="polite"></div>
+                </fieldset>
+
+                <!-- Question 2: single choice (radio) -->
+                <fieldset class="question-card" id="q2" aria-describedby="q2-error">
+                    <legend class="question-legend"><span class="q-num">שאלה 2</span> מזהים החלטה בתוך שיחה</legend>
+                    <p class="question-text">קראו את השיחה ובחרו איזו אמירה מבטאת את ההחלטה שהתקבלה.</p>
+                    <div class="dialogue dialogue-dark mb-4" aria-label="השיחה">
+                        <p class="line"><span class="speaker">נועה</span>"אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות."</p>
+                        <p class="line"><span class="speaker">רון</span>"אולי נרכז את כל הפניות בקובץ אחד."</p>
+                        <p class="line"><span class="speaker">יעל</span>"אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר."</p>
+                        <p class="line"><span class="speaker">נועה</span>"נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון."</p>
+                    </div>
+                    <div class="options">
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">"אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות."</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">"אולי נרכז את כל הפניות בקובץ אחד."</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">"אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר."</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">"נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון."</label></div>
+                    </div>
+                    <p class="field-error" id="q2-error" hidden></p>
+                    <div class="question-feedback" id="q2-feedback" aria-live="polite"></div>
+                </fieldset>
+
+                <!-- Question 3: multiple choice + optional short text field -->
+                <fieldset class="question-card" id="q3" aria-describedby="q3-error">
+                    <legend class="question-legend"><span class="q-num">שאלה 3</span> מה חסר בסיכום?</legend>
+                    <p class="question-text">קראו את סיכום הישיבה וחשבו איזה מידע עדיין חסר כדי שאפשר יהיה להתקדם לביצוע.</p>
+                    <blockquote class="summary-quote">"סוכם לשפר את תהליך קליטת העובדים החדשים. יש להכין מסמך מעודכן ולהעביר אותו לגורמים הרלוונטיים."</blockquote>
+                    <p class="question-text"><strong>מה חסר בסיכום? סמנו את כל האפשרויות המתאימות.</strong></p>
+                    <div class="options">
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-1" value="1"><label for="q3-1">מה בדיוק צריך לכלול במסמך המעודכן או מה נדרש לשנות בו.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-2" value="2"><label for="q3-2">מי אחראי להכין את המסמך.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-3" value="3"><label for="q3-3">עד מתי צריך להכין ולהעביר את המסמך.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-4" value="4"><label for="q3-4">שם הישיבה שבה התקבלה ההחלטה.</label></div>
+                    </div>
+                    <p class="field-error" id="q3-error" hidden></p>
+
+                    <!-- Optional reflective text: if filled, at least 10 characters -->
+                    <div class="text-field">
+                        <label for="q3-text" class="text-label">נסחו במשפט אחד מה כדאי להוסיף לסיכום כדי שיהיה ברור כיצד להתקדם לביצוע. <span class="optional">(לא חובה)</span></label>
+                        <p class="text-hint" id="q3-text-hint">אפשר לכתוב למשל מה בדיוק צריך להכין, מי ייקח אחריות או עד מתי יש להשלים את המשימה. אין צורך לחזור על כל האפשרויות שסימנתם.</p>
+                        <textarea class="form-control" id="q3-text" name="q3-text" rows="2" maxlength="200" aria-describedby="q3-text-hint q3-text-error"></textarea>
+                        <p class="field-error" id="q3-text-error" hidden></p>
+                    </div>
+                    <div class="question-feedback" id="q3-feedback" aria-live="polite"></div>
+                </fieldset>
+
+                <button type="submit" class="btn btn-lime btn-lg">קבלת משוב</button>
+            </form>
+
+            <!-- Summary feedback screen: shown after a valid submission -->
+            <div class="summary-screen" id="assessmentSummary" hidden>
+                <h2 class="section-title" id="summary-title" tabindex="-1">סיימתם! כך אפשר להתקדם מכאן</h2>
+                <p class="muted-text">השלמתם את היחידה. התשובות שלכם משקפות עד כמה אתם מוכנים לבחור את הערוץ המתאים, להיערך לישיבה ולוודא שהדיון מסתיים בהחלטות שאפשר לבצע.</p>
+
+                <p class="summary-personal" id="summaryPersonal"></p>
+
+                <div class="row g-3 domain-cards" id="domainCards"></div>
+
+                <div class="consult-box">
+                    <h3 class="sub-title">תחומים להמשך הייעוץ</h3>
+                    <ul class="consult-list" id="consultList"></ul>
+                    <p class="mb-0">אפשר להביא את התחומים שכדאי לחזק לשיחת הייעוץ הבאה עם נתיב.</p>
+                </div>
+
+                <p class="closing-line">גם שינוי קטן – כמו שליחת אג'נדה מראש או הוספת אחראי ומועד לסיכום – יכול לעזור להפוך את הישיבה הבאה לממוקדת וברורה יותר.</p>
+            </div>
         </div>
     </section>
 
