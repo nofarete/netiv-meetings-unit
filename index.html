@@ -85,7 +85,7 @@
                     <ol class="intro-tools">
                         <li><span class="tool-num" aria-hidden="true">01</span><span><strong>לבחור ערוץ:</strong> מתי באמת צריך ישיבה, ומתי מייל מספיק.</span></li>
                         <li><span class="tool-num" aria-hidden="true">02</span><span><strong>להגיע מוכנים:</strong> מטרה, אג'נדה והאנשים הנכונים בחדר.</span></li>
-                        <li><span class="tool-num" aria-hidden="true">03</span><span><strong>לצאת עם ביצוע:</strong> החלטה, אחראי ומועד, לפני שקמים מהכיסא.</span></li>
+                        <li><span class="tool-num" aria-hidden="true">03</span><span><strong>לנהל ולסכם:</strong> להוביל את השיחה להחלטה, ולסכם לפני שקמים מהכיסא.</span></li>
                     </ol>
 
                     <!-- Bridge to the decision tool in step 1 -->
@@ -317,7 +317,7 @@
                                 <!-- Row 1: goal -->
                                 <li class="fix-row">
                                     <p class="fix-label">1 · מטרה</p>
-                                    <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>„נדבר על הרבעון הבא.”</p>
+                                    <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>”נדבר על הרבעון הבא.”</p>
                                     <div class="fix-after">
                                         <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה ברבעון הבא.</span></p>
                                     </div>
@@ -393,16 +393,15 @@
         </div>
     </section>
 
-    <!-- ===== Section 4: Run the discussion and summarize ===== -->
+    <!-- ===== Section 4: Run the meeting and summarize – 4 moments + "run the meeting" practice + summary ===== -->
     <section id="decisions" class="section section-light" aria-labelledby="decisions-title">
         <div class="container">
-            <p class="eyebrow">שלב 3 מתוך 3 · לנהל ולסכם</p>
-            <h2 id="decisions-title" class="section-title mb-4">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
-
-            <div class="row gx-4 gy-5 align-items-center">
-                <!-- Short opening: the manager's role in the discussion -->
+            <!-- Opening: eyebrow + title + one line next to image 3 (same layout as step 2) -->
+            <div class="row gx-4 gy-4 align-items-center">
                 <div class="col-lg-7">
-                    <p class="lead-text">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: להוביל את השיחה מרעיון להחלטה – ומהחלטה למשימה.</p>
+                    <p class="eyebrow">שלב 3 מתוך 3 · לנהל ולסכם</p>
+                    <h2 id="decisions-title" class="section-title mb-4">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
+                    <p class="lead-text mb-0">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: להוביל את השיחה מרעיון להחלטה – ומהחלטה למשימה.</p>
                 </div>
 
                 <!-- Image 3 (AI-generated with ChatGPT – see docs/image-prompts.md) -->
@@ -414,74 +413,123 @@
                 </div>
             </div>
 
-            <!-- The 4 moves that lead a discussion to a decision -->
-            <h3 class="sub-title mt-5" id="moves-title">ארבעה מהלכים שמובילים שיחה להחלטה</h3>
-            <ol class="moves" aria-labelledby="moves-title">
+            <!-- 1) The 4 moments: the signal (when) + the action (what) + what to say.
+                 The practice below uses the same order; JS reads the action name and the signal from these cards. -->
+            <h3 class="sub-title mt-5" id="moves-title">ארבעה רגעים בישיבה, ומה אומרים בכל אחד</h3>
+            <ol class="moves" id="moveCards" aria-labelledby="moves-title">
                 <li class="move-card">
+                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">השיחה זזה לנושא אחר</span></p>
                     <span class="move-num" aria-hidden="true">1</span>
-                    <h4 class="move-name">מיקוד</h4>
-                    <p class="move-what">שומרים על הנושא ועל המטרה.</p>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„בואו נחזור למה שאנחנו צריכים להחליט היום.”</p>
+                    <h4 class="move-name">מחזירים לנושא</h4>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”בואו נחזור למה שאנחנו צריכים להחליט היום.”</p>
                 </li>
                 <li class="move-card">
+                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">צד אחד מדבר, אחרים שותקים</span></p>
                     <span class="move-num" aria-hidden="true">2</span>
-                    <h4 class="move-name">הצפת עמדות</h4>
-                    <p class="move-what">שומעים את הדעות והמידע הרלוונטי.</p>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„מה עוד צריך לשמוע לפני שמחליטים?”</p>
+                    <h4 class="move-name">שומעים את כולם</h4>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”לפני שמחליטים: מה אתם חושבים? מה עוד צריך לשמוע?”</p>
                 </li>
                 <li class="move-card">
+                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">כולם מהנהנים, אבל אף אחד לא סיכם</span></p>
                     <span class="move-num" aria-hidden="true">3</span>
-                    <h4 class="move-name">גיבוש החלטה</h4>
-                    <p class="move-what">מזהים כיוון מוסכם ואומרים אותו בקול.</p>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„אז מה אנחנו מחליטים?”</p>
+                    <h4 class="move-name">אומרים את ההחלטה בקול</h4>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”אז מה אנחנו מחליטים? ... מסכימים?”</p>
                 </li>
                 <li class="move-card">
+                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">אנשים מתחילים לקום</span></p>
                     <span class="move-num" aria-hidden="true">4</span>
-                    <h4 class="move-name">סגירת ביצוע</h4>
-                    <p class="move-what">הופכים את ההחלטה למשימה, אחראי ומועד.</p>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„מי לוקח את זה, ועד מתי?”</p>
+                    <h4 class="move-name">סוגרים מי ועד מתי</h4>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”רגע לפני שקמים: מי לוקח את זה, ועד מתי?”</p>
                 </li>
             </ol>
+            <!-- When in the meeting each moment usually happens (desktop only, decorative – the signals say it in words) -->
+            <ol class="moves-track" aria-hidden="true">
+                <li>לאורך כל הישיבה</li>
+                <li>לפני שמחליטים</li>
+                <li>כשיש כיוון</li>
+                <li>בדקה האחרונה</li>
+            </ol>
 
-            <!-- Example: the 4 moves inside a real conversation (demonstration, not a quiz – see review-log) -->
-            <div class="moves-demo">
-                <p class="block-label is-example">דוגמה</p>
-                <h3 class="sub-title" id="demo-title">המהלכים בתוך שיחה</h3>
+            <!-- 2) Practice: "Run the meeting" – the same meeting from steps 1–2, 4 moments × 2 options
+                 (logic in js/app.js → meetingSteps + initMeetingPractice; same interaction as steps 1–2) -->
+            <div class="decision-tool" id="meetingTool" role="region" aria-labelledby="meeting-tool-title">
 
-                <div class="row gx-4 gy-4">
-                    <!-- Move buttons + explanation (logic in js/app.js → moveNotes) -->
-                    <div class="col-lg-5">
-                        <p class="demo-hint">לחצו על מהלך כדי לראות איפה הוא קורה בשיחה:</p>
-                        <div class="move-buttons" id="moveButtons" role="group" aria-labelledby="demo-title">
-                            <button type="button" class="btn move-btn" data-move="1" aria-pressed="false">1 · מיקוד</button>
-                            <button type="button" class="btn move-btn" data-move="2" aria-pressed="false">2 · הצפת עמדות</button>
-                            <button type="button" class="btn move-btn" data-move="3" aria-pressed="false">3 · גיבוש החלטה</button>
-                            <button type="button" class="btn move-btn" data-move="4" aria-pressed="false">4 · סגירת ביצוע</button>
+                <!-- Practice header: title + instructions -->
+                <div class="tool-head">
+                    <p class="eyebrow">עכשיו תורכם</p>
+                    <h3 id="meeting-tool-title" class="tool-title">נהלו את הישיבה</h3>
+                    <p class="tool-intro">זו הישיבה על חלוקת העבודה לרבעון, עם הזימון שתיקנתם. בכל רגע בחרו מה אתם אומרים.</p>
+                </div>
+
+                <!-- Progress: "moment X of 4" + four dots (dots are decorative, the text is read) -->
+                <div class="tool-progress">
+                    <p class="tool-progress-text" id="meetingProgressText">רגע 1 מתוך 4</p>
+                    <ol class="progress-dots" id="meetingDots" aria-hidden="true">
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ol>
+                </div>
+
+                <!-- The meeting: one conversation column. Each moment is in the HTML; JS adds "is-active" to the tool
+                     (hides moments not reached yet), moves the answer area (#meetingAsk) under the current moment,
+                     and adds the learner's line after a right choice. The page only moves down, like a chat. -->
+                <div class="meeting-room">
+                    <p class="meeting-room-title">ישיבה · חלוקת עבודה לרבעון · 60 דק' · 4 משתתפים</p>
+                    <div class="dialogue meeting-dialogue" id="meetingDialogue">
+                        <!-- Moment 1: the talk drifts -->
+                        <div class="moment" tabindex="-1">
+                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”ברבעון שעבר המערכת החדשה רק עיכבה אותנו. כל יום נתקענו איתה.”</span></p>
+                            <p class="line"><span class="speaker">עומר, ראש צוות ההדרכה</span><span class="line-text">”אצלנו בדיוק אותו דבר, אפילו יותר גרוע.”</span></p>
+                            <p class="moment-situation">עברו עשר דקות, והשיחה זזה לתלונות על המערכת.</p>
                         </div>
-                        <p class="move-note" id="moveNote" aria-live="polite"></p>
+                        <!-- Moment 2: one side talks, the other is silent -->
+                        <div class="moment" tabindex="-1">
+                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”אנחנו צריכים את כל ארבעת האנשים, אחרת הפרויקט שלנו לא יוצא בזמן.”</span></p>
+                            <p class="moment-situation">עומר שותק. ראשי הצוותים מסתכלים עליכם.</p>
+                        </div>
+                        <!-- Moment 3: everyone nods, nobody sums up -->
+                        <div class="moment" tabindex="-1">
+                            <p class="line"><span class="speaker">עומר, ראש צוות ההדרכה</span><span class="line-text">”אם נקבל שניים, נוכל לדחות את פרויקט ההטמעה בחודש.”</span></p>
+                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”עם שניים אנחנו יכולים לחיות.”</span></p>
+                            <p class="moment-situation">כולם מהנהנים. נראה שיש כיוון.</p>
+                        </div>
+                        <!-- Moment 4: people start to get up -->
+                        <div class="moment" tabindex="-1">
+                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”מצוין, סגרנו.”</span></p>
+                            <p class="moment-situation">אנשים מתחילים לקום מהכיסאות.</p>
+                        </div>
+                        <!-- End of the meeting: shown after the 4th right choice, with the button to the summary -->
+                        <div class="moment moment-end" tabindex="-1">
+                            <p class="line"><span class="speaker">עומר, ראש צוות ההדרכה</span><span class="line-text">”אני מעדכן עד יום חמישי.”</span></p>
+                            <div class="tool-actions">
+                                <button type="button" class="btn btn-lime" id="meetingToSummary">לסיכום הישיבה</button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- The conversation; each line is linked to a move by data-move -->
-                    <div class="col-lg-7">
-                        <div class="dialogue" aria-label="קטע שיחה מתוך ישיבה">
-                            <p class="line" data-move="1"><span class="speaker">דנה</span><span class="line-text">"אנחנו רואים שהלקוחות לא מקבלים את העדכון בזמן. אולי כדאי לשנות את אופן ההפצה."</span></p>
-                            <p class="line" data-move="2"><span class="speaker">אורי</span><span class="line-text">"אפשר לשלוח את העדכון בכל יום ראשון בבוקר."</span></p>
-                            <p class="line" data-move="3"><span class="speaker">מיכל</span><span class="line-text">"נשמע טוב. אז נתחיל כבר מהשבוע הקרוב."</span></p>
-                            <p class="line" data-move="4"><span class="speaker">מיכל</span><span class="line-text">"אורי, תכין את נוסח העדכון ותשלח אותו לצוות בכל יום ראשון עד 10:00."</span></p>
-                        </div>
+                    <!-- Answer area: JS moves it under the current moment (two options + feedback for a wrong choice) -->
+                    <div class="meeting-ask" id="meetingAsk">
+                        <p class="meeting-ask-title" id="meetingQuestion">מה אתם אומרים?</p>
+                        <div class="prep-options" id="meetingOptions" role="group" aria-labelledby="meetingQuestion"></div>
+                        <div class="tool-feedback" id="meetingFeedback" tabindex="-1" aria-live="polite"></div>
                     </div>
+
+                    <!-- Screen readers: announces the result of a right choice (the same text is visible under the line) -->
+                    <p class="visually-hidden" id="meetingStatus" aria-live="polite"></p>
                 </div>
             </div>
 
-            <!-- Summary: not enough → can be done (the "good" side is also the template to take) -->
-            <h3 class="sub-title mt-5">מה כותבים בסיכום?</h3>
+            <!-- 3) Summary of this meeting: not enough → can be done (the "good" side is also the template to take) -->
+            <h3 class="sub-title mt-5" id="summary-compare-title" tabindex="-1">מה כותבים בסיכום?</h3>
             <div class="row gx-4 gy-4">
                 <div class="col-lg-4">
                     <div class="summary-compare is-bad">
                         <p class="compare-title"><span aria-hidden="true">✗</span> סיכום שלא מספיק</p>
-                        <p class="compare-quote">„דיברנו על העדכון ללקוחות. צריך לטפל בזה.”</p>
+                        <p class="compare-quote">”דיברנו על חלוקת העבודה לרבעון. צריך לסגור את זה עם הצוותים.”</p>
                         <p class="compare-missing"><strong>חסר:</strong> מה הוחלט · מה עושים · מי · עד מתי</p>
-                        <p class="mb-0">„נדבר על זה” או „צריך לטפל בזה” לא מספיקים כדי להתקדם.</p>
+                        <p class="mb-0">”נדבר על זה” או ”צריך לטפל בזה” לא מספיקים כדי להתקדם.</p>
                     </div>
                 </div>
 
@@ -501,10 +549,10 @@
                                 </thead>
                                 <tbody>
                                     <tr class="row-example">
-                                        <td data-label="החלטה · מה הוחלט?"><span class="row-badge">דוגמה</span>שולחים ללקוחות עדכון קבוע בכל יום ראשון בבוקר</td>
-                                        <td data-label="משימה · מה צריך לבצע?">להכין את נוסח העדכון ולשלוח אותו לצוות</td>
-                                        <td data-label="אחראי · מי מבצע?">אורי</td>
-                                        <td data-label="מועד ביצוע · עד מתי?">כל יום ראשון עד 10:00, החל מהשבוע הקרוב</td>
+                                        <td data-label="החלטה · מה הוחלט?"><span class="row-badge">דוגמה</span>שניים לתפעול, שניים להדרכה. פרויקט ההטמעה נדחה בחודש</td>
+                                        <td data-label="משימה · מה צריך לבצע?">לעדכן את לוח השיבוצים ולשלוח לצוותים</td>
+                                        <td data-label="אחראי · מי מבצע?">עומר</td>
+                                        <td data-label="מועד ביצוע · עד מתי?">יום חמישי</td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -513,7 +561,7 @@
                 </div>
             </div>
 
-            <p class="closing-line">אם אי אפשר לענות על ארבע השאלות – כנראה שחסר פרט שצריך להשלים לפני שמסיימים את הישיבה.</p>
+            <p class="closing-line">אם אחת מארבע העמודות נשארה ריקה, הישיבה עוד לא נגמרה.</p>
         </div>
     </section>
 
@@ -553,16 +601,16 @@
                     <legend class="question-legend"><span class="q-num">שאלה 2</span> מזהים החלטה בתוך שיחה</legend>
                     <p class="question-text">קראו את השיחה ובחרו איזו אמירה מבטאת את ההחלטה שהתקבלה.</p>
                     <div class="dialogue dialogue-dark mb-4" aria-label="השיחה">
-                        <p class="line"><span class="speaker">נועה</span>"אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות."</p>
-                        <p class="line"><span class="speaker">רון</span>"אולי נרכז את כל הפניות בקובץ אחד."</p>
-                        <p class="line"><span class="speaker">יעל</span>"אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר."</p>
-                        <p class="line"><span class="speaker">נועה</span>"נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון."</p>
+                        <p class="line"><span class="speaker">נועה</span>”אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות.”</p>
+                        <p class="line"><span class="speaker">רון</span>”אולי נרכז את כל הפניות בקובץ אחד.”</p>
+                        <p class="line"><span class="speaker">יעל</span>”אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר.”</p>
+                        <p class="line"><span class="speaker">נועה</span>”נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון.”</p>
                     </div>
                     <div class="options">
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">"אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות."</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">"אולי נרכז את כל הפניות בקובץ אחד."</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">"אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר."</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">"נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון."</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">”אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">”אולי נרכז את כל הפניות בקובץ אחד.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">”אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">”נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון.”</label></div>
                     </div>
                     <p class="field-error" id="q2-error" hidden></p>
                     <div class="question-feedback" id="q2-feedback" aria-live="polite"></div>
@@ -572,7 +620,7 @@
                 <fieldset class="question-card" id="q3" aria-describedby="q3-error">
                     <legend class="question-legend"><span class="q-num">שאלה 3</span> מה חסר בסיכום?</legend>
                     <p class="question-text">קראו את סיכום הישיבה וחשבו איזה מידע עדיין חסר כדי שאפשר יהיה להתקדם לביצוע.</p>
-                    <blockquote class="summary-quote">"סוכם לשפר את תהליך קליטת העובדים החדשים. יש להכין מסמך מעודכן ולהעביר אותו לגורמים הרלוונטיים."</blockquote>
+                    <blockquote class="summary-quote">”סוכם לשפר את תהליך קליטת העובדים החדשים. יש להכין מסמך מעודכן ולהעביר אותו לגורמים הרלוונטיים.”</blockquote>
                     <p class="question-text"><strong>מה חסר בסיכום? סמנו את כל האפשרויות המתאימות.</strong></p>
                     <div class="options">
                         <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-1" value="1"><label for="q3-1">מה בדיוק צריך לכלול במסמך המעודכן או מה נדרש לשנות בו.</label></div>
@@ -627,7 +675,7 @@
                         </li>
                         <li>
                             <span class="takeaway-when">בדיון</span>
-                            <span class="takeaway-what">מיקוד · הצפת עמדות · גיבוש החלטה · סגירת ביצוע.</span>
+                            <span class="takeaway-what">מחזירים לנושא · שומעים את כולם · אומרים את ההחלטה בקול · סוגרים מי ועד מתי.</span>
                             <a class="takeaway-link" href="#decisions">לשלב 3</a>
                         </li>
                         <li>

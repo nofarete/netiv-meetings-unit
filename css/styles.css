@@ -1323,23 +1323,22 @@ input:focus-visible,
   }
 }
 
-/* ---------- 7e. Decisions section: run the discussion and summarize ---------- */
+/* ---------- 7e. Decisions section: the 4 moments + "run the meeting" practice + summary ---------- */
 .media-frame-light {
   border-color: rgba(17, 24, 32, 0.15);
 }
 
-/* 4 moves as connected dark cards, with arrows between them (RTL: next is to the left) */
+/* The 4 moments: dark cards on the light section. Order in each card: signal (when) → number → action → what to say */
 .moves {
   list-style: none;
   padding: 0;
   margin: 1rem 0 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .move-card {
-  position: relative;
   display: flex;
   flex-direction: column;
   padding: 1.25rem;
@@ -1348,14 +1347,26 @@ input:focus-visible,
   border-radius: var(--radius);
 }
 
-.move-card:not(:last-child)::after {
-  content: "←";
-  position: absolute;
-  inset-inline-end: -1.2rem;
-  top: 50%;
-  transform: translateY(-50%);
+/* The signal: when to use this move (same "הסימן" idea as the channel cards in step 1) */
+.move-signal {
+  margin-bottom: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  background-color: var(--color-dark-raised);
+  border-radius: 0.4rem;
+  color: var(--color-muted-on-dark);
+  font-size: 0.95rem;
+}
+
+.move-signal-label {
   font-weight: 800;
-  color: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* Desktop: same signal height in all 4 cards, so the numbers and names line up */
+@media (min-width: 992px) {
+  .move-signal {
+    min-height: 4.4em;
+  }
 }
 
 /* Move number: lime circle */
@@ -1374,11 +1385,6 @@ input:focus-visible,
 .move-name {
   font-size: 1.25rem;
   font-weight: 800;
-  margin-bottom: 0.25rem;
-}
-
-.move-what {
-  color: var(--color-muted-on-dark);
   margin-bottom: 0.9rem;
 }
 
@@ -1398,61 +1404,21 @@ input:focus-visible,
   color: var(--color-lime);
 }
 
-/* Demo: the moves inside a conversation */
-.moves-demo {
-  margin-top: 3rem;
-  padding: clamp(1.25rem, 3.5vw, 2rem);
-  border: 2px solid var(--color-dark);
-  border-radius: calc(var(--radius) * 1.25);
-}
-
-.demo-hint {
-  font-weight: 700;
-  margin-bottom: 0.75rem;
-}
-
-/* Move buttons: stacked list, the pressed one is dark */
-.move-buttons {
+/* When in the meeting each moment usually happens: a thin line under the 4 cards (desktop only) */
+.moves-track {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0 0;
   display: grid;
-  gap: 0.5rem;
-  margin-bottom: 1rem;
-}
-
-.move-btn {
-  text-align: start;
-  padding: 0.65rem 1rem;
-  background-color: var(--color-white);
-  border: 2px solid var(--color-dark);
-  border-radius: 999px;
-  color: var(--color-dark);
-  font-weight: 800;
-}
-
-.move-btn:hover {
-  background-color: var(--color-lime);
-  border-color: var(--color-dark);
-  color: var(--color-dark);
-}
-
-.move-btn[aria-pressed="true"] {
-  background-color: var(--color-dark);
-  color: var(--color-lime);
-}
-
-/* Explanation of the selected move (hidden while empty) */
-.move-note {
-  margin: 0;
-  padding: 0.9rem 1.1rem;
-  background-color: var(--color-white);
-  border-inline-start: 6px solid var(--color-lime);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  border-top: 2px solid var(--color-dark);
+  font-size: 0.85rem;
   font-weight: 700;
+  color: var(--color-muted-on-light);
 }
 
-.move-note:empty {
-  display: none;
-}
-
-/* Conversation transcript */
+/* Conversation transcript (shared: the meeting practice + question 2 in the form) */
 .dialogue {
   display: grid;
   gap: 0.75rem;
@@ -1465,21 +1431,6 @@ input:focus-visible,
   border: 2px solid transparent;
   border-radius: var(--radius);
   border-start-start-radius: 0.25rem;
-  transition: border-color 0.2s ease;
-}
-
-/* The line of the selected move: dark border + hand-drawn marker on the words */
-.dialogue .line.is-highlight {
-  border-color: var(--color-dark);
-}
-
-.dialogue .line.is-highlight .line-text {
-  background-image: var(--marker-stroke);
-  background-repeat: no-repeat;
-  background-size: 100% 1.2em;
-  background-position: 0 60%;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
 }
 
 .speaker {
@@ -1487,6 +1438,104 @@ input:focus-visible,
   font-size: 0.85rem;
   font-weight: 800;
   margin-bottom: 0.2rem;
+}
+
+/* Meeting practice: one conversation column (readable width), centered in the dark practice box */
+.meeting-room {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 1.25rem;
+  background-color: var(--color-dark-raised);
+  border-radius: var(--radius);
+}
+
+.meeting-room-title {
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-muted-on-dark);
+}
+
+.meeting-dialogue .line {
+  color: var(--color-dark);
+}
+
+/* Each moment: its lines + the situation; JS adds "is-active" to the tool and "is-shown" to reached moments */
+.moment {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.moment:focus {
+  outline: none;
+}
+
+/* A new moment scrolls to just below the fixed header */
+.moment {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+/* Chat bubbles: participants on the start side, the learner on the end side */
+.meeting-dialogue .line {
+  max-width: 88%;
+}
+
+.meeting-dialogue .line.is-me {
+  margin-inline-start: auto;
+}
+
+/* Short "right move" note under the learner's line */
+.moment-note {
+  margin: 0;
+  margin-inline-start: auto;
+  max-width: 88%;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-lime);
+}
+
+/* Answer area under the current moment */
+.meeting-ask {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-line-on-dark);
+}
+
+.meeting-ask-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+#meetingTool.is-active .meeting-ask[hidden] {
+  display: none;
+}
+
+#meetingTool.is-active .moment:not(.is-shown) {
+  display: none;
+}
+
+.moment-situation {
+  margin: 0;
+  color: var(--color-muted-on-dark);
+  font-style: italic;
+}
+
+/* The learner's own line, added after a right choice: lime bubble + the move name as a tag */
+.dialogue .line.is-me {
+  background-color: var(--color-lime);
+  color: var(--color-dark);
+  border-start-start-radius: var(--radius);
+  border-start-end-radius: 0.25rem;
+}
+
+.move-tag {
+  display: inline-block;
+  margin-inline-start: 0.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.75rem;
 }
 
 /* Summary comparison: not enough (outlined) vs can be done (white card) */
@@ -1571,20 +1620,48 @@ input:focus-visible,
 }
 
 /* Tablet: moves in 2 columns, arrows hidden */
+/* Tablet: the 4 moments as a 2×2 grid; the time line is hidden (the signals say it in words) */
 @media (max-width: 991.98px) {
   .moves {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .move-card::after {
+  .moves-track {
     display: none;
   }
 }
 
-/* Mobile: moves in one column; table rows become stacked cards, each cell labelled */
+/* Phone: the 4 moments in one compact column (number + action on one line); table rows become stacked cards */
 @media (max-width: 575.98px) {
   .moves {
     grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .move-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    align-items: center;
+    padding: 0.9rem;
+  }
+
+  .move-signal,
+  .move-say {
+    grid-column: 1 / -1;            /* signal and phrase take the full card width */
+  }
+
+  .move-num,
+  .move-name {
+    margin: 0;
+  }
+
+  .move-name {
+    font-size: 1.1rem;
+  }
+
+  .move-say {
+    margin-top: 0.7rem;
   }
 
   .stack-table thead {

@@ -1,6 +1,6 @@
 // =========================================================
 // Netiv – "Summarize the meeting, move to action"
-// Site logic: navigation, practices (step 1 + step 2), discussion demo, assessment form + feedback.
+// Site logic: navigation, practices (steps 1, 2 and 3), assessment form + feedback.
 // =========================================================
 
 // Wait until the whole page (HTML) is loaded, then start every interactive part
@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initReadProgress();
     initDecisionTool();
     initPrepPractice();
-    initMovesDemo();
+    initMeetingPractice();
     initAssessment();
 });
 
@@ -319,7 +319,7 @@ function loadCase(index, moveFocus) {
 // Builds the organizer's note from its parts; clue words are wrapped in a span (marker shown later by CSS)
 function buildNote(parts) {
     const note = document.getElementById("inviteNote");
-    note.replaceChildren(createTextElement("span", "", "„"));   // opening quote mark
+    note.replaceChildren(createTextElement("span", "", "”"));   // opening quote mark
     parts.forEach(function (part) {
         // Clue words get class "clue"; plain parts are spans without a class
         note.appendChild(createTextElement("span", part.clue ? "clue" : "", part.text));
@@ -551,7 +551,7 @@ const prepSteps = [
 
 // One tip per button in "ובזימון הבא שלכם" (keys match data-tip in the HTML)
 const prepTips = [
-    "נסחו את המטרה כמשפט שמתחיל ב„להחליט”.",
+    "נסחו את המטרה כמשפט שמתחיל ב”להחליט”.",
     "לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.",
     "על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.",
     "שלחו לפחות יום מראש, וכתבו מה כל אחד מביא."
@@ -699,43 +699,167 @@ function finishPrepPractice(feedbackBox) {
     document.getElementById("prepOwnTitle").focus();
 }
 
-// ---------- Demo: the 4 discussion moves inside a conversation ----------
+// ---------- Practice: "Run the meeting" (step 3) ----------
 
-// Explanation for each move (content: spec/content.md, section 4). Keys match data-move in the HTML.
-const moveNotes = {
-    1: "דנה פותחת בבעיה שצריך לפתור – זה מה שהשיחה צריכה לקדם.",
-    2: "אורי מציע פתרון קונקרטי. זה הזמן לשמוע עוד דעות ומידע.",
-    3: "מיכל אומרת בקול את הכיוון המוסכם – מכאן זו החלטה, לא עוד רעיון.",
-    4: "מיכל הופכת את ההחלטה למשימה: מה, מי ועד מתי."
+// The 4 moments, in the order of the move cards (content: spec/content.md, section 4).
+// Each moment: two options of similar length – the wrong one is a mistake a good manager could really make.
+// The right option is not in a fixed place (2nd, 1st, 1st, 2nd). The participants' lines and the situation
+// live in the HTML (.moment); the move name and its signal are read from the move cards – not repeated here.
+const meetingSteps = [
+    {
+        options: [
+            { text: "”אני שומעת שהמערכת מתסכלת. ספרו לי מה בדיוק לא עבד שם?”", correct: false,
+              feedback: "שאלה אמפתית, אבל היא מעמיקה את הנושא הצדדי. לפי האג'נדה, הזמן לנושא הזה נגמר, ועוד לא התחלתם להחליט." },
+            { text: "”בואו נחזור למה שאנחנו צריכים להחליט היום: איך מחלקים את האנשים.”", correct: true }
+        ]
+    },
+    {
+        options: [
+            { text: "”עומר, מה זה אומר מבחינת הצוות שלך?”", correct: true },
+            { text: "”הנימוק של שירן משכנע. מישהו מתנגד?”", correct: false,
+              feedback: "”מישהו מתנגד?” נשמע פתוח, אבל אחרי שצד אחד דיבר בביטחון קשה להתנגד בקול. פונים ישירות למי ששתק." }
+        ]
+    },
+    {
+        options: [
+            { text: "”אז החלטנו: שניים לכל צוות, וההטמעה נדחית בחודש. נכון?”", correct: true },
+            { text: "”נראה שכולנו מסכימים. אני אסכם את זה במייל אחרי הישיבה.”", correct: false,
+              feedback: "סיכום במייל חשוב, אבל ההחלטה צריכה להיאמר בקול בחדר ולקבל ”כן”. אחרת כל אחד יוצא עם גרסה אחרת." }
+        ]
+    },
+    {
+        options: [
+            { text: "”עומר, תדאג לעדכן את לוח השיבוצים אחרי הישיבה, בסדר?”", correct: false,
+              feedback: "יש אחראי, אבל אין מועד. ”אחרי הישיבה” בלי תאריך הופך ל”מתישהו”." },
+            { text: "”רגע לפני שקמים: מי מעדכן את לוח השיבוצים, ועד מתי?”", correct: true }
+        ]
+    }
+];
+
+// Fixed texts of this practice
+const meetingTexts = {
+    me: "אתם",
+    wrongTitle: "✗ עוד לא.",
+    wrongAction: "בחרו באפשרות האחרת.",
+    rightNote: "✓ הסימן: ",
+    rightStatus: "נכון. זה המהלך: ",
+    doneProgress: "הישיבה הסתיימה בזמן"
 };
 
-// A move button highlights its line in the conversation and shows the explanation
-function initMovesDemo() {
-    const buttons = document.getElementById("moveButtons");
-    if (!buttons) {
+// Which moment is shown now (0–3)
+let meetingStepIndex = 0;
+
+// Connects the practice buttons and shows the first moment
+function initMeetingPractice() {
+    const tool = document.getElementById("meetingTool");
+    if (!tool) {
+        return;
+    }
+    tool.classList.add("is-active"); // from now on, moments not reached yet are hidden
+
+    // One listener for the two option buttons of the current moment (event delegation)
+    document.getElementById("meetingOptions").addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-option]");
+        if (button) {
+            chooseMeetingOption(button);
+        }
+    });
+
+    // After the meeting: go to the summary
+    document.getElementById("meetingToSummary").addEventListener("click", function () {
+        const summaryTitle = document.getElementById("summary-compare-title");
+        summaryTitle.scrollIntoView({ block: "start" });
+        summaryTitle.focus();
+    });
+
+    showMeetingStep(0, false); // first moment on page load (no focus or scroll)
+}
+
+// Shows one moment and moves the answer area (question + two options) right under it
+function showMeetingStep(index, moveFocus) {
+    const step = meetingSteps[index];
+    const moment = document.querySelectorAll("#meetingDialogue .moment")[index];
+    meetingStepIndex = index;
+    moment.classList.add("is-shown");
+    moment.appendChild(document.getElementById("meetingAsk")); // appendChild moves the existing element
+
+    // Progress text + dots
+    document.getElementById("meetingProgressText").textContent = "רגע " + (index + 1) + " מתוך " + meetingSteps.length;
+    updateProgressDots("meetingDots", index);
+
+    // Option buttons (same look as the practice in step 2)
+    const options = document.getElementById("meetingOptions");
+    options.replaceChildren();
+    step.options.forEach(function (option, optionIndex) {
+        const button = createTextElement("button", "btn choice-btn prep-option", "");
+        button.type = "button";
+        button.dataset.option = optionIndex;
+        const mark = createTextElement("span", "choice-mark", "✗"); // shown only after a wrong choice (CSS)
+        mark.setAttribute("aria-hidden", "true");
+        button.appendChild(mark);
+        button.appendChild(createTextElement("span", "", option.text));
+        options.appendChild(button);
+    });
+    document.getElementById("meetingFeedback").replaceChildren();
+
+    // The page moves down to the new moment; keyboard / screen-reader users hear it, then Tab reaches the options
+    if (moveFocus) {
+        moment.scrollIntoView({ block: "start" });
+        moment.focus({ preventScroll: true });
+    }
+}
+
+// Checks the chosen option of the current moment
+function chooseMeetingOption(button) {
+    const option = meetingSteps[meetingStepIndex].options[button.dataset.option];
+
+    // Wrong: ✗ on the button (it stays clickable), short explanation, ask to choose the other option
+    if (!option.correct) {
+        const feedback = document.getElementById("meetingFeedback");
+        button.classList.add("is-tried");
+        const box = document.createElement("div");
+        box.className = "practice-feedback is-hint";
+        box.appendChild(createTextElement("p", "feedback-title", meetingTexts.wrongTitle));
+        box.appendChild(createTextElement("p", "", option.feedback));
+        box.appendChild(createTextElement("p", "feedback-action mb-0", meetingTexts.wrongAction));
+        feedback.replaceChildren(box);
+        feedback.focus();
         return;
     }
 
-    // One listener for the 4 move buttons (event delegation)
-    buttons.addEventListener("click", function (event) {
-        const button = event.target.closest("button[data-move]");
-        if (!button) {
-            return;
-        }
-        const move = button.dataset.move;   // "1" – "4"
+    // Right: the learner's line joins the conversation, tagged with the move name, with the signal under it
+    // (the move name and the signal are read from the matching card)
+    const card = document.querySelectorAll("#moveCards .move-card")[meetingStepIndex];
+    const moveName = card.querySelector(".move-name").textContent;
+    const signal = card.querySelector(".move-signal-text").textContent;
+    const moment = document.querySelectorAll("#meetingDialogue .moment")[meetingStepIndex];
 
-        // Only the clicked button is pressed (aria-pressed tells screen readers which one is on)
-        buttons.querySelectorAll("button[data-move]").forEach(function (item) {
-            item.setAttribute("aria-pressed", item === button ? "true" : "false");
-        });
+    const line = createTextElement("p", "line is-me", "");
+    const speaker = createTextElement("span", "speaker", meetingTexts.me + " "); // space before the tag (read as two words)
+    speaker.appendChild(createTextElement("span", "move-tag", moveName));
+    line.appendChild(speaker);
+    line.appendChild(createTextElement("span", "line-text", option.text));
+    moment.appendChild(line);
+    moment.appendChild(createTextElement("p", "moment-note", meetingTexts.rightNote + signal + "."));
+    // (the answer area is still in this moment, above the new line – showMeetingStep moves it to the next moment)
+    document.getElementById("meetingStatus").textContent = meetingTexts.rightStatus + moveName + ".";
+    markProgressDone("meetingDots", meetingStepIndex);
 
-        // Highlight the matching line(s) in the conversation
-        document.querySelectorAll(".moves-demo .line").forEach(function (line) {
-            line.classList.toggle("is-highlight", line.dataset.move === move);
-        });
+    if (meetingStepIndex < meetingSteps.length - 1) {
+        showMeetingStep(meetingStepIndex + 1, true);
+    } else {
+        finishMeetingPractice();
+    }
+}
 
-        document.getElementById("moveNote").textContent = moveNotes[move];
-    });
+// After the 4th moment: hide the answer area, show the closing line and the button to the summary
+function finishMeetingPractice() {
+    document.getElementById("meetingAsk").hidden = true;
+    document.getElementById("meetingProgressText").textContent = meetingTexts.doneProgress;
+    const end = document.querySelector("#meetingDialogue .moment-end");
+    end.classList.add("is-shown");
+    end.scrollIntoView({ block: "start" });
+    document.getElementById("meetingToSummary").focus({ preventScroll: true });
 }
 
 // ---------- Assessment: configuration ----------
