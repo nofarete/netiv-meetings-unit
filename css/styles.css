@@ -448,20 +448,6 @@ input:focus-visible,
   filter: grayscale(1);
 }
 
-/* Placeholder until the AI image is ready (same ratio, text description) */
-.img-placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.5rem;
-  text-align: center;
-  background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(198, 245, 45, 0.06) 14px 15px),
-    var(--color-dark-raised);
-  color: var(--color-muted-on-dark);
-  font-weight: 700;
-}
-
 /* ---------- 7b. Learning blocks (section 2+) ---------- */
 .section-light p {
   max-width: var(--text-max);
@@ -852,8 +838,9 @@ input:focus-visible,
   line-height: 1.6;
 }
 
-/* Clue words in the note: get the hand-drawn marker after the first choice (same marker as .mark-lime) */
-.invite-card.show-clues .clue {
+/* Clue words in the note (step 1) and the fixed agenda lines (step 2): the same hand-drawn marker as .mark-lime */
+.invite-card.show-clues .clue,
+.fix-row.is-fixed .fix-summary {
   background-image: var(--marker-stroke);
   background-repeat: no-repeat;
   background-size: 100% 1.2em;
@@ -1107,7 +1094,7 @@ input:focus-visible,
   margin-bottom: 0.5rem;
 }
 
-/* ---------- 7d. Prepare section ---------- */
+/* ---------- 7d. Prepare section: the invitee's questions + "fix the invite" practice ---------- */
 .muted-text {
   color: var(--color-muted-on-dark);
   max-width: var(--text-max);
@@ -1117,170 +1104,223 @@ input:focus-visible,
   color: var(--color-muted-on-light);
 }
 
-/* Agenda example: a light "document" on the dark section */
-.agenda-example {
+/* Image 2 sits next to the title on desktop; lower frame on mobile so the content starts sooner */
+@media (max-width: 991.98px) {
+  .prepare-media.ratio-4x3 {
+    --bs-aspect-ratio: 56.25%; /* 16:9 instead of 4:3 */
+  }
+}
+
+/* The invitee's eyes: 4 static question cards that frame the problem before the practice */
+.invitee-eyes {
   margin-top: 3rem;
 }
 
-.agenda-intro {
+.invitee-intro {
+  font-size: 1.1rem;
   color: var(--color-muted-on-dark);
   margin-bottom: 1rem;
 }
 
-.agenda-doc {
-  padding: clamp(1.25rem, 3.5vw, 2rem);
-  background-color: var(--color-white);
-  color: var(--color-dark);
-  border-radius: calc(var(--radius) * 1.25);
-  border-top: 8px solid var(--color-lime);
+.invitee-questions {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.agenda-kicker {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--color-muted-on-light);
-  margin-bottom: 0.15rem;
-}
-
-.agenda-title {
-  font-size: clamp(1.4rem, 3vw, 1.8rem);
-  font-weight: 800;
-  margin-bottom: 1.25rem;
-}
-
-/* Each agenda part (goal / topics / participants / prepare) */
-.agenda-part {
-  margin-bottom: 1.25rem;
-  padding: 1rem 1.15rem;
-  background-color: var(--color-cream);
-  border-radius: var(--radius);
-}
-
-.agenda-part-title {
+.invitee-questions li {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 1.1rem;
-  font-weight: 800;
-  margin-bottom: 0.5rem;
-}
-
-/* Number badge = one of the 4 questions a good agenda answers */
-.agenda-num {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  background-color: var(--color-dark);
-  color: var(--color-lime);
-  font-size: 0.9rem;
-  font-weight: 800;
-}
-
-/* Agenda topics table on the cream part */
-.agenda-table {
-  background-color: var(--color-white);
-}
-
-/* Checklist card: light card on the dark section */
-.checklist-card {
-  margin-top: 3rem;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  background-color: var(--color-cream);
-  color: var(--color-dark);
-  border-radius: calc(var(--radius) * 1.5);
-}
-
-.checklist-card fieldset {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.checklist-title {
-  float: none;
-  width: auto;
-  font-size: clamp(1.4rem, 3vw, 1.9rem);
-  font-weight: 800;
-  margin-bottom: 0.25rem;
-}
-
-.checklist-hint {
-  color: var(--color-muted-on-light);
-  margin-bottom: 1.25rem;
-}
-
-.checklist-items {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
   gap: 0.75rem;
-  margin-bottom: 1.25rem;
-}
-
-/* Whole row is the touch target; checked state = lime fill + bold text */
-.check-item {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.9rem 1rem;
-  background-color: var(--color-white);
-  border: 2px solid transparent;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-dark-raised);
+  border: 1px solid var(--color-line-on-dark);
   border-radius: var(--radius);
-}
-
-.check-item:has(input:checked) {
-  border-color: var(--color-dark);
-  background-color: var(--color-lime);
-}
-
-.check-item:has(input:checked) label {
+  font-size: 1.05rem;
   font-weight: 700;
 }
 
-.check-item .form-check-input {
-  flex: none;
-  width: 1.35rem;
-  height: 1.35rem;
-  margin: 0.15rem 0 0;
-  border: 2px solid var(--color-dark);
-  cursor: pointer;
-}
-
-.check-item .form-check-input:checked {
-  background-color: var(--color-dark);
-  border-color: var(--color-dark);
-}
-
-.check-item .form-check-input:focus-visible {
-  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-dark);
-}
-
-.check-item label {
-  cursor: pointer;
-}
-
-/* Makes the whole card clickable for the checkbox */
-.check-item label::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-/* Live counter under the checklist; "is-complete" when all 5 are checked */
-.checklist-status {
-  display: inline-block;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  background-color: var(--color-white);
+/* Number = the matching fix in the practice below */
+.invitee-num {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--color-lime);
+  border-radius: 50%;
+  color: var(--color-lime);
   font-weight: 800;
 }
 
-.checklist-status.is-complete {
+.invitee-answer {
+  margin: 0;
+  font-weight: 800;
+  color: var(--color-lime);
+}
+
+/* Practice box on a dark section: raised shade so it stands out from the background */
+.decision-tool.on-dark {
+  background-color: var(--color-dark-raised);
+  border: 1px solid var(--color-line-on-dark);
+}
+
+/* The "right answer" box is raised by default; inside the raised tool it goes back to dark for contrast */
+.decision-tool.on-dark .practice-feedback.is-correct {
+  background-color: var(--color-dark);
+}
+
+/* Invite rows: weak version (before) → fixed version (after) */
+.fix-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fix-row {
+  padding-block: 0.85rem;
+  border-top: 2px solid var(--color-cream);
+}
+
+/* The row being fixed right now */
+.fix-row.is-current {
+  margin-inline: -1.5rem;            /* full card width (card padding is 1.5rem) */
+  padding-inline: 1.5rem;
+  background-color: var(--color-cream);
+}
+
+.fix-label {
+  margin-bottom: 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-muted-on-light);
+}
+
+.fix-before {
+  margin: 0;
+}
+
+/* JS adds "is-active": the "after" part waits for a right choice (without JS both stay visible) */
+.prep-invite.is-active .fix-after {
+  display: none;
+}
+
+.prep-invite.is-active .fix-row.is-fixed .fix-after {
+  display: block;
+  margin-top: 0.4rem;
+}
+
+/* After the fix: the weak version is struck through (the hidden "before/after" words say it in text too) */
+.fix-row.is-fixed .fix-before {
+  text-decoration: line-through;
+  color: var(--color-muted-on-light);
+}
+
+/* Time bar: each topic's width = its minutes (10 / 25 / 25). Decorative – the list below has the same data */
+.time-bar {
+  display: flex;
+  gap: 3px;
+  height: 1.6rem;
+  margin: 0.6rem 0 0.5rem;
+}
+
+.time-bar span {
+  flex-basis: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 0.3rem;
   background-color: var(--color-dark);
   color: var(--color-lime);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.t-10 {
+  flex-grow: 10;
+}
+
+.t-25 {
+  flex-grow: 25;
+}
+
+.topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.95rem;
+}
+
+.topic-time {
+  font-weight: 800;
+}
+
+/* Option buttons: same look as the channel buttons, but full width with start-aligned text (long sentences) */
+.choice-btn.prep-option {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius);
+  text-align: start;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.tool-choice-title:focus {
+  outline: none;
+}
+
+/* Own next invite: one choice → one tip */
+.prep-own {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-line-on-dark);
+}
+
+.prep-own-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+/* Tip buttons size to their label (no two-line labels) */
+.prep-own-buttons .choice-btn {
+  flex: 0 1 auto;
+  padding-inline: 1.25rem;
+  white-space: nowrap;
+}
+
+/* The chosen tip button stays lime (the pressed state is also announced by aria-pressed) */
+.prep-own-buttons .choice-btn[aria-pressed="true"] {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-dark);
+}
+
+.prep-tip {
+  margin: 1rem 0 0;
+  font-size: 1.05rem;
+}
+
+.prep-tip:empty {
+  display: none;
+}
+
+@media (max-width: 991.98px) {
+  .invitee-questions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 575.98px) {
+  .invitee-questions {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ---------- 7e. Decisions section: run the discussion and summarize ---------- */
@@ -1482,7 +1522,7 @@ input:focus-visible,
   border-radius: var(--radius);
 }
 
-/* Shared table style (agenda + summary template); stacks into cards on mobile */
+/* Shared table style (summary template); stacks into cards on mobile */
 .template-wrap {
   overflow-x: auto;
 }

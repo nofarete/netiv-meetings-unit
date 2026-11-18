@@ -1,6 +1,6 @@
 // =========================================================
 // Netiv – "Summarize the meeting, move to action"
-// Site logic: navigation, decision tool, assessment form + feedback.
+// Site logic: navigation, practices (step 1 + step 2), discussion demo, assessment form + feedback.
 // =========================================================
 
 // Wait until the whole page (HTML) is loaded, then start every interactive part
@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
     initReadProgress();
     initDecisionTool();
-    initChecklist();
+    initPrepPractice();
     initMovesDemo();
     initAssessment();
 });
@@ -301,7 +301,7 @@ function loadCase(index, moveFocus) {
     // Progress text + dots
     document.getElementById("toolProgress").hidden = false;
     document.getElementById("toolProgressText").textContent = "זימון " + (index + 1) + " מתוך " + practiceCases.length;
-    updateProgressDots(index);
+    updateProgressDots("toolDots", index);
 
     // Practice mode: helper + choice buttons visible, own-invite questions hidden
     document.getElementById("toolHelper").hidden = false;
@@ -363,7 +363,7 @@ function chooseChannel(button) {
     document.getElementById("toolHelper").hidden = true;
     document.getElementById("toolChoice").hidden = true;
     feedback.replaceChildren(buildCorrectFeedback(practiceCase));
-    markProgressDone(toolState.caseIndex);
+    markProgressDone("toolDots", toolState.caseIndex);
 
     const nextButton = document.getElementById("toolNext");
     nextButton.textContent = toolState.caseIndex < practiceCases.length - 1 ? "לזימון הבא" : "לסיכום"; // last invite leads to the summary
@@ -481,17 +481,17 @@ function showPracticeSummary() {
     summary.focus(); // screen readers read the summary
 }
 
-// Progress dots: done dots stay lime, the current one gets a ring
-function updateProgressDots(currentIndex) {
-    document.querySelectorAll("#toolDots li").forEach(function (dot, index) {
+// Progress dots (shared by both practices): done dots stay lime, the current one gets a ring
+function updateProgressDots(dotsId, currentIndex) {
+    document.querySelectorAll("#" + dotsId + " li").forEach(function (dot, index) {
         dot.classList.toggle("is-done", index < currentIndex);
         dot.classList.toggle("is-current", index === currentIndex);
     });
 }
 
 // Marks the current dot as done (after a right choice)
-function markProgressDone(index) {
-    document.querySelectorAll("#toolDots li")[index].classList.add("is-done");
+function markProgressDone(dotsId, index) {
+    document.querySelectorAll("#" + dotsId + " li")[index].classList.add("is-done");
 }
 
 // Small helper: element with class and plain text
@@ -504,33 +504,199 @@ function createTextElement(tagName, className, text) {
     return element;
 }
 
-// ---------- Preparation checklist: live counter ----------
+// ---------- Practice: "Fix the invite" (step 2 – prepare) ----------
 
-// Texts of the counter under the checklist (content: spec/content.md, section 3)
-const checklistTexts = {
-    progress: " מתוך ",          // "3 מתוך 5 מוכנים"
-    ready: " מוכנים",
-    complete: "✓ הכול מוכן – אפשר לשלוח את הזימון."
+// The 4 fixes, in the order of the invite rows (content: spec/content.md, section 3).
+// Each step: the question, two options (correct: true / false + feedback for the wrong one), and "why" after a right choice.
+// The right option alternates between first and second place, so there is no fixed pattern to guess.
+// The fixed text itself lives in the HTML (.fix-summary) and is read from there – it is not repeated here.
+const prepSteps = [
+    {
+        question: "למה נפגשים?",
+        options: [
+            { text: "לעבור על כל הפרויקטים של הרבעון", correct: false,
+              feedback: "זה נושא לדיון, לא מטרה. מטרה טובה מנוסחת כהחלטה שצריך לקבל." },
+            { text: "להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה", correct: true }
+        ],
+        why: "מטרה שמנוסחת כהחלטה אומרת לכולם מה צריך לצאת מהישיבה."
+    },
+    {
+        question: "על מה מדברים?",
+        options: [
+            { text: "שלושה נושאים: מה צריך לצאת מכל אחד, וכמה זמן הוא לוקח", correct: true },
+            { text: "סבב עדכונים מכל צוות, ואחר כך דיון פתוח", correct: false,
+              feedback: "עדכונים אפשר לשלוח במייל, זוכרים את שלב 1? דיון פתוח בלי זמן הוא מה שמאריך ישיבות." }
+        ],
+        why: "לכל נושא יש תוצר וזמן, ולכן הישיבה נגמרת בזמן."
+    },
+    {
+        question: "מי צריך להיות שם?",
+        options: [
+            { text: "כל הצוות, כדי שאף אחד לא ירגיש בחוץ", correct: false,
+              feedback: "מי שלא מחליט ולא מכיר את העומס יכול לקבל סיכום אחרי הישיבה." },
+            { text: "מנהלי שני הצוותים וראשי הצוותים", correct: true }
+        ],
+        why: "בחדר יושבים רק מי שמחליט ומי שמכיר את העומס. שלושה אנשים קיבלו שעה בחזרה."
+    },
+    {
+        question: "מתי שולחים, ומה מכינים?",
+        options: [
+            { text: "יומיים מראש. כל צוות מביא רשימת פרויקטים לפי עדיפות", correct: true },
+            { text: "בבוקר הישיבה. כולם כבר מכירים את הנושא", correct: false,
+              feedback: "בלי זמן להתכונן, ההכנה קורית בתוך הישיבה ומאריכה אותה." }
+        ],
+        why: "כשמגיעים מוכנים, הזמן בחדר הולך להחלטה."
+    }
+];
+
+// One tip per button in "ובזימון הבא שלכם" (keys match data-tip in the HTML)
+const prepTips = [
+    "נסחו את המטרה כמשפט שמתחיל ב„להחליט”.",
+    "לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.",
+    "על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.",
+    "שלחו לפחות יום מראש, וכתבו מה כל אחד מביא."
+];
+
+// Fixed texts of this practice
+const prepTexts = {
+    wrongTitle: "✗ עוד לא.",
+    wrongAction: "בחרו באפשרות האחרת.",
+    rightTitle: "✓ בזימון עכשיו: ",
+    readyKind: "זימון לישיבה · מוכן לשליחה ✓",
+    readyProgress: "הזימון מוכן לשליחה",
+    readyText: "המוזמן יודע למה הוא בא, כמה זמן זה ייקח, אם הוא צריך להיות שם ומה להכין."
 };
 
-// Updates "X of 5 ready" on every change; a learning aid only (nothing is saved or graded)
-function initChecklist() {
-    const checklist = document.getElementById("prepChecklist");
-    if (!checklist) {
+// Which fix is shown now (0–3)
+let prepStepIndex = 0;
+
+// Connects the practice buttons and shows the first fix
+function initPrepPractice() {
+    const invite = document.getElementById("prepInvite");
+    if (!invite) {
         return;
     }
-    const boxes = checklist.querySelectorAll("input[type=checkbox]");
-    const status = document.getElementById("checklistStatus");
+    invite.classList.add("is-active"); // from now on the "after" parts wait for a right choice
 
-    // One listener on the card for all 5 checkboxes (event delegation, "change" bubbles up)
-    checklist.addEventListener("change", function () {
-        const checkedCount = checklist.querySelectorAll("input[type=checkbox]:checked").length;
-        const isComplete = checkedCount === boxes.length;
-        status.textContent = isComplete
-            ? checklistTexts.complete
-            : checkedCount + checklistTexts.progress + boxes.length + checklistTexts.ready;
-        status.classList.toggle("is-complete", isComplete);
+    // One listener for the two option buttons of the current step (event delegation)
+    document.getElementById("prepOptions").addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-option]");
+        if (button) {
+            choosePrepOption(button);
+        }
     });
+
+    // "Next fix"
+    document.getElementById("prepNext").addEventListener("click", function () {
+        showPrepStep(prepStepIndex + 1, true);
+    });
+
+    // Own next invite: one listener for the four tip buttons
+    const ownButtons = document.getElementById("prepOwnButtons");
+    ownButtons.addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-tip]");
+        if (!button) {
+            return;
+        }
+        ownButtons.querySelectorAll("button[data-tip]").forEach(function (item) {
+            item.setAttribute("aria-pressed", item === button ? "true" : "false");
+        });
+        document.getElementById("prepTip").textContent = prepTips[button.dataset.tip];
+    });
+
+    showPrepStep(0, false); // first fix on page load (no focus move)
+}
+
+// Shows one fix: marks its row in the invite, writes the question and builds the two option buttons
+function showPrepStep(index, moveFocus) {
+    const step = prepSteps[index];
+    prepStepIndex = index;
+
+    // Current row in the invite
+    document.querySelectorAll("#prepInvite .fix-row").forEach(function (row, rowIndex) {
+        row.classList.toggle("is-current", rowIndex === index);
+    });
+
+    // Progress text + dots
+    document.getElementById("prepProgressText").textContent = "תיקון " + (index + 1) + " מתוך " + prepSteps.length;
+    updateProgressDots("prepDots", index);
+
+    // Question + option buttons
+    document.getElementById("prepQuestion").textContent = step.question;
+    const options = document.getElementById("prepOptions");
+    options.replaceChildren();
+    step.options.forEach(function (option, optionIndex) {
+        const button = createTextElement("button", "btn choice-btn prep-option", "");
+        button.type = "button";
+        button.dataset.option = optionIndex;
+        const mark = createTextElement("span", "choice-mark", "✗"); // shown only after a wrong choice (CSS)
+        mark.setAttribute("aria-hidden", "true");
+        button.appendChild(mark);
+        button.appendChild(createTextElement("span", "", option.text));
+        options.appendChild(button);
+    });
+
+    document.getElementById("prepFeedback").replaceChildren();
+    document.getElementById("prepNext").hidden = true;
+
+    if (moveFocus) {
+        options.querySelector("button").focus();
+    }
+}
+
+// Checks the chosen option of the current step
+function choosePrepOption(button) {
+    const step = prepSteps[prepStepIndex];
+    const option = step.options[button.dataset.option];
+    const feedback = document.getElementById("prepFeedback");
+
+    // Wrong: ✗ on the button (it stays clickable), short explanation, ask to choose the other option
+    if (!option.correct) {
+        button.classList.add("is-tried");
+        const box = document.createElement("div");
+        box.className = "practice-feedback is-hint";
+        box.appendChild(createTextElement("p", "feedback-title", prepTexts.wrongTitle));
+        box.appendChild(createTextElement("p", "", option.feedback));
+        box.appendChild(createTextElement("p", "feedback-action mb-0", prepTexts.wrongAction));
+        feedback.replaceChildren(box);
+        feedback.focus(); // keyboard / screen-reader users hear the message first
+        return;
+    }
+
+    // Right: the row shows its fixed version, the feedback repeats it in words (also for mobile / screen readers)
+    const row = document.querySelectorAll("#prepInvite .fix-row")[prepStepIndex];
+    row.classList.add("is-fixed");
+    markProgressDone("prepDots", prepStepIndex);
+    document.getElementById("prepOptions").replaceChildren();
+
+    const box = document.createElement("div");
+    box.className = "practice-feedback is-correct";
+    box.appendChild(createTextElement("p", "feedback-title", prepTexts.rightTitle + row.querySelector(".fix-summary").textContent));
+    box.appendChild(createTextElement("p", "mb-0", step.why));
+    feedback.replaceChildren(box);
+
+    // More fixes left → "next"; after the last one → the invite is ready + the own-invite question
+    if (prepStepIndex < prepSteps.length - 1) {
+        const nextButton = document.getElementById("prepNext");
+        nextButton.hidden = false;
+        nextButton.focus();
+    } else {
+        finishPrepPractice(box);
+    }
+}
+
+// After the 4th fix: the invite is ready to send, then "what is missing in your next invite?"
+function finishPrepPractice(feedbackBox) {
+    document.querySelectorAll("#prepInvite .fix-row").forEach(function (item) {
+        item.classList.remove("is-current");
+    });
+    document.getElementById("prepInviteKind").textContent = prepTexts.readyKind;
+    document.getElementById("prepProgressText").textContent = prepTexts.readyProgress;
+    document.getElementById("prepQuestion").textContent = "";
+    feedbackBox.appendChild(createTextElement("p", "mt-2 mb-0", prepTexts.readyText));
+
+    document.getElementById("prepOwn").hidden = false;
+    document.getElementById("prepOwnTitle").focus();
 }
 
 // ---------- Demo: the 4 discussion moves inside a conversation ----------

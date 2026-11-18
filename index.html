@@ -243,133 +243,153 @@
         </div>
     </section>
 
-    <!-- ===== Section 3: Prepare ===== -->
+    <!-- ===== Section 3: Prepare – the invitee's 4 questions + "fix the invite" practice ===== -->
     <section id="prepare" class="section section-dark" aria-labelledby="prepare-title">
         <div class="container">
-            <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
-            <h2 id="prepare-title" class="section-title mb-4">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
 
-            <div class="row gx-4 gy-5 align-items-center">
-                <!-- Short explanation: the 4 questions a good agenda answers -->
+            <!-- 1) Opening: title + one short line + image 2 -->
+            <div class="row gx-4 gy-4 align-items-center">
                 <div class="col-lg-7">
-                    <p class="lead-text">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר.</p>
-                    <p class="muted-text">הכנה של כמה דקות ממקדת את הזמן המשותף ומאפשרת לכולם להגיע מוכנים. אג'נדה טובה עונה על ארבע שאלות: <strong class="text-white">למה נפגשים, על מה מדברים, מי צריך להיות שם ומה מכינים מראש.</strong></p>
+                    <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
+                    <h2 id="prepare-title" class="section-title mb-4">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
+                    <p class="lead-text mb-0">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר. הכנה של כמה דקות ממקדת את הזמן המשותף.</p>
                 </div>
 
-                <!-- Image 2 placeholder: replace with assets/images/prepare-agenda.jpg (see docs/image-prompts.md) -->
+                <!-- Image 2 (AI-generated with ChatGPT – see docs/image-prompts.md) -->
                 <div class="col-lg-5">
-                    <figure class="media-frame ratio ratio-4x3 mb-0">
-                        <div class="img-placeholder" role="img" aria-label="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
-                            <span>תמונה 2 · הכנת אג'נדה לפני ישיבה</span>
-                        </div>
+                    <figure class="media-frame prepare-media ratio ratio-4x3 mb-0">
+                        <img src="assets/images/prepare-agenda.jpg" width="1200" height="900" loading="lazy"
+                             alt="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
                     </figure>
                 </div>
             </div>
 
-            <!-- Example: an agenda for the meeting that stayed a meeting in the practice of step 1 -->
-            <div class="agenda-example">
-                <p class="block-label is-example">דוגמה</p>
-                <p class="agenda-intro">כך נראית אג'נדה לזימון „חלוקת עבודה לרבעון” – הזימון שנשאר ישיבה בתרגול של שלב 1:</p>
-
-                <article class="agenda-doc" aria-labelledby="agenda-title">
-                    <p class="agenda-kicker">זימון לישיבה · 60 דק'</p>
-                    <h3 class="agenda-title" id="agenda-title">חלוקת עבודה לרבעון</h3>
-
-                    <!-- 1) Goal -->
-                    <div class="agenda-part">
-                        <h4 class="agenda-part-title"><span class="agenda-num" aria-hidden="true">1</span>מטרה</h4>
-                        <p class="mb-0">להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה ברבעון הבא.</p>
-                    </div>
-
-                    <!-- 2) Topics: topic / why / expected outcome / time -->
-                    <div class="agenda-part">
-                        <h4 class="agenda-part-title" id="agenda-topics-title"><span class="agenda-num" aria-hidden="true">2</span>נושאים לדיון</h4>
-                        <table class="stack-table agenda-table" aria-labelledby="agenda-topics-title">
-                            <thead>
-                                <tr>
-                                    <th scope="col">נושא</th>
-                                    <th scope="col">למה דנים בו</th>
-                                    <th scope="col">מה צריך לצאת ממנו</th>
-                                    <th scope="col">זמן</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td data-label="נושא">הצרכים של כל צוות</td>
-                                    <td data-label="למה דנים בו">לראות את התמונה המלאה</td>
-                                    <td data-label="מה צריך לצאת ממנו">רשימה משותפת של הצרכים</td>
-                                    <td data-label="זמן">10 דק'</td>
-                                </tr>
-                                <tr>
-                                    <td data-label="נושא">אילו פרויקטים קודמים</td>
-                                    <td data-label="למה דנים בו">יש יותר צרכים מאנשים</td>
-                                    <td data-label="מה צריך לצאת ממנו">סדר עדיפויות מוסכם</td>
-                                    <td data-label="זמן">25 דק'</td>
-                                </tr>
-                                <tr>
-                                    <td data-label="נושא">חלוקת האנשים</td>
-                                    <td data-label="למה דנים בו">להפוך את סדר העדיפויות לעבודה</td>
-                                    <td data-label="מה צריך לצאת ממנו">שיבוץ: מי עובד באיזה פרויקט, ומתי</td>
-                                    <td data-label="זמן">25 דק'</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- 3) Participants + 4) What to prepare -->
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <div class="agenda-part mb-0">
-                                <h4 class="agenda-part-title"><span class="agenda-num" aria-hidden="true">3</span>משתתפים</h4>
-                                <p class="mb-0">מנהלי שני הצוותים וראשי הצוותים – מי שמחליט ומי שמכיר את העומס.</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="agenda-part mb-0">
-                                <h4 class="agenda-part-title"><span class="agenda-num" aria-hidden="true">4</span>להכין מראש</h4>
-                                <p class="mb-0">כל צוות מביא רשימת פרויקטים לפי עדיפות, וכמה אנשים כל פרויקט צריך.</p>
-                            </div>
-                        </div>
-                    </div>
-                </article>
+            <!-- 2) The invitee's eyes: the 4 questions every invitee asks (static – frames the problem before the practice) -->
+            <div class="invitee-eyes">
+                <h3 class="sub-title" id="invitee-title">בעיני המוזמן</h3>
+                <p class="invitee-intro">כשזימון מגיע, כל מוזמן שואל את עצמו ארבע שאלות:</p>
+                <ol class="invitee-questions" aria-labelledby="invitee-title">
+                    <li><span class="invitee-num" aria-hidden="true">1</span>למה אני בא?</li>
+                    <li><span class="invitee-num" aria-hidden="true">2</span>כמה זמן, ועל מה?</li>
+                    <li><span class="invitee-num" aria-hidden="true">3</span>אני באמת צריך להיות שם?</li>
+                    <li><span class="invitee-num" aria-hidden="true">4</span>מה להכין, ומתי?</li>
+                </ol>
+                <p class="invitee-answer">אג'נדה טובה עונה עליהן עוד לפני שהוא שואל.</p>
             </div>
 
-            <!-- Preparation checklist (learning aid, not graded) + live counter -->
-            <div class="checklist-card" id="prepChecklist">
-                <p class="block-label is-tool">קחו איתכם</p>
-                <fieldset>
-                    <legend id="checklist-title" class="checklist-title">לפני שליחת הזימון – בדיקה מהירה</legend>
-                    <p class="checklist-hint">סמנו את הפריטים שכבר הכנתם:</p>
+            <!-- 3) Practice: "Fix the invite" – 4 decisions, the invite changes after each right choice
+                 (logic in js/app.js → prepSteps + initPrepPractice; same interaction as the practice in step 1) -->
+            <div class="decision-tool on-dark" id="prepTool" role="region" aria-labelledby="prep-tool-title">
 
-                    <div class="checklist-items">
-                        <div class="check-item">
-                            <input class="form-check-input" type="checkbox" id="prep1">
-                            <label for="prep1">הגדרתי מטרה ברורה לישיבה.</label>
-                        </div>
-                        <div class="check-item">
-                            <input class="form-check-input" type="checkbox" id="prep2">
-                            <label for="prep2">בחרתי נושאים שבאמת דורשים דיון משותף.</label>
-                        </div>
-                        <div class="check-item">
-                            <input class="form-check-input" type="checkbox" id="prep3">
-                            <label for="prep3">זיהיתי מי צריך להשתתף.</label>
-                        </div>
-                        <div class="check-item">
-                            <input class="form-check-input" type="checkbox" id="prep4">
-                            <label for="prep4">הכנתי אג'נדה מסודרת.</label>
-                        </div>
-                        <div class="check-item">
-                            <input class="form-check-input" type="checkbox" id="prep5">
-                            <label for="prep5">העברתי את האג'נדה והחומרים הרלוונטיים מראש.</label>
-                        </div>
+                <!-- Practice header: title + instructions -->
+                <div class="tool-head">
+                    <p class="eyebrow">עכשיו תורכם</p>
+                    <h3 id="prep-tool-title" class="tool-title">תקנו את הזימון</h3>
+                    <p class="tool-intro">אתם עומדים לשלוח את הזימון הזה, והוא ישאיר את המוזמנים עם ארבעת סימני השאלה. תקנו אותו בארבע החלטות.</p>
+                </div>
+
+                <!-- Progress: "fix X of 4" + four dots (dots are decorative, the text is read) -->
+                <div class="tool-progress">
+                    <p class="tool-progress-text" id="prepProgressText">תיקון 1 מתוך 4</p>
+                    <ol class="progress-dots" id="prepDots" aria-hidden="true">
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ol>
+                </div>
+
+                <div class="row gx-4 gy-4">
+                    <!-- The invite: each row has the weak version (before) and the fixed version (after).
+                         Both are in the HTML; JS adds "is-active" to the card (hides the "after" parts)
+                         and "is-fixed" to a row after a right choice. Without JS both versions stay readable. -->
+                    <div class="col-lg-6">
+                        <article class="invite-card prep-invite" id="prepInvite" aria-labelledby="prepInviteTitle">
+                            <div class="invite-top">
+                                <span class="invite-icon" aria-hidden="true">
+                                    <svg class="icon-invite" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
+                                </span>
+                                <p class="invite-kind" id="prepInviteKind">זימון לישיבה · טיוטה</p>
+                            </div>
+                            <h4 class="invite-title" id="prepInviteTitle">חלוקת עבודה לרבעון</h4>
+
+                            <ol class="fix-rows">
+                                <!-- Row 1: goal -->
+                                <li class="fix-row">
+                                    <p class="fix-label">1 · מטרה</p>
+                                    <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>„נדבר על הרבעון הבא.”</p>
+                                    <div class="fix-after">
+                                        <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה ברבעון הבא.</span></p>
+                                    </div>
+                                </li>
+                                <!-- Row 2: topics + time (the time bar shows where the hour goes) -->
+                                <li class="fix-row">
+                                    <p class="fix-label">2 · נושאים וזמן</p>
+                                    <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>אין סדר יום · 60 דק'</p>
+                                    <div class="fix-after">
+                                        <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">שלושה נושאים, שעה אחת. לכל נושא יש תוצר וזמן.</span></p>
+                                        <!-- Decorative bar (width = minutes); the same information is in the list below it -->
+                                        <div class="time-bar" aria-hidden="true">
+                                            <span class="t-10">10</span>
+                                            <span class="t-25">25</span>
+                                            <span class="t-25">25</span>
+                                        </div>
+                                        <ul class="topic-list">
+                                            <li><span class="topic-time">10 דק'</span> הצרכים של כל צוות · תוצר: רשימה משותפת</li>
+                                            <li><span class="topic-time">25 דק'</span> אילו פרויקטים קודמים · תוצר: סדר עדיפויות מוסכם</li>
+                                            <li><span class="topic-time">25 דק'</span> חלוקת האנשים · תוצר: מי עובד באיזה פרויקט, ומתי</li>
+                                        </ul>
+                                    </div>
+                                </li>
+                                <!-- Row 3: participants -->
+                                <li class="fix-row">
+                                    <p class="fix-label">3 · משתתפים</p>
+                                    <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>7 משתתפים: כל מי שעובד על הפרויקטים</p>
+                                    <div class="fix-after">
+                                        <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">4 משתתפים: מנהלי שני הצוותים וראשי הצוותים, מי שמחליט ומי שמכיר את העומס.</span></p>
+                                    </div>
+                                </li>
+                                <!-- Row 4: when to send + what to prepare -->
+                                <li class="fix-row">
+                                    <p class="fix-label">4 · שליחה והכנה</p>
+                                    <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>נשלח היום ב-08:45 · הישיבה ב-09:00</p>
+                                    <div class="fix-after">
+                                        <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">נשלח יומיים מראש. כל צוות מביא רשימת פרויקטים לפי עדיפות, וכמה אנשים כל פרויקט צריך.</span></p>
+                                    </div>
+                                </li>
+                            </ol>
+                        </article>
                     </div>
 
-                    <!-- Live status: updated by JS on every change (announced to screen readers) -->
-                    <p class="checklist-status mb-0" id="checklistStatus" aria-live="polite">0 מתוך 5 מוכנים</p>
-                </fieldset>
+                    <!-- Decision panel: question + two options (built by JS), feedback, next button -->
+                    <div class="col-lg-6">
+                        <p class="tool-choice-title" id="prepQuestion" tabindex="-1"></p>
+                        <div class="prep-options" id="prepOptions" role="group" aria-labelledby="prepQuestion"></div>
+
+                        <!-- Feedback (announced to screen readers; gets focus after a wrong choice) -->
+                        <div class="tool-feedback" id="prepFeedback" tabindex="-1" aria-live="polite"></div>
+
+                        <div class="tool-actions">
+                            <button type="button" class="btn btn-lime" id="prepNext" hidden>לתיקון הבא</button>
+                        </div>
+
+                        <!-- 4) After the 4th fix: transfer to the learner's own next invite (one choice → one tip) -->
+                        <div class="prep-own" id="prepOwn" hidden>
+                            <p class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובזימון הבא שלכם: מה הכי חסר?</p>
+                            <div class="prep-own-buttons" id="prepOwnButtons" role="group" aria-labelledby="prepOwnTitle">
+                                <button type="button" class="btn choice-btn" data-tip="0" aria-pressed="false">מטרה</button>
+                                <button type="button" class="btn choice-btn" data-tip="1" aria-pressed="false">נושאים וזמן</button>
+                                <button type="button" class="btn choice-btn" data-tip="2" aria-pressed="false">משתתפים</button>
+                                <button type="button" class="btn choice-btn" data-tip="3" aria-pressed="false">שליחה והכנה</button>
+                            </div>
+                            <p class="prep-tip" id="prepTip" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <p class="closing-line">לא צריך הכנה מורכבת. צריך לדעת למה נפגשים, על מה מדברים ומי צריך להיות שם.</p>
+            <!-- 5) Bridge to step 3 -->
+            <p class="closing-line">הזימון נשלח. בשלב הבא: איך מנהלים את הישיבה עצמה.</p>
         </div>
     </section>
 
@@ -385,12 +405,11 @@
                     <p class="lead-text">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: להוביל את השיחה מרעיון להחלטה – ומהחלטה למשימה.</p>
                 </div>
 
-                <!-- Image 3 placeholder: replace with assets/images/decisions-tasks.jpg (see docs/image-prompts.md) -->
+                <!-- Image 3 (AI-generated with ChatGPT – see docs/image-prompts.md) -->
                 <div class="col-lg-5">
                     <figure class="media-frame media-frame-light ratio ratio-4x3 mb-0">
-                        <div class="img-placeholder" role="img" aria-label="שני עמיתים מוסיפים משימה ללוח בסיום ישיבה">
-                            <span>תמונה 3 · הוספת משימה ללוח בסיום ישיבה</span>
-                        </div>
+                        <img src="assets/images/decisions-tasks.jpg" width="1200" height="900" loading="lazy"
+                             alt="שני עמיתים מוסיפים משימה ללוח בסיום ישיבה">
                     </figure>
                 </div>
             </div>
