@@ -66,13 +66,14 @@ function highlightCurrentSection(navLinks) {
     });
 }
 
-// ---------- Decision tool: "Do we need a meeting?" ----------
+// ---------- Practice: "Just before sending" (classify three invites) ----------
 
-// All paths of the decision tree in one place (content: spec/content.md, section 2).
-// A question node points to the next node for "yes" and for "no".
+// The decision tree: two questions and three results (content: spec/content.md, section 2).
+// Used by "check your own invite"; the results also give the card label of each channel.
 const decisionTree = {
     start: "q1",
     nodes: {
+        // Question 1: is a joint decision / coordination needed at all?
         q1: {
             type: "question",
             step: 1,
@@ -80,6 +81,7 @@ const decisionTree = {
             yes: "q2",
             no: "resultEmail"
         },
+        // Question 2: is there disagreement or dependency that needs real-time discussion?
         q2: {
             type: "question",
             step: 2,
@@ -87,150 +89,385 @@ const decisionTree = {
             yes: "resultMeeting",
             no: "resultShortCall"
         },
+        // Result A – focused meeting (the invite stays a meeting)
         resultMeeting: {
             type: "result",
-            title: "ישיבה ממוקדת",
+            channel: "meeting",                          // used for the card class "is-meeting"
+            kindLabel: "הזימון נשאר: ישיבה ממוקדת",
+            notFitText: "ישיבה לא מתאימה כאן",            // title of the feedback after a wrong choice
             why: "נדרשת תגובה משותפת בזמן אמת, וקשה להגיע להסכמה בהתכתבות.",
             next: "מגדירים מטרה, מכינים אג'נדה ושולחים אותה מראש – בדיוק מה שנראה במקטע הבא."
         },
+        // Result B – short call with the relevant people only
         resultShortCall: {
             type: "result",
-            title: "שיחה קצרה עם הגורמים הרלוונטיים",
+            channel: "call",
+            kindLabel: "הזימון הפך ל: שיחה קצרה",
+            notFitText: "שיחה קצרה לא מתאימה כאן",
             why: "צריך להחליט או לתאם, אבל אין צורך לכנס את כל הצוות.",
             next: "קובעים שיחה קצרה רק עם מי שנדרש להחלטה, ומתעדים מה סוכם."
         },
+        // Result C – email / message
         resultEmail: {
             type: "result",
-            title: "מייל או הודעה מסודרת",
+            channel: "email",
+            kindLabel: "הזימון הפך ל: מייל או הודעה",
+            notFitText: "מייל לא מתאים כאן",
             why: "המטרה היא להעביר מידע, ולא נדרש דיון.",
-            next: "כותבים הודעה קצרה וברורה, ומצרפים קישור או מסמך.",
-            exampleNote: "במקרה של מנהלת הפרויקט – זו בדיוק ההמלצה: מדובר בעדכון בלבד, ולכן מייל עם קישור ללוח הזמנים מספיק."
+            next: "כותבים הודעה קצרה וברורה, ומצרפים קישור או מסמך."
         }
     }
 };
 
-// Current state of the tool
-const toolState = {
-    currentNode: decisionTree.start,
-    isExampleRun: true // the first run is the worked example
+// Which result node belongs to each choice button (data-channel)
+const resultByChannel = {
+    email: "resultEmail",
+    call: "resultShortCall",
+    meeting: "resultMeeting"
 };
 
-// Connects the yes/no buttons and the reset button, then shows the first question
-function initDecisionTool() {
-    const answers = document.getElementById("toolAnswers");
-    const resetButton = document.getElementById("toolReset");
+// The three practice invites – one for each channel.
+// noteParts: the organizer's note in pieces; clue: true = gets the marker after the first choice.
+// wrongTexts: feedback for each wrong channel; reasoning: the two questions answered (shown after a right choice).
+const practiceCases = [
+    {
+        title: "עדכון לוח זמנים",
+        duration: "60 דק'",
+        participants: "9 משתתפים",
+        noteParts: [
+            { text: "העליתי לתיקייה המשותפת את לוח הזמנים המעודכן. חשוב לי שכולם " },
+            { text: "יכירו", clue: true },
+            { text: " אותו." }
+        ],
+        correctChannel: "email",
+        wrongTexts: {
+            call: "שיחה מתאימה כשיש מה להחליט. כאן המזמינה רק רוצה שכולם יכירו את לוח הזמנים.",
+            meeting: "ישיבה מתאימה כשצריך לחשוב יחד ולהחליט. כאן אין מה להחליט – רק מידע להעביר."
+        },
+        reasoning: [
+            "① יש מה להחליט? לא – רק לעדכן.",
+            "② יש מחלוקת או תלות? לא נדרש."
+        ],
+        closing: "מייל עם קישור חוסך לתשעה אנשים שעה."
+    },
+    {
+        title: "שינוי מועד הזמנת ציוד",
+        duration: "45 דק'",
+        participants: "6 משתתפים",
+        noteParts: [
+            { text: "הספק ביקש להקדים את ההזמנה בשבוע. " },
+            { text: "אני ומנהל הרכש", clue: true },
+            { text: " צריכים " },
+            { text: "להחליט", clue: true },
+            { text: " אם מאשרים." }
+        ],
+        correctChannel: "call",
+        wrongTexts: {
+            email: "מייל מתאים רק להעברת מידע. כאן צריך להחליט אם מאשרים.",
+            meeting: "ישיבה מתאימה כשיש מחלוקת בין כמה אנשים. כאן ההחלטה רק של שניים."
+        },
+        reasoning: [
+            "① יש מה להחליט? כן – לאשר את ההקדמה.",
+            "② יש מחלוקת או תלות? לא – ההחלטה של שניים."
+        ],
+        closing: "שיחה של רבע שעה במקום ישיבה של שישה."
+    },
+    {
+        title: "חלוקת עבודה לרבעון",
+        duration: "60 דק'",
+        participants: "7 משתתפים",
+        noteParts: [
+            { text: "צוות התפעול וצוות ההדרכה " },
+            { text: "רוצים את אותם אנשים", clue: true },
+            { text: " לפרויקטים שונים. צריך " },
+            { text: "להגיע להסכמה", clue: true },
+            { text: "." }
+        ],
+        correctChannel: "meeting",
+        wrongTexts: {
+            email: "מייל מתאים רק להעברת מידע. כאן צריך להגיע להסכמה.",
+            call: "שיחה קצרה מתאימה כשההחלטה של שניים או שלושה אנשים. כאן שני צוותים חלוקים."
+        },
+        reasoning: [
+            "① יש מה להחליט? כן – להגיע להסכמה.",
+            "② יש מחלוקת או תלות? כן – שני צוותים רוצים את אותם אנשים."
+        ],
+        closing: "כאן ישיבה ממוקדת שווה את הזמן. במקטע הבא: איך מכינים אותה."
+    }
+];
 
-    // Safety check: stop if the tool is not on the page
-    if (!answers) {
+// Fixed texts of the practice (summary + "your own invite" card)
+const practiceTexts = {
+    // Hours saved: invite 1 = 60 min × 9 people = 9 h; invite 2 = 45 min × 6 people − 15 min × 2 people = 4 h → 13 h
+    summaryTitle: "שתי ישיבות פחות, 13 שעות עבודה שחזרו לצוות.",
+    summaryText: "והישיבה שנשארה – שווה את הזמן.",
+    ownTitle: "הזימון שלכם",
+    ownNote: "חשבו על ישיבה שאתם מתכננים לזמן השבוע, וענו על השאלות לגביה.",
+    defaultKind: "זימון לישיבה",
+    wrongMarker: "שימו לב למילים המסומנות בהערה.",
+    wrongAction: "בחרו ערוץ אחר כדי להמשיך לזימון הבא."
+};
+
+// Current state of the practice
+const toolState = {
+    mode: "cases",                     // "cases" = the three invites, "own" = the learner's own invite
+    caseIndex: 0,                      // which practice invite is shown
+    currentNode: decisionTree.start    // current question in "own" mode
+};
+
+// Connects all the practice buttons, then shows the first invite
+function initDecisionTool() {
+    const choiceButtons = document.getElementById("toolChoiceButtons");
+
+    // Safety check: stop if the practice is not on the page
+    if (!choiceButtons) {
         return;
     }
 
-    // One listener for both answer buttons (event delegation)
-    answers.addEventListener("click", function (event) {
-        const button = event.target.closest("button[data-answer]"); // the clicked yes/no button
+    // One listener for the three channel buttons (event delegation)
+    choiceButtons.addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-channel]"); // the clicked channel button
+        if (button) {
+            chooseChannel(button);
+        }
+    });
+
+    // One listener for the yes/no buttons of the own invite
+    document.getElementById("toolAnswers").addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-answer]");
         if (button) {
             answerQuestion(button.dataset.answer);
         }
     });
 
-    // "Check another topic": leave the worked example and start again
-    resetButton.addEventListener("click", function () {
-        toolState.isExampleRun = false;
-        resetDecisionTool();
+    // "Next invite" (or the summary after the last one)
+    document.getElementById("toolNext").addEventListener("click", function () {
+        if (toolState.caseIndex < practiceCases.length - 1) {
+            loadCase(toolState.caseIndex + 1, true);
+        } else {
+            showPracticeSummary();
+        }
     });
 
-    resetDecisionTool(); // show the first question on page load
+    // "Check your own invite" (from the summary) and "Check another invite" (after an own result)
+    document.getElementById("toolOwn").addEventListener("click", loadOwnInvite);
+    document.getElementById("toolOwnAgain").addEventListener("click", loadOwnInvite);
+
+    // "Start over": back to the first practice invite
+    document.getElementById("toolRestart").addEventListener("click", function () {
+        loadCase(0, true);
+    });
+
+    loadCase(0, false); // show the first invite on page load (no focus move)
 }
 
-// Moves to the next node according to the answer ("yes" / "no")
-function answerQuestion(answer) {
-    const node = decisionTree.nodes[toolState.currentNode];        // the question just answered
-    markPathStep(node.step, answer === "yes" ? "כן" : "לא");      // show the answer on the path
-    toolState.currentNode = node[answer];                          // follow the "yes"/"no" link to the next node
-    renderDecisionTool(true);
+// Shows one of the three practice invites
+function loadCase(index, moveFocus) {
+    const practiceCase = practiceCases[index];
+    toolState.mode = "cases";
+    toolState.caseIndex = index;
+
+    // Fill the invite card
+    document.getElementById("inviteTitle").textContent = practiceCase.title;
+    document.getElementById("inviteDuration").textContent = practiceCase.duration;
+    document.getElementById("inviteParticipants").textContent = practiceCase.participants;
+    document.getElementById("inviteMeta").hidden = false;
+    buildNote(practiceCase.noteParts);
+
+    // Progress text + dots
+    document.getElementById("toolProgress").hidden = false;
+    document.getElementById("toolProgressText").textContent = "זימון " + (index + 1) + " מתוך " + practiceCases.length;
+    updateProgressDots(index);
+
+    // Practice mode: helper + choice buttons visible, own-invite questions hidden
+    document.getElementById("toolHelper").hidden = false;
+    document.getElementById("toolChoice").hidden = false;
+    document.getElementById("checkpoint").hidden = true;
+    showBoard();
+    resetCard();
+
+    if (moveFocus) {
+        document.getElementById("inviteTitle").scrollIntoView({ block: "center" });
+        document.querySelector(".choice-btn").focus();
+    }
 }
 
-// Shows the current question, or the result when a result node is reached
-function renderDecisionTool(moveFocus) {
-    const node = decisionTree.nodes[toolState.currentNode];
-    const stage = document.getElementById("toolStage");
-    const question = document.getElementById("toolQuestion");
-    const result = document.getElementById("toolResult");
-    const resetButton = document.getElementById("toolReset");
+// Builds the organizer's note from its parts; clue words are wrapped in a span (marker shown later by CSS)
+function buildNote(parts) {
+    const note = document.getElementById("inviteNote");
+    note.replaceChildren(document.createTextNode("„"));   // opening quote mark
+    parts.forEach(function (part) {
+        // Clue words get class "clue"; plain parts are spans without a class
+        note.appendChild(createTextElement("span", part.clue ? "clue" : "", part.text));
+    });
+    note.appendChild(document.createTextNode("”"));      // closing quote mark
+}
 
-    // Question node: show the question text and the yes/no buttons
-    if (node.type === "question") {
-        stage.hidden = false;
-        result.replaceChildren();
-        resetButton.hidden = true;
-        question.textContent = "שאלה " + node.step + ": " + node.text;
-        setCurrentPathStep(node.step);
-        if (moveFocus) {
-            question.focus(); // keyboard / screen-reader users land on the new question
-        }
+// Returns the card, the choice buttons and the feedback to the starting state
+function resetCard() {
+    const card = document.getElementById("inviteCard");
+    card.classList.remove("is-email", "is-call", "is-meeting", "show-clues"); // calendar icon, no marker
+    document.getElementById("inviteKind").textContent = practiceTexts.defaultKind;
+    document.querySelectorAll(".choice-btn").forEach(function (button) {
+        button.classList.remove("is-tried");                                   // remove the ✗ marks
+    });
+    document.getElementById("toolFeedback").replaceChildren();
+    document.getElementById("toolNext").hidden = true;
+    document.getElementById("toolOwnAgain").hidden = true;
+}
+
+// Checks the chosen channel against the right one for this invite
+function chooseChannel(button) {
+    const practiceCase = practiceCases[toolState.caseIndex];
+    const channel = button.dataset.channel;            // "email" / "call" / "meeting"
+    const feedback = document.getElementById("toolFeedback");
+
+    // After any choice, the clue words in the note get the marker
+    document.getElementById("inviteCard").classList.add("show-clues");
+
+    // Wrong choice: mark the button with ✗, explain why, ask to choose again (no "next" yet)
+    if (channel !== practiceCase.correctChannel) {
+        button.classList.add("is-tried");
+        feedback.replaceChildren(buildWrongFeedback(channel, practiceCase));
+        feedback.focus(); // keyboard / screen-reader users hear the message first
         return;
     }
 
-    // Result node
-    stage.hidden = true;
-    setCurrentPathStep(3);
-    markPathStep(3, node.title);
-    result.replaceChildren(buildResultCard(node));
-    resetButton.hidden = false;
-    if (moveFocus) {
-        resetButton.focus();
-    }
+    // Right choice: the card changes into the channel, the reasoning is shown, "next" appears
+    const node = decisionTree.nodes[resultByChannel[channel]];
+    changeCardTo(node);
+    document.getElementById("toolHelper").hidden = true;
+    document.getElementById("toolChoice").hidden = true;
+    feedback.replaceChildren(buildCorrectFeedback(practiceCase));
+    markProgressDone(toolState.caseIndex);
+
+    const nextButton = document.getElementById("toolNext");
+    nextButton.textContent = toolState.caseIndex < practiceCases.length - 1 ? "לזימון הבא" : "לסיכום"; // last invite leads to the summary
+    nextButton.hidden = false;
+    nextButton.focus();
 }
 
-// Builds the result card with safe DOM methods (no innerHTML)
+// Feedback box after a wrong choice: title, why it does not fit, what to look at, what to do
+function buildWrongFeedback(channel, practiceCase) {
+    const box = document.createElement("div");
+    box.className = "practice-feedback is-hint";
+    box.appendChild(createTextElement("p", "feedback-title", "✗ עוד לא – " + decisionTree.nodes[resultByChannel[channel]].notFitText));
+    box.appendChild(createTextElement("p", "", practiceCase.wrongTexts[channel] + " " + practiceTexts.wrongMarker));
+    box.appendChild(createTextElement("p", "feedback-action mb-0", practiceTexts.wrongAction));
+    return box;
+}
+
+// Feedback box after a right choice: "exactly" + the two questions answered + closing line
+function buildCorrectFeedback(practiceCase) {
+    const box = document.createElement("div");
+    box.className = "practice-feedback is-correct";
+    box.appendChild(createTextElement("p", "feedback-title", "✓ בדיוק."));
+
+    const list = document.createElement("ul");
+    list.className = "feedback-reasoning";
+    practiceCase.reasoning.forEach(function (line) {
+        list.appendChild(createTextElement("li", "", line));
+    });
+    box.appendChild(list);
+
+    box.appendChild(createTextElement("p", "mb-0", practiceCase.closing));
+    return box;
+}
+
+// Changes the card icon and label to the given result (CSS shows the icon by the "is-..." class)
+function changeCardTo(node) {
+    document.getElementById("inviteCard").classList.add("is-" + node.channel);
+    document.getElementById("inviteKind").textContent = node.kindLabel;
+}
+
+// Shows a general invite card for the learner's own meeting (questions instead of channel buttons)
+function loadOwnInvite() {
+    toolState.mode = "own";
+    toolState.currentNode = decisionTree.start;
+
+    document.getElementById("inviteTitle").textContent = practiceTexts.ownTitle;
+    document.getElementById("inviteNote").textContent = practiceTexts.ownNote;
+    document.getElementById("inviteMeta").hidden = true;          // no duration / participants for an own invite
+    document.getElementById("toolProgress").hidden = true;        // no "X of 3" here
+    document.getElementById("toolHelper").hidden = true;          // the questions are asked one by one instead
+    document.getElementById("toolChoice").hidden = true;
+    document.getElementById("checkpoint").hidden = false;
+    showBoard();
+    resetCard();
+    showQuestion();
+}
+
+// Writes the current question and moves focus to it (keyboard / screen readers)
+function showQuestion() {
+    const node = decisionTree.nodes[toolState.currentNode];
+    const question = document.getElementById("toolQuestion");
+    question.textContent = "שאלה " + node.step + ": " + node.text;
+    question.focus();
+}
+
+// Own invite: follows the "yes"/"no" link to the next question or to the result
+function answerQuestion(answer) {
+    toolState.currentNode = decisionTree.nodes[toolState.currentNode][answer];
+    const node = decisionTree.nodes[toolState.currentNode];
+
+    if (node.type === "question") {
+        showQuestion();
+        return;
+    }
+
+    // Result: change the card, show "why" + "what to do now"
+    changeCardTo(node);
+    document.getElementById("checkpoint").hidden = true;
+    document.getElementById("toolFeedback").replaceChildren(buildResultCard(node));
+    const againButton = document.getElementById("toolOwnAgain");
+    againButton.hidden = false;
+    againButton.focus();
+}
+
+// Builds the recommendation card for an own invite (safe DOM methods, no innerHTML)
 function buildResultCard(node) {
     const card = document.createElement("div");
     card.className = "result-card";
 
-    card.appendChild(createTextElement("p", "result-kicker", "ההמלצה"));
-    card.appendChild(createTextElement("p", "result-title", node.title));
-
+    // "Why" and "What to do now" as a description list (term + explanation)
     const list = document.createElement("dl");
     list.appendChild(createTextElement("dt", "", "למה"));
     list.appendChild(createTextElement("dd", "", node.why));
     list.appendChild(createTextElement("dt", "", "מה עושים עכשיו"));
     list.appendChild(createTextElement("dd", "", node.next));
     card.appendChild(list);
-
-    // Link back to the worked example – only on the first run
-    if (toolState.isExampleRun && node.exampleNote) {
-        card.appendChild(createTextElement("p", "result-example mb-0", node.exampleNote));
-    }
     return card;
 }
 
-// Starts the tool again from the first question
-function resetDecisionTool() {
-    // Clear every step of the visual path
-    document.querySelectorAll("#toolPath li").forEach(function (item) {
-        item.classList.remove("is-done", "is-current");
-        item.removeAttribute("aria-current");
-        item.querySelector(".path-answer").textContent = "";
+// Shows the practice board and hides the summary
+function showBoard() {
+    document.getElementById("practiceSummary").hidden = true;
+    document.getElementById("toolBoard").hidden = false;
+}
+
+// After the third invite: hide the board and show the summary
+function showPracticeSummary() {
+    document.getElementById("toolBoard").hidden = true;
+    document.getElementById("toolProgressText").textContent = "סיימתם את שלושת הזימונים";
+    document.getElementById("practiceSummaryTitle").textContent = practiceTexts.summaryTitle;
+    document.getElementById("practiceSummaryText").textContent = practiceTexts.summaryText;
+
+    const summary = document.getElementById("practiceSummary");
+    summary.hidden = false;
+    summary.focus(); // screen readers read the summary
+}
+
+// Progress dots: done dots stay lime, the current one gets a ring
+function updateProgressDots(currentIndex) {
+    document.querySelectorAll("#toolDots li").forEach(function (dot, index) {
+        dot.classList.toggle("is-done", index < currentIndex);
+        dot.classList.toggle("is-current", index === currentIndex);
     });
-    document.getElementById("toolExample").hidden = !toolState.isExampleRun; // example box only on the first run
-    toolState.currentNode = decisionTree.start;
-    renderDecisionTool(!toolState.isExampleRun);
 }
 
-// Marks a path step as done and writes the chosen answer next to it
-function markPathStep(step, answerText) {
-    const item = document.querySelector('#toolPath li[data-step="' + step + '"]');
-    item.classList.remove("is-current");
-    item.classList.add("is-done");
-    item.removeAttribute("aria-current");
-    item.querySelector(".path-answer").textContent = "· " + answerText;
-}
-
-// Marks a path step as the current one (lime ring + aria-current for screen readers)
-function setCurrentPathStep(step) {
-    const item = document.querySelector('#toolPath li[data-step="' + step + '"]');
-    item.classList.add("is-current");
-    item.setAttribute("aria-current", "step");
+// Marks the current dot as done (after a right choice)
+function markProgressDone(index) {
+    document.querySelectorAll("#toolDots li")[index].classList.add("is-done");
 }
 
 // Small helper: element with class and plain text

@@ -56,6 +56,8 @@
   --color-dark: #111820;
   --color-dark-raised: #1a232d;
   --color-lime: #C6F52D;
+  /* Hand-drawn marker stroke (SVG). Colors are hex because CSS variables do not work inside an SVG image */
+  --marker-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath fill='%23C6F52D' fill-opacity='.85' d='M4 8 C40 5 110 7 160 9 C178 10 190 9 198 12 C194 18 199 24 195 30 C198 35 194 40 197 44 C150 42 80 41 30 40 C18 40 9 41 2 39 C6 33 1 27 5 21 C2 16 6 12 4 8 Z'/%3E%3Cpath fill='%23B9EA1C' fill-opacity='.55' d='M9 22 C60 19 130 21 194 24 C196 30 193 36 195 42 C140 40 70 40 8 37 C11 32 6 27 9 22 Z'/%3E%3Cpath fill='%23E4FF8A' fill-opacity='.6' d='M14 14 C70 12 140 13 186 15 L186 17 C140 16 70 16 14 17 Z'/%3E%3C/svg%3E");
   --color-white: #FFFFFF;
   --color-cream: #F1F3E4;
   --color-muted-on-dark: #AAB4BA;
@@ -77,6 +79,7 @@ html {
 }
 
 body {
+  padding-top: var(--header-height); /* room for the fixed top bar */
   font-family: var(--font-primary);
   background-color: var(--color-dark);
   color: var(--color-white);
@@ -126,9 +129,11 @@ input:focus-visible,
 }
 
 /* ---------- 4. Header & navigation ---------- */
+/* Fixed (not sticky) because the bar sits inside <header> together with the intro */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  inset-inline: 0;
   z-index: 1030;
   background-color: rgba(17, 24, 32, 0.96);
   border-bottom: 1px solid var(--color-line-on-dark);
@@ -242,7 +247,7 @@ input:focus-visible,
 }
 
 .display-title {
-  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -266,7 +271,7 @@ input:focus-visible,
 .lead-text {
   font-size: clamp(1.15rem, 2vw, 1.4rem);
   font-weight: 700;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .intro p,
@@ -278,15 +283,43 @@ input:focus-visible,
   color: var(--color-muted-on-dark);
 }
 
-.intro-steps {
-  padding-inline-start: 1.25rem;
-  display: grid;
-  gap: 0.4rem;
+.intro-problem {
+  font-size: 1.1rem;
+  color: var(--color-white) !important;
 }
 
-.intro-steps li::marker {
-  color: var(--color-lime);
+/* 3 tools: number + bold title + short description, one per row */
+.intro-tools {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.intro-tools li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--color-line-on-dark);
+  border-radius: var(--radius);
+  background-color: rgba(17, 24, 32, 0.6);
+}
+
+.tool-num {
+  flex: none;
   font-weight: 800;
+  color: var(--color-lime);
+}
+
+.intro-tools strong {
+  color: var(--color-white);
+}
+
+.intro-bridge {
+  font-weight: 700;
+  color: var(--color-white) !important;
 }
 
 /* Temporary marker for sections still under construction */
@@ -351,7 +384,7 @@ input:focus-visible,
   /* Section keeps the image's 16:9 shape so its dark side stays behind the text */
   .intro {
     min-height: 56.25vw;
-    padding-block: 4.5rem;
+    padding-block: 2.5rem;
     display: flex;
     align-items: center;
   }
@@ -439,13 +472,7 @@ input:focus-visible,
   margin-bottom: 0.4rem;
 }
 
-.example-card {
-  padding: 1.25rem 1.5rem;
-  background-color: var(--color-white);
-  border-radius: var(--radius);
-  border: 1px solid rgba(17, 24, 32, 0.08);
-}
-
+/* Small bold label above an example ("המקרה") */
 .example-label {
   font-size: 0.85rem;
   font-weight: 800;
@@ -453,18 +480,179 @@ input:focus-visible,
   margin-bottom: 0.4rem;
 }
 
-.example-answer {
-  padding-top: 0.75rem;
-  border-top: 1px dashed rgba(17, 24, 32, 0.2);
-}
-
+/* Closing sentence at the end of each section */
 .closing-line {
   margin-top: 2.5rem;
   font-size: clamp(1.2rem, 2.4vw, 1.6rem);
   font-weight: 800;
 }
 
-/* ---------- 7c. Decision tool ---------- */
+/* ---------- 7b2. Section 2: channel scale ---------- */
+/* Hand-drawn highlighter on the key question.
+   An SVG "marker stroke" is stretched behind the words: two overlapping passes
+   (darker where they overlap), ragged ends and a slight tilt.
+   The stroke itself is the --marker-stroke token (in :root), shared with the clue words in the practice. */
+.mark-lime {
+  background-image: var(--marker-stroke);
+  background-repeat: no-repeat;
+  background-size: 100% 1.35em;      /* stroke a bit taller than the letters */
+  background-position: 0 60%;        /* slightly low and tilted, like a real marker pass */
+  white-space: nowrap;               /* keep the short question on one line (no single word left alone) */
+  padding-inline: 0.45em;            /* stroke extends past the words, like a quick hand movement */
+  padding-block: 0.1em;
+  margin-inline: -0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;       /* if the text wraps, each line gets its own stroke */
+}
+
+/* Three channel cards in a row, connected by arrows (RTL: next is to the left) */
+.channel-scale {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+/* One channel card; flex column so "the signal" can sit at the bottom */
+.channel-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  background-color: var(--color-white);
+  border: 2px solid rgba(17, 24, 32, 0.12);
+  border-radius: calc(var(--radius) * 1.25);
+}
+
+/* Arrow between cards (not after the last) – shows the order from simple to complex */
+.channel-card:not(:last-child)::after {
+  content: "←";
+  position: absolute;
+  inset-inline-end: -1.55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+/* The meeting card is the focus of the unit: dark card with lime border */
+.channel-card.is-meeting {
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border-color: var(--color-lime);
+}
+
+/* Small label above the channel name ("ערוץ 1") */
+.channel-step {
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--color-muted-on-light);
+  margin-bottom: 0.25rem;
+}
+
+.channel-card.is-meeting .channel-step {
+  color: var(--color-lime);
+}
+
+/* Channel name – the main title of each card */
+.channel-name {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+
+/* "When" line */
+.channel-when {
+  margin-bottom: 0.75rem;
+}
+
+/* "For example" box – cream background separates the example from the rule */
+.channel-example {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--color-cream);
+  border-radius: var(--radius);
+}
+
+/* Example box inside the dark meeting card */
+.channel-card.is-meeting .channel-example {
+  background-color: var(--color-dark-raised);
+}
+
+/* "למשל" label above the example text */
+.example-tag {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-bottom: 0.15rem;
+}
+
+/* "The signal": pushed to the bottom so all three line up */
+.channel-signal {
+  margin: auto 0 0;
+  padding-top: 0.75rem;
+  border-top: 2px solid var(--color-lime);
+  font-weight: 700;
+}
+
+/* "הסימן:" label */
+.signal-label {
+  font-weight: 800;
+}
+
+/* Rule of thumb: one dark strip */
+.rule-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.5rem;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  font-size: 1.1rem;
+}
+
+/* "כלל אצבע" pill */
+.rule-strip-label {
+  flex: none;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background-color: var(--color-lime);
+  color: var(--color-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Key words of the rule in lime */
+.rule-strip strong {
+  color: var(--color-lime);
+}
+
+/* Tablet and mobile: cards stacked one under the other */
+@media (max-width: 991.98px) {
+  .channel-scale {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  /* Arrow points down between stacked cards */
+  .channel-card:not(:last-child)::after {
+    content: "↓";
+    inset-inline-end: auto;
+    inset-inline-start: 50%;
+    top: auto;
+    bottom: -1.65rem;
+    transform: translateX(50%);
+  }
+}
+
+/* ---------- 7c. Practice: "Just before sending" ---------- */
+/* Dark practice box (the whole interactive area) */
 .decision-tool {
   margin-top: 3rem;
   padding: clamp(1.5rem, 4vw, 2.75rem);
@@ -486,101 +674,289 @@ input:focus-visible,
   display: none;
 }
 
+/* Practice title + instruction */
 .tool-title {
   font-size: clamp(1.8rem, 3.5vw, 2.6rem);
   font-weight: 800;
   margin-bottom: 0.5rem;
 }
 
-.tool-example {
-  margin-block: 1.25rem;
-  padding: 1rem 1.25rem;
-  border: 1px solid var(--color-line-on-dark);
-  border-radius: var(--radius);
+.tool-intro {
+  font-size: 1.1rem;
   color: var(--color-muted-on-dark);
+  margin-bottom: 1.5rem;
 }
 
-.tool-example .example-label,
-.tool-example strong {
-  color: var(--color-white);
+/* Progress: text + three dots in one row */
+.tool-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-/* Path: vertical line with dots; lime = passed / current */
-.tool-path {
+.tool-progress-text {
+  margin: 0;
+  font-weight: 800;
+}
+
+.progress-dots {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.9rem;
-  position: relative;
-}
-
-.tool-path::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0.55rem;
-  top: 0.6rem;
-  bottom: 0.6rem;
-  width: 2px;
-  background-color: var(--color-line-on-dark);
-}
-
-.tool-path li {
-  position: relative;
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--color-muted-on-dark);
+  gap: 0.5rem;
 }
 
-.path-dot {
-  flex: none;
-  width: 1.15rem;
-  height: 1.15rem;
+.progress-dots li {
+  width: 0.9rem;
+  height: 0.9rem;
   border-radius: 50%;
   border: 2px solid var(--color-line-on-dark);
-  background-color: var(--color-dark);
-  position: relative;
 }
 
-.path-label {
-  font-weight: 700;
-}
-
-.path-answer {
-  font-size: 0.95rem;
-}
-
-.tool-path li.is-done,
-.tool-path li.is-current {
-  color: var(--color-white);
-}
-
-.tool-path li.is-done .path-dot {
-  background-color: var(--color-lime);
-  border-color: var(--color-lime);
-}
-
-.tool-path li.is-current .path-dot {
+/* Current dot: lime ring; done dot: full lime */
+.progress-dots li.is-current {
   border-color: var(--color-lime);
   box-shadow: 0 0 0 4px rgba(198, 245, 45, 0.2);
 }
 
-.tool-stage {
-  min-height: 9rem;
+.progress-dots li.is-done {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+}
+
+/* Invite card: looks like a calendar invite (light card on the dark box) */
+.invite-card {
+  height: 100%;
+  padding: 1.5rem;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  border-radius: var(--radius);
+  border-top: 8px solid var(--color-lime);
+  transition: transform 0.3s ease;
+}
+
+/* Top line of the card: channel icon + label */
+.invite-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.invite-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: var(--color-cream);
+}
+
+/* Icons are line drawings in the text color */
+.invite-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  display: none;
+}
+
+/* Show only the icon that matches the card state (calendar by default) */
+.invite-card .icon-invite,
+.invite-card.is-email .icon-email,
+.invite-card.is-call .icon-call,
+.invite-card.is-meeting .icon-meeting {
+  display: block;
+}
+
+.invite-card.is-email .icon-invite,
+.invite-card.is-call .icon-invite,
+.invite-card.is-meeting .icon-invite {
+  display: none;
+}
+
+.invite-kind {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-muted-on-light);
+}
+
+/* After the check: the card "changes" – dark label, lime icon circle, small pop */
+.invite-card.is-email,
+.invite-card.is-call,
+.invite-card.is-meeting {
+  transform: scale(1.02);
+}
+
+.invite-card.is-email .invite-kind,
+.invite-card.is-call .invite-kind,
+.invite-card.is-meeting .invite-kind {
+  color: var(--color-dark);
+}
+
+.invite-card.is-email .invite-icon,
+.invite-card.is-call .invite-icon,
+.invite-card.is-meeting .invite-icon {
+  background-color: var(--color-lime);
+}
+
+.invite-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+/* Duration · participants in one line */
+.invite-meta {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.invite-meta li {
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background-color: var(--color-cream);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* The organizer's note – the text the learner must read, so full contrast */
+.invite-note {
+  margin-bottom: 1.25rem;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Clue words in the note: get the hand-drawn marker after the first choice (same marker as .mark-lime) */
+.invite-card.show-clues .clue {
+  background-image: var(--marker-stroke);
+  background-repeat: no-repeat;
+  background-size: 100% 1.2em;
+  background-position: 0 60%;
+  padding-inline: 0.2em;
+  margin-inline: -0.1em;
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Helper: the two questions to ask, always next to the card */
+.tool-helper {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--color-line-on-dark);
+  border-radius: var(--radius);
+}
+
+.tool-helper-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-lime);
+  margin-bottom: 0.4rem;
+}
+
+/* ① ② list: numbers are written in the HTML (same symbols as in the feedback), in lime */
+.tool-helper-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+}
+
+.helper-num {
+  color: var(--color-lime);
+  margin-inline-end: 0.35rem;
+}
+
+/* The question above the channel buttons */
+.tool-choice-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 800;
+  margin-bottom: 0.9rem;
+}
+
+/* Three channel buttons side by side (wrap on narrow screens) */
+.tool-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.choice-btn {
+  flex: 1 1 7rem;
+  padding-block: 0.75rem;
+  background-color: transparent;
+  border: 2px solid var(--color-white);
+  border-radius: 999px;
+  color: var(--color-white);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.choice-btn:hover,
+.choice-btn:active {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-dark);
+}
+
+/* ✗ mark: hidden until the button was a wrong choice */
+.choice-mark {
+  display: none;
+  margin-inline-end: 0.4rem;
+}
+
+/* A wrong choice: dashed muted border + ✗ (still clickable, the message explains what to do) */
+.choice-btn.is-tried,
+.choice-btn.is-tried:hover,
+.choice-btn.is-tried:active {
+  background-color: transparent;
+  border-style: dashed;
+  border-color: var(--color-muted-on-dark);
+  color: var(--color-muted-on-dark);
+}
+
+.choice-btn.is-tried .choice-mark {
+  display: inline;
+}
+
+/* The checkpoint: lime edge, like a stop sign before sending */
+.checkpoint {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-dark-raised);
+  border-inline-start: 6px solid var(--color-lime);
+}
+
+.checkpoint-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--color-lime);
+  margin-bottom: 0.5rem;
 }
 
 .tool-question {
-  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  font-size: clamp(1.25rem, 2.4vw, 1.6rem);
   font-weight: 800;
   line-height: 1.35;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .tool-question:focus {
   outline: none;
 }
 
+/* Yes / no buttons side by side */
 .tool-answers {
   display: flex;
   flex-wrap: wrap;
@@ -588,7 +964,7 @@ input:focus-visible,
 }
 
 .tool-answers .btn {
-  min-width: 8rem;
+  flex: 0 1 9rem;      /* equal buttons, side by side also on mobile */
 }
 
 /* Secondary button on dark surfaces */
@@ -607,28 +983,68 @@ input:focus-visible,
   color: var(--color-dark);
 }
 
-/* Result card */
-.tool-result:empty {
+/* Feedback area: space from the buttons above; hidden while empty */
+.tool-feedback {
+  margin-top: 1.25rem;
+}
+
+.tool-feedback:empty {
   display: none;
 }
 
+/* Feedback box: right answer (lime edge) or hint (cream box) */
+.practice-feedback {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  font-size: 1.05rem;
+}
+
+.practice-feedback p {
+  margin-bottom: 0.4rem;
+}
+
+.practice-feedback.is-correct {
+  background-color: var(--color-dark-raised);
+  border-inline-start: 6px solid var(--color-lime);
+}
+
+.practice-feedback.is-hint {
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  border-inline-start: 6px solid var(--color-dark);
+}
+
+/* Feedback title line ("✓ בדיוק." / "✗ עוד לא – ...") */
+.feedback-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-bottom: 0.4rem;
+}
+
+/* The two questions answered, after a right choice */
+.feedback-reasoning {
+  list-style: none;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* "Choose another channel" – the action line of a wrong-choice message */
+.feedback-action {
+  margin-top: 0.5rem;
+  font-weight: 800;
+}
+
+.tool-feedback:focus {
+  outline: none;
+}
+
+/* Recommendation card for an own invite */
 .result-card {
-  padding: 1.5rem;
+  padding: 1.25rem 1.5rem;
   border: 2px solid var(--color-lime);
   border-radius: var(--radius);
-}
-
-.result-kicker {
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--color-lime);
-  margin-bottom: 0.25rem;
-}
-
-.result-title {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 800;
-  margin-bottom: 1rem;
 }
 
 .result-card dl {
@@ -646,11 +1062,35 @@ input:focus-visible,
   color: var(--color-muted-on-dark);
 }
 
-.result-example {
+/* Buttons under the feedback, wrap on mobile */
+.tool-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--color-line-on-dark);
-  color: var(--color-white);
+}
+
+/* Summary after three invites: one big lime sentence */
+.practice-summary {
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--color-line-on-dark);
+}
+
+.practice-summary:focus {
+  outline: none;
+}
+
+.practice-summary-big {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-lime);
+  margin-bottom: 0.5rem;
+}
+
+.practice-summary-text {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
 }
 
 /* ---------- 7d. Prepare section ---------- */

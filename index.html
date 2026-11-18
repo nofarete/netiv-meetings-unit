@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>מסכמים ישיבה ומתקדמים לביצוע | נתיב</title>
     <meta name="description" content="יחידת למידה קצרה למנהלים על בחירת ערוץ תקשורת, היערכות לישיבה וסיכום החלטות ומשימות לביצוע.">
+    <meta name="keywords" content="ניהול ישיבות, סיכום ישיבה, אג'נדה, החלטות, חלוקת משימות, מנהלים, נתיב">
     <meta name="author" content="נופר ואופיר – קורס תכנות 3">
     <meta name="theme-color" content="#111820">
 
@@ -24,8 +25,11 @@
 <!-- Skip link for keyboard and screen-reader users -->
 <a class="skip-link" href="#main">דלגו לתוכן הראשי</a>
 
-<!-- ===== Header & main navigation ===== -->
-<header id="top" class="site-header">
+<!-- ===== Header: logo + main navigation + page intro (course requirement) ===== -->
+<header id="top">
+
+<!-- Fixed top bar: logo + main navigation -->
+<div class="site-header">
     <nav class="navbar navbar-expand-lg" aria-label="ניווט ראשי ביחידת הלמידה">
         <div class="container">
             <!-- Brand: typographic logo + path mark -->
@@ -54,11 +58,9 @@
             </div>
         </div>
     </nav>
-</header>
+</div>
 
-<main id="main" tabindex="-1">
-
-    <!-- ===== Section 1: Intro ===== -->
+    <!-- ===== Page intro (inside <header>) ===== -->
     <section id="intro" class="section section-dark intro" aria-labelledby="intro-title">
         <!-- Image 1 (AI-generated with ChatGPT – see docs/image-prompts.md).
              Desktop: full background, text sits on the image's dark area. Mobile: image above the text. -->
@@ -70,92 +72,142 @@
         <div class="container intro-content">
             <div class="row">
                 <div class="col-lg-6">
-                    <p class="eyebrow">יחידת למידה למנהלים · כ-10 דקות</p>
+                    <p class="eyebrow">יחידת למידה למנהלים · 10 דקות · משוב אישי בסוף</p>
                     <h1 id="intro-title" class="display-title">מסכמים ישיבה<br>ומתקדמים <span class="accent">לביצוע</span></h1>
-                    <p class="lead-text">ישיבה טובה לא נמדדת בזמן שישבנו יחד, אלא במה שהצלחנו לקדם.</p>
+                    <p class="lead-text">ישיבה טובה לא נמדדת בזמן שישבנו יחד – אלא במה שזז אחריה.</p>
 
-                    <p>מכירים את זה? קובעים ישיבה כדי לקדם נושא, מדברים על הרבה דברים, ובסוף לא לגמרי ברור מה הוחלט ומי אמור לעשות מה.</p>
-                    <p>ישיבות הן כלי חשוב לעבודה משותפת, אבל לא כל נושא דורש ישיבה. וגם כשכבר נפגשים, חשוב להגיע מוכנים ולצאת עם החלטות ומשימות ברורות.</p>
+                    <p class="intro-problem">שעה בחדר, הרבה רעיונות, ובסוף אף אחד לא בטוח מה הוחלט ומי אחראי. מוכר?</p>
+                    <p>ב-10 דקות תקבלו שלושה כלים פשוטים שהופכים ישיבות לממוקדות, ומשוב אישי שמראה לכם איפה אתם עומדים.</p>
 
-                    <p class="mb-2">ביחידה הקצרה הזו נעבור על שלושה דברים שיעזרו להפוך ישיבות לממוקדות ומקדמות יותר:</p>
-                    <ol class="intro-steps">
-                        <li>לבחור נכון מתי לקיים ישיבה ומתי אפשר להסתפק במייל או בערוץ אחר.</li>
-                        <li>להגיע לישיבה עם מטרה והיערכות מתאימה.</li>
-                        <li>לסיים את הישיבה עם החלטות, אחריות ומועד לביצוע.</li>
+                    <!-- The 3 tools = the 3 learning steps of the unit -->
+                    <ol class="intro-tools">
+                        <li><span class="tool-num" aria-hidden="true">01</span><span><strong>לבחור ערוץ:</strong> מתי באמת צריך ישיבה, ומתי מייל מספיק.</span></li>
+                        <li><span class="tool-num" aria-hidden="true">02</span><span><strong>להגיע מוכנים:</strong> מטרה, אג'נדה והאנשים הנכונים בחדר.</span></li>
+                        <li><span class="tool-num" aria-hidden="true">03</span><span><strong>לצאת עם ביצוע:</strong> החלטה, אחראי ומועד, לפני שקמים מהכיסא.</span></li>
                     </ol>
 
-                    <a class="btn btn-lime btn-lg mt-3" href="#meeting-or-email">מתחילים</a>
+                    <!-- Bridge to the decision tool in step 1 -->
+                    <p class="intro-bridge">לפני שקובעים את הישיבה הבאה – בואו נבדוק אם היא בכלל נחוצה.</p>
+                    <a class="btn btn-lime btn-lg mt-2" href="#meeting-or-email">מתחילים</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== Section 2: Meeting or email ===== -->
+</header>
+
+<main id="main" tabindex="-1">
+
+    <!-- ===== Section 2: Choose the channel (meeting / short call / email) ===== -->
     <section id="meeting-or-email" class="section section-light" aria-labelledby="meeting-title">
         <div class="container">
-            <p class="eyebrow">שלב 1 מתוך 3</p>
-            <h2 id="meeting-title" class="section-title mb-4">לא כל דבר צריך ישיבה</h2>
 
-            <div class="row gx-4 gy-4">
-                <!-- Instructional text + rule of thumb -->
-                <div class="col-lg-6">
-                    <p class="lead-text">לפני שקובעים פגישה, כדאי לעצור לרגע ולשאול: מה אנחנו צריכים להשיג?</p>
-                    <p>אם המטרה היא רק להעביר עדכון, לשתף מסמך או למסור מידע שאינו דורש דיון – ייתכן שמייל או הודעה יספיקו.</p>
-                    <p>לעומת זאת, כשצריך לחשוב יחד, לשמוע כמה נקודות מבט, לפתור בעיה, לתאם בין אנשים או לקבל החלטה משותפת – ישיבה יכולה להיות הדרך הנכונה.</p>
+            <!-- 1) Opening: one question to ask before sending an invite -->
+            <p class="eyebrow">שלב 1 מתוך 3 · לבחור ערוץ</p>
+            <h2 id="meeting-title" class="section-title">לא כל דבר צריך ישיבה</h2>
+            <p class="lead-text mb-5">לפני ששולחים זימון, עצרו ושאלו: <span class="mark-lime">מה אנחנו צריכים להשיג?</span></p>
 
-                    <aside class="rule-box" aria-labelledby="rule-title">
-                        <h3 id="rule-title" class="rule-title">כלל אצבע</h3>
-                        <p class="mb-0">אם נדרשת תגובה משותפת בזמן אמת – שקלו לקיים ישיבה. אם נדרש בעיקר להעביר מידע – בדקו אם אפשר לעשות זאת בערוץ פשוט יותר.</p>
-                    </aside>
+            <!-- 2) Three channels, from simple to complex. Each card: when + example + the signal -->
+            <h3 class="sub-title" id="channels-title">שלושה ערוצים, מהפשוט למורכב</h3>
+            <ol class="channel-scale" aria-labelledby="channels-title">
+                <li class="channel-card">
+                    <p class="channel-step">ערוץ 1</p>
+                    <h4 class="channel-name">מייל או הודעה</h4>
+                    <p class="channel-when"><strong>מתי:</strong> כשצריך רק להעביר מידע.</p>
+                    <p class="channel-example"><span class="example-tag">למשל</span>שעת הפעילות ביום חמישי <strong>זזה ל-09:00</strong>.</p>
+                    <p class="channel-signal"><span class="signal-label">הסימן:</span> אין מה להחליט, רק לעדכן.</p>
+                </li>
+                <li class="channel-card">
+                    <p class="channel-step">ערוץ 2</p>
+                    <h4 class="channel-name">שיחה קצרה</h4>
+                    <p class="channel-when"><strong>מתי:</strong> כשצריך להחליט או לתאם, אבל לא את כל הצוות.</p>
+                    <p class="channel-example"><span class="example-tag">למשל</span>צריך <strong>לאשר עם מנהל הרכש</strong> שינוי במועד ההזמנה.</p>
+                    <p class="channel-signal"><span class="signal-label">הסימן:</span> יש מה להחליט, אבל מעורבים רק שניים או שלושה אנשים.</p>
+                </li>
+                <li class="channel-card is-meeting">
+                    <p class="channel-step">ערוץ 3</p>
+                    <h4 class="channel-name">ישיבה ממוקדת</h4>
+                    <p class="channel-when"><strong>מתי:</strong> כשצריך לחשוב יחד, לשמוע כמה עמדות ולהחליט.</p>
+                    <p class="channel-example"><span class="example-tag">למשל</span><strong>שני צוותים חלוקים</strong> על סדרי העדיפויות, וצריך <strong>להסכים</strong> על חלוקת עבודה.</p>
+                    <p class="channel-signal"><span class="signal-label">הסימן:</span> יש מחלוקת או תלות בין כמה אנשים או צוותים.</p>
+                </li>
+            </ol>
+
+            <!-- 3) Rule of thumb in one strip -->
+            <aside class="rule-strip" aria-label="כלל אצבע">
+                <span class="rule-strip-label">כלל אצבע</span>
+                <p class="mb-0">צריך תגובה משותפת בזמן אמת? <strong>ישיבה.</strong> צריך בעיקר להעביר מידע? <strong>ערוץ פשוט יותר.</strong></p>
+            </aside>
+
+            <!-- 4) Practice: "Just before sending" – classify three invites (logic in js/app.js → practiceCases + decisionTree) -->
+            <div class="decision-tool" id="decisionTool" role="region" aria-labelledby="tool-title">
+
+                <!-- Practice header: title + instructions -->
+                <div class="tool-head">
+                    <p class="eyebrow">עכשיו תורכם</p>
+                    <h3 id="tool-title" class="tool-title">רגע לפני ששולחים</h3>
+                    <p class="tool-intro">שלושה זימונים מחכים לשליחה. קראו כל אחד, עצרו ושאלו את שתי השאלות – ובחרו את הערוץ המתאים.</p>
                 </div>
 
-                <!-- Two work examples -->
-                <div class="col-lg-6">
-                    <h3 class="sub-title">דוגמה מהעבודה</h3>
-                    <div class="row g-3">
-                        <div class="col-sm-6 col-lg-12">
-                            <article class="example-card h-100">
-                                <p class="example-label">מצב א׳</p>
-                                <p>צריך לעדכן את הצוות ששעת תחילת הפעילות ביום חמישי השתנתה ל-09:00.</p>
-                                <p class="example-answer mb-0"><strong>מה מתאים יותר?</strong> מייל או הודעה מסודרת, כל עוד אין צורך בדיון או בתיאום נוסף.</p>
-                            </article>
-                        </div>
-                        <div class="col-sm-6 col-lg-12">
-                            <article class="example-card h-100">
-                                <p class="example-label">מצב ב׳</p>
-                                <p>שני צוותים תלויים זה בזה, יש מחלוקת על סדרי העדיפויות, וצריך להגיע להסכמה על חלוקת העבודה.</p>
-                                <p class="example-answer mb-0"><strong>מה מתאים יותר?</strong> ישיבה ממוקדת, שבה אפשר לשמוע את הצדדים ולקבל החלטה.</p>
-                            </article>
-                        </div>
-                    </div>
+                <!-- Progress: "invite X of 3" + three dots (dots are decorative, the text is read) -->
+                <div class="tool-progress" id="toolProgress">
+                    <p class="tool-progress-text" id="toolProgressText">זימון 1 מתוך 3</p>
+                    <ol class="progress-dots" id="toolDots" aria-hidden="true">
+                        <li></li>
+                        <li></li>
+                        <li></li>
+                    </ol>
                 </div>
-            </div>
 
-            <!-- Interactive decision tool (logic in js/app.js → decisionTree) -->
-            <div class="decision-tool" id="decisionTool" aria-labelledby="tool-title">
-                <div class="row gx-4 gy-4">
-                    <div class="col-lg-5">
-                        <p class="eyebrow">כלי החלטה</p>
-                        <h3 id="tool-title" class="tool-title">צריך ישיבה?</h3>
-                        <p>לפני ששולחים זימון – בדיקה של חצי דקה.</p>
-
-                        <div class="tool-example" id="toolExample">
-                            <p class="example-label">דוגמת הפעלה</p>
-                            <p class="mb-2">מנהלת הפרויקט רוצה לעדכן את כל חברי הצוות שהגרסה המעודכנת של לוח הזמנים נמצאת בתיקייה המשותפת. אין שינוי בתפקידים או בלוחות הזמנים האישיים, ולא נדרשת החלטה.</p>
-                            <p class="mb-0"><strong>הפעילו את הכלי על המקרה הזה.</strong></p>
-                        </div>
-
-                        <!-- Visual path: steps the user has passed -->
-                        <ol class="tool-path" id="toolPath" aria-label="התקדמות בכלי ההחלטה">
-                            <li data-step="1"><span class="path-dot" aria-hidden="true"></span><span class="path-label">שאלה 1</span><span class="path-answer"></span></li>
-                            <li data-step="2"><span class="path-dot" aria-hidden="true"></span><span class="path-label">שאלה 2</span><span class="path-answer"></span></li>
-                            <li data-step="3"><span class="path-dot" aria-hidden="true"></span><span class="path-label">המלצה</span><span class="path-answer"></span></li>
-                        </ol>
+                <!-- Practice area: invite card (right) + helper, choice and feedback (left) -->
+                <div class="row gx-4 gy-4" id="toolBoard">
+                    <div class="col-lg-6">
+                        <!-- Invite card. JS adds is-email / is-call / is-meeting after a right choice (icon + label change),
+                             and show-clues after the first choice (clue words get the marker) -->
+                        <article class="invite-card" id="inviteCard" aria-labelledby="inviteTitle">
+                            <div class="invite-top">
+                                <!-- One icon per channel; CSS shows only the one that matches the card state -->
+                                <span class="invite-icon" aria-hidden="true">
+                                    <svg class="icon-invite" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
+                                    <svg class="icon-email" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                                    <svg class="icon-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+                                    <svg class="icon-meeting" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg>
+                                </span>
+                                <p class="invite-kind" id="inviteKind">זימון לישיבה</p>
+                            </div>
+                            <h4 class="invite-title" id="inviteTitle"></h4>
+                            <ul class="invite-meta" id="inviteMeta">
+                                <li id="inviteDuration"></li>
+                                <li id="inviteParticipants"></li>
+                            </ul>
+                            <!-- Organizer's note: built by JS from parts, clue words are wrapped in <span class="clue"> -->
+                            <p class="invite-note mb-0" id="inviteNote"></p>
+                        </article>
                     </div>
 
-                    <div class="col-lg-7">
-                        <!-- Current question or result is rendered here by JS -->
-                        <div class="tool-stage" id="toolStage">
+                    <div class="col-lg-6">
+                        <!-- Helper: the two questions to ask in your head -->
+                        <div class="tool-helper" id="toolHelper">
+                            <p class="tool-helper-title">✋ עצרו ושאלו</p>
+                            <ol class="tool-helper-list">
+                                <li><span class="helper-num" aria-hidden="true">①</span>יש מה להחליט או לתאם?</li>
+                                <li><span class="helper-num" aria-hidden="true">②</span>יש מחלוקת או תלות בין כמה אנשים?</li>
+                            </ol>
+                        </div>
+
+                        <!-- Choice: one click = one decision. Wrong choices get ✗ and stay clickable -->
+                        <div class="tool-choice" id="toolChoice" role="group" aria-labelledby="choiceTitle">
+                            <p class="tool-choice-title" id="choiceTitle">לאיזה ערוץ הזימון הזה מתאים?</p>
+                            <div class="tool-choice-buttons" id="toolChoiceButtons">
+                                <button type="button" class="btn choice-btn" data-channel="email"><span class="choice-mark" aria-hidden="true">✗</span>מייל</button>
+                                <button type="button" class="btn choice-btn" data-channel="call"><span class="choice-mark" aria-hidden="true">✗</span>שיחה קצרה</button>
+                                <button type="button" class="btn choice-btn" data-channel="meeting"><span class="choice-mark" aria-hidden="true">✗</span>ישיבה</button>
+                            </div>
+                        </div>
+
+                        <!-- Own invite only: the two questions one at a time (yes / no) -->
+                        <div class="checkpoint" id="checkpoint" hidden>
+                            <p class="checkpoint-title"><span aria-hidden="true">✋</span> רגע לפני ששולחים</p>
                             <p class="tool-question" id="toolQuestion" tabindex="-1"></p>
                             <div class="tool-answers" id="toolAnswers">
                                 <button type="button" class="btn btn-lime btn-lg" data-answer="yes">כן</button>
@@ -163,15 +215,29 @@
                             </div>
                         </div>
 
-                        <!-- Result (announced to screen readers) -->
-                        <div class="tool-result" id="toolResult" aria-live="polite"></div>
+                        <!-- Feedback (announced to screen readers; gets focus after a wrong choice) -->
+                        <div class="tool-feedback" id="toolFeedback" tabindex="-1" aria-live="polite"></div>
 
-                        <button type="button" class="btn btn-outline-light-strong mt-3" id="toolReset" hidden>בדיקה של נושא נוסף</button>
+                        <!-- Buttons after a right choice / an own result; JS shows only the relevant one -->
+                        <div class="tool-actions">
+                            <button type="button" class="btn btn-lime" id="toolNext" hidden>לזימון הבא</button>
+                            <button type="button" class="btn btn-lime" id="toolOwnAgain" hidden>בדיקה של זימון נוסף</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary after the three invites -->
+                <div class="practice-summary" id="practiceSummary" tabindex="-1" hidden>
+                    <p class="practice-summary-big" id="practiceSummaryTitle"></p>
+                    <p class="practice-summary-text" id="practiceSummaryText"></p>
+                    <div class="tool-actions">
+                        <button type="button" class="btn btn-lime" id="toolOwn">בדקו זימון משלכם</button>
+                        <button type="button" class="btn btn-outline-light-strong" id="toolRestart">מתחילים מחדש</button>
                     </div>
                 </div>
             </div>
 
-            <p class="closing-line">בוחרים את הערוץ לפי המטרה – לא לפי ההרגל.</p>
+            <p class="closing-line">בוחרים את הערוץ לפי המטרה, לא לפי ההרגל.</p>
         </div>
     </section>
 
@@ -475,6 +541,7 @@
                 </a>
                 <p class="footer-title">מסכמים ישיבה ומתקדמים לביצוע · יחידת למידה למנהלים ולמנהלות</p>
                 <p class="footer-meta">פותח על ידי נופר ואופיר · קורס תכנות 3 · 2026</p>
+                <p class="footer-meta">© 2026 נופר ואופיר · פרויקט לימודי בקורס תכנות 3</p>
             </div>
 
             <div class="col-md-3">
@@ -489,7 +556,7 @@
 
             <div class="col-md-4">
                 <h2 class="footer-heading">קרדיטים</h2>
-                <p class="footer-credits">Bootstrap (MIT) · Bootstrap Icons (MIT) · גופן Heebo (SIL OFL) · התמונות נוצרו באמצעות בינה מלאכותית (ChatGPT)</p>
+                <p class="footer-credits">Bootstrap (MIT) · גופן Heebo (SIL OFL) · התמונות נוצרו באמצעות בינה מלאכותית (ChatGPT)</p>
             </div>
         </div>
     </div>
