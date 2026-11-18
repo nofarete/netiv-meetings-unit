@@ -312,6 +312,77 @@ input:focus-visible,
   color: var(--color-dark);
 }
 
+/* ---------- 6b. Intro hero (image + text on its dark area) ---------- */
+.intro {
+  position: relative;
+  overflow: hidden;
+}
+
+.intro-media {
+  margin: 0;
+}
+
+.intro-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+/* Mobile/tablet: image above the text, cropped to the people */
+@media (max-width: 991.98px) {
+  .intro {
+    padding-top: 0;
+  }
+
+  .intro-media {
+    aspect-ratio: 4 / 3;
+    margin-bottom: 2.5rem;
+  }
+
+  .intro-media img {
+    object-position: 25% center;
+  }
+}
+
+/* Desktop: image fills the section; the text column sits on the image's dark side */
+@media (min-width: 992px) {
+  /* Section keeps the image's 16:9 shape so its dark side stays behind the text */
+  .intro {
+    min-height: 56.25vw;
+    padding-block: 4.5rem;
+    display: flex;
+    align-items: center;
+  }
+
+  .intro-media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .intro-media img {
+    object-position: left center;
+  }
+
+  /* Gradient keeps the text side dark for readable contrast (RTL: text on the right) */
+  .intro-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left,
+      rgba(17, 24, 32, 0.97) 0%,
+      rgba(17, 24, 32, 0.9) 42%,
+      rgba(17, 24, 32, 0.35) 60%,
+      rgba(17, 24, 32, 0) 75%);
+  }
+
+  .intro-content {
+    position: relative;
+    z-index: 1;
+  }
+}
+
 /* ---------- 7. Media & image placeholders ---------- */
 .media-frame {
   border-radius: var(--radius);
@@ -338,6 +409,606 @@ input:focus-visible,
     var(--color-dark-raised);
   color: var(--color-muted-on-dark);
   font-weight: 700;
+}
+
+/* ---------- 7b. Learning blocks (section 2+) ---------- */
+.section-light p {
+  max-width: var(--text-max);
+}
+
+.sub-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+/* Rule of thumb: dark callout with lime edge */
+.rule-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border-inline-start: 6px solid var(--color-lime);
+  border-radius: var(--radius);
+}
+
+.rule-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-lime);
+  margin-bottom: 0.4rem;
+}
+
+.example-card {
+  padding: 1.25rem 1.5rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  border: 1px solid rgba(17, 24, 32, 0.08);
+}
+
+.example-label {
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.example-answer {
+  padding-top: 0.75rem;
+  border-top: 1px dashed rgba(17, 24, 32, 0.2);
+}
+
+.closing-line {
+  margin-top: 2.5rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 800;
+}
+
+/* ---------- 7c. Decision tool ---------- */
+.decision-tool {
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+.decision-tool p {
+  max-width: none;
+}
+
+/* Eyebrow inside the dark tool (overrides the light-section style) */
+.decision-tool .eyebrow {
+  color: var(--color-lime);
+}
+
+.decision-tool .eyebrow::before {
+  display: none;
+}
+
+.tool-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.tool-example {
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line-on-dark);
+  border-radius: var(--radius);
+  color: var(--color-muted-on-dark);
+}
+
+.tool-example .example-label,
+.tool-example strong {
+  color: var(--color-white);
+}
+
+/* Path: vertical line with dots; lime = passed / current */
+.tool-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+  position: relative;
+}
+
+.tool-path::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.55rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 2px;
+  background-color: var(--color-line-on-dark);
+}
+
+.tool-path li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--color-muted-on-dark);
+}
+
+.path-dot {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-line-on-dark);
+  background-color: var(--color-dark);
+  position: relative;
+}
+
+.path-label {
+  font-weight: 700;
+}
+
+.path-answer {
+  font-size: 0.95rem;
+}
+
+.tool-path li.is-done,
+.tool-path li.is-current {
+  color: var(--color-white);
+}
+
+.tool-path li.is-done .path-dot {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+}
+
+.tool-path li.is-current .path-dot {
+  border-color: var(--color-lime);
+  box-shadow: 0 0 0 4px rgba(198, 245, 45, 0.2);
+}
+
+.tool-stage {
+  min-height: 9rem;
+}
+
+.tool-question {
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 1.5rem;
+}
+
+.tool-question:focus {
+  outline: none;
+}
+
+.tool-answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tool-answers .btn {
+  min-width: 8rem;
+}
+
+/* Secondary button on dark surfaces */
+.btn-outline-light-strong {
+  background-color: transparent;
+  border: 2px solid var(--color-white);
+  color: var(--color-white);
+  font-weight: 800;
+  border-radius: 999px;
+  padding-inline: 2rem;
+}
+
+.btn-outline-light-strong:hover,
+.btn-outline-light-strong:active {
+  background-color: var(--color-white);
+  color: var(--color-dark);
+}
+
+/* Result card */
+.tool-result:empty {
+  display: none;
+}
+
+.result-card {
+  padding: 1.5rem;
+  border: 2px solid var(--color-lime);
+  border-radius: var(--radius);
+}
+
+.result-kicker {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-lime);
+  margin-bottom: 0.25rem;
+}
+
+.result-title {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.result-card dl {
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.result-card dt {
+  font-weight: 800;
+}
+
+.result-card dd {
+  margin: 0;
+  color: var(--color-muted-on-dark);
+}
+
+.result-example {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--color-line-on-dark);
+  color: var(--color-white);
+}
+
+/* ---------- 7d. Prepare section ---------- */
+.muted-text {
+  color: var(--color-muted-on-dark);
+  max-width: var(--text-max);
+}
+
+.section-light .muted-text {
+  color: var(--color-muted-on-light);
+}
+
+/* Four preparation questions as a 2x2 grid of numbered blocks */
+.prep-questions {
+  list-style: none;
+  counter-reset: prep;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.prep-questions li {
+  counter-increment: prep;
+  padding: 1.1rem 1.25rem;
+  background-color: var(--color-dark-raised);
+  border: 1px solid var(--color-line-on-dark);
+  border-radius: var(--radius);
+}
+
+.prep-questions li::before {
+  content: "0" counter(prep);
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-lime);
+  margin-bottom: 0.25rem;
+}
+
+.prep-q {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.prep-questions p {
+  margin: 0;
+  color: var(--color-muted-on-dark);
+}
+
+/* Checklist card: light card on the dark section */
+.checklist-card {
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background-color: var(--color-cream);
+  color: var(--color-dark);
+  border-radius: calc(var(--radius) * 1.5);
+}
+
+.checklist-card fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.checklist-title {
+  float: none;
+  width: auto;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.checklist-hint {
+  color: var(--color-muted-on-light);
+  margin-bottom: 1.25rem;
+}
+
+.checklist-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Whole row is the touch target; checked state = lime fill + bold text */
+.check-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  background-color: var(--color-white);
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+}
+
+.check-item:has(input:checked) {
+  border-color: var(--color-dark);
+  background-color: var(--color-lime);
+}
+
+.check-item:has(input:checked) label {
+  font-weight: 700;
+}
+
+.check-item .form-check-input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0.15rem 0 0;
+  border: 2px solid var(--color-dark);
+  cursor: pointer;
+}
+
+.check-item .form-check-input:checked {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+}
+
+.check-item .form-check-input:focus-visible {
+  box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-dark);
+}
+
+.check-item label {
+  cursor: pointer;
+}
+
+/* Makes the whole card clickable for the checkbox */
+.check-item label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.checklist-note {
+  font-weight: 700;
+}
+
+@media (max-width: 575.98px) {
+  .prep-questions {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- 7e. Decisions section ---------- */
+.media-frame-light {
+  border-color: rgba(17, 24, 32, 0.15);
+}
+
+/* 4 details as a connected flow: numbered, with arrows between steps */
+.flow-steps {
+  list-style: none;
+  counter-reset: flow;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.flow-steps li {
+  counter-increment: flow;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1.25rem;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  border-radius: var(--radius);
+}
+
+.flow-steps li::before {
+  content: counter(flow);
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background-color: var(--color-lime);
+  color: var(--color-dark);
+  font-weight: 800;
+}
+
+/* Arrow pointing to the next step (RTL: leftwards) */
+.flow-steps li:not(:last-child)::after {
+  content: "←";
+  position: absolute;
+  inset-inline-end: -0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+.flow-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.flow-q {
+  color: var(--color-muted-on-dark);
+}
+
+/* Conversation transcript */
+.dialogue {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dialogue .line {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  border-start-start-radius: 0.25rem;
+}
+
+.speaker {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+
+/* Analysis: each quote labelled by its type */
+.analysis-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.analysis-list li {
+  padding: 0.9rem 1.1rem;
+  border: 1px solid rgba(17, 24, 32, 0.15);
+  border-radius: var(--radius);
+}
+
+.analysis-list li.is-key {
+  border: 2px solid var(--color-dark);
+  background-color: var(--color-white);
+}
+
+.tag {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
+  margin-bottom: 0.25rem;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  border-radius: 999px;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+.analysis-list li.is-key .tag {
+  background-color: var(--color-lime);
+  color: var(--color-dark);
+}
+
+/* Summary template table */
+.template-wrap {
+  overflow-x: auto;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.summary-table th {
+  padding: 1rem 1.1rem;
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font-weight: 800;
+  text-align: start;
+}
+
+.summary-table td {
+  padding: 1rem 1.1rem;
+  vertical-align: top;
+  border-top: 1px solid rgba(17, 24, 32, 0.1);
+}
+
+.row-prompt td {
+  color: var(--color-muted-on-light);
+  font-style: italic;
+}
+
+.row-badge {
+  display: inline-block;
+  margin-inline-end: 0.5rem;
+  padding: 0 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border-radius: 999px;
+  background-color: var(--color-lime);
+  color: var(--color-dark);
+}
+
+@media (max-width: 991.98px) {
+  .flow-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .flow-steps li::after {
+    display: none;
+  }
+}
+
+/* Mobile: table rows become stacked cards, each cell labelled */
+@media (max-width: 575.98px) {
+  .flow-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .summary-table,
+  .summary-table tbody,
+  .summary-table tr,
+  .summary-table td {
+    display: block;
+  }
+
+  .summary-table tr + tr {
+    border-top: 4px solid var(--color-cream);
+  }
+
+  .summary-table td {
+    border-top: 0;
+    padding-block: 0.5rem;
+  }
+
+  .summary-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 800;
+    font-style: normal;
+    color: var(--color-dark);
+  }
 }
 
 /* ---------- 8. Footer ---------- */

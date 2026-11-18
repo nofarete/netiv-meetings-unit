@@ -60,8 +60,15 @@
 
     <!-- ===== Section 1: Intro ===== -->
     <section id="intro" class="section section-dark intro" aria-labelledby="intro-title">
-        <div class="container">
-            <div class="row align-items-center gx-4 gy-5">
+        <!-- Image 1 (AI-generated with ChatGPT – see docs/image-prompts.md).
+             Desktop: full background, text sits on the image's dark area. Mobile: image above the text. -->
+        <figure class="intro-media">
+            <img src="assets/images/hero-meeting.jpg" width="1600" height="900"
+                 alt="צוות קטן בישיבה ממוקדת, מנהלת מצביעה על רשימה קצרה על הלוח">
+        </figure>
+
+        <div class="container intro-content">
+            <div class="row">
                 <div class="col-lg-6">
                     <p class="eyebrow">יחידת למידה למנהלים · כ-10 דקות</p>
                     <h1 id="intro-title" class="display-title">מסכמים ישיבה<br>ומתקדמים <span class="accent">לביצוע</span></h1>
@@ -79,25 +86,92 @@
 
                     <a class="btn btn-lime btn-lg mt-3" href="#meeting-or-email">מתחילים</a>
                 </div>
-
-                <div class="col-lg-6">
-                    <!-- Image placeholder: replace with assets/images/hero-meeting.jpg (see docs/image-prompts.md) -->
-                    <figure class="media-frame ratio ratio-16x9 mb-0">
-                        <div class="img-placeholder" role="img" aria-label="צוות קטן בישיבה ממוקדת, מנהלת מצביעה על רשימה קצרה על הלוח">
-                            <span>תמונה 1 · ישיבת צוות ממוקדת</span>
-                        </div>
-                    </figure>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== Section 2: Meeting or email (built in part 2) ===== -->
+    <!-- ===== Section 2: Meeting or email ===== -->
     <section id="meeting-or-email" class="section section-light" aria-labelledby="meeting-title">
         <div class="container">
             <p class="eyebrow">שלב 1 מתוך 3</p>
-            <h2 id="meeting-title" class="section-title">לא כל דבר צריך ישיבה</h2>
-            <p class="build-note">[מקטע בבנייה – חלק 2]</p>
+            <h2 id="meeting-title" class="section-title mb-4">לא כל דבר צריך ישיבה</h2>
+
+            <div class="row gx-4 gy-4">
+                <!-- Instructional text + rule of thumb -->
+                <div class="col-lg-6">
+                    <p class="lead-text">לפני שקובעים פגישה, כדאי לעצור לרגע ולשאול: מה אנחנו צריכים להשיג?</p>
+                    <p>אם המטרה היא רק להעביר עדכון, לשתף מסמך או למסור מידע שאינו דורש דיון – ייתכן שמייל או הודעה יספיקו.</p>
+                    <p>לעומת זאת, כשצריך לחשוב יחד, לשמוע כמה נקודות מבט, לפתור בעיה, לתאם בין אנשים או לקבל החלטה משותפת – ישיבה יכולה להיות הדרך הנכונה.</p>
+
+                    <aside class="rule-box" aria-labelledby="rule-title">
+                        <h3 id="rule-title" class="rule-title">כלל אצבע</h3>
+                        <p class="mb-0">אם נדרשת תגובה משותפת בזמן אמת – שקלו לקיים ישיבה. אם נדרש בעיקר להעביר מידע – בדקו אם אפשר לעשות זאת בערוץ פשוט יותר.</p>
+                    </aside>
+                </div>
+
+                <!-- Two work examples -->
+                <div class="col-lg-6">
+                    <h3 class="sub-title">דוגמה מהעבודה</h3>
+                    <div class="row g-3">
+                        <div class="col-sm-6 col-lg-12">
+                            <article class="example-card h-100">
+                                <p class="example-label">מצב א׳</p>
+                                <p>צריך לעדכן את הצוות ששעת תחילת הפעילות ביום חמישי השתנתה ל-09:00.</p>
+                                <p class="example-answer mb-0"><strong>מה מתאים יותר?</strong> מייל או הודעה מסודרת, כל עוד אין צורך בדיון או בתיאום נוסף.</p>
+                            </article>
+                        </div>
+                        <div class="col-sm-6 col-lg-12">
+                            <article class="example-card h-100">
+                                <p class="example-label">מצב ב׳</p>
+                                <p>שני צוותים תלויים זה בזה, יש מחלוקת על סדרי העדיפויות, וצריך להגיע להסכמה על חלוקת העבודה.</p>
+                                <p class="example-answer mb-0"><strong>מה מתאים יותר?</strong> ישיבה ממוקדת, שבה אפשר לשמוע את הצדדים ולקבל החלטה.</p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive decision tool (logic in js/app.js → decisionTree) -->
+            <div class="decision-tool" id="decisionTool" aria-labelledby="tool-title">
+                <div class="row gx-4 gy-4">
+                    <div class="col-lg-5">
+                        <p class="eyebrow">כלי החלטה</p>
+                        <h3 id="tool-title" class="tool-title">צריך ישיבה?</h3>
+                        <p>לפני ששולחים זימון – בדיקה של חצי דקה.</p>
+
+                        <div class="tool-example" id="toolExample">
+                            <p class="example-label">דוגמת הפעלה</p>
+                            <p class="mb-2">מנהלת הפרויקט רוצה לעדכן את כל חברי הצוות שהגרסה המעודכנת של לוח הזמנים נמצאת בתיקייה המשותפת. אין שינוי בתפקידים או בלוחות הזמנים האישיים, ולא נדרשת החלטה.</p>
+                            <p class="mb-0"><strong>הפעילו את הכלי על המקרה הזה.</strong></p>
+                        </div>
+
+                        <!-- Visual path: steps the user has passed -->
+                        <ol class="tool-path" id="toolPath" aria-label="התקדמות בכלי ההחלטה">
+                            <li data-step="1"><span class="path-dot" aria-hidden="true"></span><span class="path-label">שאלה 1</span><span class="path-answer"></span></li>
+                            <li data-step="2"><span class="path-dot" aria-hidden="true"></span><span class="path-label">שאלה 2</span><span class="path-answer"></span></li>
+                            <li data-step="3"><span class="path-dot" aria-hidden="true"></span><span class="path-label">המלצה</span><span class="path-answer"></span></li>
+                        </ol>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <!-- Current question or result is rendered here by JS -->
+                        <div class="tool-stage" id="toolStage">
+                            <p class="tool-question" id="toolQuestion" tabindex="-1"></p>
+                            <div class="tool-answers" id="toolAnswers">
+                                <button type="button" class="btn btn-lime btn-lg" data-answer="yes">כן</button>
+                                <button type="button" class="btn btn-outline-light-strong btn-lg" data-answer="no">לא</button>
+                            </div>
+                        </div>
+
+                        <!-- Result (announced to screen readers) -->
+                        <div class="tool-result" id="toolResult" aria-live="polite"></div>
+
+                        <button type="button" class="btn btn-outline-light-strong mt-3" id="toolReset" hidden>בדיקה של נושא נוסף</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="closing-line">בוחרים את הערוץ לפי המטרה – לא לפי ההרגל.</p>
         </div>
     </section>
 
@@ -105,8 +179,80 @@
     <section id="prepare" class="section section-dark" aria-labelledby="prepare-title">
         <div class="container">
             <p class="eyebrow">שלב 2 מתוך 3</p>
-            <h2 id="prepare-title" class="section-title">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
-            <p class="build-note">[מקטע בבנייה – חלק 3]</p>
+            <h2 id="prepare-title" class="section-title mb-4">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
+
+            <div class="row gx-4 gy-5 align-items-start">
+                <!-- Instructional text + the 4 preparation questions -->
+                <div class="col-lg-7">
+                    <p class="lead-text">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר.</p>
+                    <p class="muted-text">נושאים נוספים עולים, הדיון מתארך, ולא תמיד ברור מה צריך לצאת ממנו. הכנה קצרה מראש עוזרת למקד את הזמן המשותף ולתת למשתתפים אפשרות להגיע מוכנים.</p>
+
+                    <h3 class="sub-title mt-4">לפני ששולחים זימון, ודאו שאתם יודעים:</h3>
+                    <ol class="prep-questions">
+                        <li>
+                            <h4 class="prep-q">מה מטרת הישיבה?</h4>
+                            <p>מה צריך לקדם או להשיג?</p>
+                        </li>
+                        <li>
+                            <h4 class="prep-q">מה צריך לעלות לדיון?</h4>
+                            <p>אילו נושאים באמת דורשים שיחה משותפת?</p>
+                        </li>
+                        <li>
+                            <h4 class="prep-q">מי צריך להשתתף?</h4>
+                            <p>מי יכול לתרום לדיון או להיות שותף להחלטה?</p>
+                        </li>
+                        <li>
+                            <h4 class="prep-q">מה המשתתפים צריכים להכין?</h4>
+                            <p>האם יש מסמך, נתון או החלטה קודמת שכדאי לעבור עליהם?</p>
+                        </li>
+                    </ol>
+                    <p class="muted-text">לאחר מכן, שלחו מראש זימון עם אג'נדה מסודרת, כדי שהמשתתפים ידעו למה לצפות ויוכלו להיערך.</p>
+                </div>
+
+                <!-- Image 2 placeholder: replace with assets/images/prepare-agenda.jpg (see docs/image-prompts.md) -->
+                <div class="col-lg-5">
+                    <figure class="media-frame ratio ratio-4x3 mb-0">
+                        <div class="img-placeholder" role="img" aria-label="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
+                            <span>תמונה 2 · הכנת אג'נדה לפני ישיבה</span>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Preparation checklist (learning aid, not graded) -->
+            <div class="checklist-card" id="prepChecklist">
+                <fieldset>
+                    <legend id="checklist-title" class="checklist-title">לפני שליחת הזימון – בדיקה מהירה</legend>
+                    <p class="checklist-hint">סמנו את הפריטים שכבר הכנתם:</p>
+
+                    <div class="checklist-items">
+                        <div class="check-item">
+                            <input class="form-check-input" type="checkbox" id="prep1">
+                            <label for="prep1">הגדרתי מטרה ברורה לישיבה.</label>
+                        </div>
+                        <div class="check-item">
+                            <input class="form-check-input" type="checkbox" id="prep2">
+                            <label for="prep2">בחרתי נושאים שבאמת דורשים דיון משותף.</label>
+                        </div>
+                        <div class="check-item">
+                            <input class="form-check-input" type="checkbox" id="prep3">
+                            <label for="prep3">זיהיתי מי צריך להשתתף.</label>
+                        </div>
+                        <div class="check-item">
+                            <input class="form-check-input" type="checkbox" id="prep4">
+                            <label for="prep4">הכנתי אג'נדה מסודרת.</label>
+                        </div>
+                        <div class="check-item">
+                            <input class="form-check-input" type="checkbox" id="prep5">
+                            <label for="prep5">העברתי את האג'נדה והחומרים הרלוונטיים מראש.</label>
+                        </div>
+                    </div>
+
+                    <p class="checklist-note mb-0">ככל שיותר מהפריטים מוכנים מראש, כך גדל הסיכוי שהישיבה תהיה ממוקדת ותאפשר להתקדם.</p>
+                </fieldset>
+            </div>
+
+            <p class="closing-line">לא צריך הכנה מורכבת. צריך לדעת למה נפגשים, על מה מדברים ומי צריך להיות שם.</p>
         </div>
     </section>
 
@@ -114,8 +260,104 @@
     <section id="decisions" class="section section-light" aria-labelledby="decisions-title">
         <div class="container">
             <p class="eyebrow">שלב 3 מתוך 3</p>
-            <h2 id="decisions-title" class="section-title">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
-            <p class="build-note">[מקטע בבנייה – חלק 4]</p>
+            <h2 id="decisions-title" class="section-title mb-4">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
+
+            <div class="row gx-4 gy-5 align-items-start">
+                <!-- Instructional text -->
+                <div class="col-lg-7">
+                    <p class="lead-text">במהלך ישיבה עולים רעיונות, הצעות ודעות שונות. אבל חשוב להבחין בין משהו שעלה לדיון לבין החלטה שהתקבלה בפועל.</p>
+                    <p>החלטה צריכה להיות ברורה למשתתפים. אם בסיום הדיון כל אחד מבין משהו אחר – קשה להתקדם לביצוע.</p>
+                    <p>אחרי שמתקבלת החלטה, צריך לוודא שגם ברור מה עושים בעקבותיה, מי אחראי ומתי זה אמור לקרות.</p>
+                </div>
+
+                <!-- Image 3 placeholder: replace with assets/images/decisions-tasks.jpg (see docs/image-prompts.md) -->
+                <div class="col-lg-5">
+                    <figure class="media-frame media-frame-light ratio ratio-4x3 mb-0">
+                        <div class="img-placeholder" role="img" aria-label="שני עמיתים מוסיפים משימה ללוח בסיום ישיבה">
+                            <span>תמונה 3 · הוספת משימה ללוח בסיום ישיבה</span>
+                        </div>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- The 4 details: decision → task → owner → due date -->
+            <h3 class="sub-title mt-5">איך הופכים החלטה למשימה שאפשר לבצע?</h3>
+            <p>נשתמש בארבעה פרטים פשוטים:</p>
+            <ol class="flow-steps">
+                <li>
+                    <span class="flow-name">החלטה</span>
+                    <span class="flow-q">מה הוחלט?</span>
+                </li>
+                <li>
+                    <span class="flow-name">משימה</span>
+                    <span class="flow-q">מה צריך לעשות בפועל?</span>
+                </li>
+                <li>
+                    <span class="flow-name">אחראי</span>
+                    <span class="flow-q">מי לוקח אחריות לביצוע?</span>
+                </li>
+                <li>
+                    <span class="flow-name">מועד ביצוע</span>
+                    <span class="flow-q">עד מתי המשימה צריכה להסתיים?</span>
+                </li>
+            </ol>
+
+            <!-- Example: conversation + analysis -->
+            <div class="row gx-4 gy-4 mt-4">
+                <div class="col-lg-6">
+                    <h3 class="sub-title">דוגמה מתוך ישיבה</h3>
+                    <div class="dialogue" aria-label="קטע שיחה מתוך ישיבה">
+                        <p class="line"><span class="speaker">דנה</span>"אנחנו רואים שהלקוחות לא מקבלים את העדכון בזמן. אולי כדאי לשנות את אופן ההפצה."</p>
+                        <p class="line"><span class="speaker">אורי</span>"אפשר לשלוח את העדכון בכל יום ראשון בבוקר."</p>
+                        <p class="line"><span class="speaker">מיכל</span>"נשמע טוב. אז נתחיל כבר מהשבוע הקרוב. אורי, תכין את נוסח העדכון ותשלח אותו לצוות בכל יום ראשון עד 10:00."</p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h3 class="sub-title">מה אפשר להבין מהשיחה?</h3>
+                    <ul class="analysis-list">
+                        <li><span class="tag">רעיון שהועלה</span>"אולי כדאי לשנות את אופן ההפצה"</li>
+                        <li><span class="tag">הצעה</span>"אפשר לשלוח את העדכון בכל יום ראשון בבוקר"</li>
+                        <li><span class="tag">הסכמה על כיוון פעולה</span>"נתחיל כבר מהשבוע הקרוב"</li>
+                        <li class="is-key"><span class="tag">משימה עם אחראי ומועד</span>"אורי, תכין את נוסח העדכון ותשלח אותו לצוות בכל יום ראשון עד 10:00" – משימה קונקרטית שנגזרת מההחלטה.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <aside class="rule-box mt-4">
+                <p class="mb-0">אל תסתפקו ב"נדבר על זה" או "צריך לטפל בזה". ודאו שאפשר להבין מה הוחלט ומה הצעד הבא.</p>
+            </aside>
+
+            <!-- Summary template (illustration only – no data is saved) -->
+            <h3 class="sub-title mt-5" id="template-title">תבנית סיכום שאפשר לקחת לישיבה הבאה</h3>
+            <div class="template-wrap">
+                <table class="summary-table" aria-labelledby="template-title">
+                    <thead>
+                        <tr>
+                            <th scope="col">החלטה</th>
+                            <th scope="col">משימה</th>
+                            <th scope="col">אחראי</th>
+                            <th scope="col">מועד ביצוע</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-prompt">
+                            <td data-label="החלטה">מה הוחלט?</td>
+                            <td data-label="משימה">מה צריך לבצע?</td>
+                            <td data-label="אחראי">מי מבצע?</td>
+                            <td data-label="מועד ביצוע">עד מתי?</td>
+                        </tr>
+                        <tr class="row-example">
+                            <td data-label="החלטה"><span class="row-badge">דוגמה</span>שולחים ללקוחות עדכון קבוע בכל יום ראשון בבוקר</td>
+                            <td data-label="משימה">להכין את נוסח העדכון ולשלוח אותו לצוות</td>
+                            <td data-label="אחראי">אורי</td>
+                            <td data-label="מועד ביצוע">כל יום ראשון עד 10:00, החל מהשבוע הקרוב</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p class="closing-line">אם אי אפשר לענות על ארבע השאלות – כנראה שחסר פרט שצריך להשלים לפני שמסיימים את הישיבה.</p>
         </div>
     </section>
 
