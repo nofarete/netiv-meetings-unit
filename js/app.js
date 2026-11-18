@@ -6,7 +6,10 @@
 // Wait until the whole page (HTML) is loaded, then start every interactive part
 document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
+    initReadProgress();
     initDecisionTool();
+    initChecklist();
+    initMovesDemo();
     initAssessment();
 });
 
@@ -64,6 +67,27 @@ function highlightCurrentSection(navLinks) {
             observer.observe(section);
         }
     });
+}
+
+// ---------- Reading progress bar ----------
+
+// Fills the lime bar under the header according to how far the page was scrolled
+function initReadProgress() {
+    const bar = document.getElementById("readProgressBar");
+    if (!bar) {
+        return;
+    }
+
+    // Calculates the scrolled part of the page (0 = top, 1 = bottom) and draws it
+    function updateReadProgress() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight; // how much can be scrolled at all
+        const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
+        bar.style.transform = "scaleX(" + Math.min(progress, 1) + ")";
+    }
+
+    window.addEventListener("scroll", updateReadProgress);
+    window.addEventListener("resize", updateReadProgress); // page height changes on resize
+    updateReadProgress(); // correct value on load (e.g. after a refresh in the middle of the page)
 }
 
 // ---------- Practice: "Just before sending" (classify three invites) ----------
@@ -295,12 +319,12 @@ function loadCase(index, moveFocus) {
 // Builds the organizer's note from its parts; clue words are wrapped in a span (marker shown later by CSS)
 function buildNote(parts) {
     const note = document.getElementById("inviteNote");
-    note.replaceChildren(document.createTextNode("„"));   // opening quote mark
+    note.replaceChildren(createTextElement("span", "", "„"));   // opening quote mark
     parts.forEach(function (part) {
         // Clue words get class "clue"; plain parts are spans without a class
         note.appendChild(createTextElement("span", part.clue ? "clue" : "", part.text));
     });
-    note.appendChild(document.createTextNode("”"));      // closing quote mark
+    note.appendChild(createTextElement("span", "", "”"));      // closing quote mark
 }
 
 // Returns the card, the choice buttons and the feedback to the starting state
@@ -478,6 +502,74 @@ function createTextElement(tagName, className, text) {
     }
     element.textContent = text;
     return element;
+}
+
+// ---------- Preparation checklist: live counter ----------
+
+// Texts of the counter under the checklist (content: spec/content.md, section 3)
+const checklistTexts = {
+    progress: " מתוך ",          // "3 מתוך 5 מוכנים"
+    ready: " מוכנים",
+    complete: "✓ הכול מוכן – אפשר לשלוח את הזימון."
+};
+
+// Updates "X of 5 ready" on every change; a learning aid only (nothing is saved or graded)
+function initChecklist() {
+    const checklist = document.getElementById("prepChecklist");
+    if (!checklist) {
+        return;
+    }
+    const boxes = checklist.querySelectorAll("input[type=checkbox]");
+    const status = document.getElementById("checklistStatus");
+
+    // One listener on the card for all 5 checkboxes (event delegation, "change" bubbles up)
+    checklist.addEventListener("change", function () {
+        const checkedCount = checklist.querySelectorAll("input[type=checkbox]:checked").length;
+        const isComplete = checkedCount === boxes.length;
+        status.textContent = isComplete
+            ? checklistTexts.complete
+            : checkedCount + checklistTexts.progress + boxes.length + checklistTexts.ready;
+        status.classList.toggle("is-complete", isComplete);
+    });
+}
+
+// ---------- Demo: the 4 discussion moves inside a conversation ----------
+
+// Explanation for each move (content: spec/content.md, section 4). Keys match data-move in the HTML.
+const moveNotes = {
+    1: "דנה פותחת בבעיה שצריך לפתור – זה מה שהשיחה צריכה לקדם.",
+    2: "אורי מציע פתרון קונקרטי. זה הזמן לשמוע עוד דעות ומידע.",
+    3: "מיכל אומרת בקול את הכיוון המוסכם – מכאן זו החלטה, לא עוד רעיון.",
+    4: "מיכל הופכת את ההחלטה למשימה: מה, מי ועד מתי."
+};
+
+// A move button highlights its line in the conversation and shows the explanation
+function initMovesDemo() {
+    const buttons = document.getElementById("moveButtons");
+    if (!buttons) {
+        return;
+    }
+
+    // One listener for the 4 move buttons (event delegation)
+    buttons.addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-move]");
+        if (!button) {
+            return;
+        }
+        const move = button.dataset.move;   // "1" – "4"
+
+        // Only the clicked button is pressed (aria-pressed tells screen readers which one is on)
+        buttons.querySelectorAll("button[data-move]").forEach(function (item) {
+            item.setAttribute("aria-pressed", item === button ? "true" : "false");
+        });
+
+        // Highlight the matching line(s) in the conversation
+        document.querySelectorAll(".moves-demo .line").forEach(function (line) {
+            line.classList.toggle("is-highlight", line.dataset.move === move);
+        });
+
+        document.getElementById("moveNote").textContent = moveNotes[move];
+    });
 }
 
 // ---------- Assessment: configuration ----------

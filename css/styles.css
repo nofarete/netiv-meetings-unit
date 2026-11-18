@@ -88,7 +88,8 @@ body {
 
 /* Keep anchored section titles visible below the sticky header */
 section[id],
-main[id] {
+main[id],
+#summaryTemplate {
   scroll-margin-top: var(--header-height);
 }
 
@@ -141,6 +142,23 @@ input:focus-visible,
 
 .site-header .navbar {
   min-height: var(--header-height);
+}
+
+/* Reading progress bar at the bottom edge of the fixed header.
+   JS sets scaleX from 0 to 1; it grows from the right (RTL start). */
+.read-progress {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 4px;
+}
+
+.read-progress-bar {
+  display: block;
+  height: 100%;
+  background-color: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: right center;
 }
 
 .brand {
@@ -455,36 +473,32 @@ input:focus-visible,
   margin-bottom: 1rem;
 }
 
-/* Rule of thumb: dark callout with lime edge */
-.rule-box {
-  margin-top: 1.5rem;
-  padding: 1.25rem 1.5rem;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  border-inline-start: 6px solid var(--color-lime);
-  border-radius: var(--radius);
-}
-
-.rule-title {
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--color-lime);
-  margin-bottom: 0.4rem;
-}
-
-/* Small bold label above an example ("המקרה") */
-.example-label {
-  font-size: 0.85rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  margin-bottom: 0.4rem;
-}
-
 /* Closing sentence at the end of each section */
 .closing-line {
   margin-top: 2.5rem;
   font-size: clamp(1.2rem, 2.4vw, 1.6rem);
   font-weight: 800;
+}
+
+/* Block labels: one visual language for the type of each block
+   is-example = "דוגמה" (outlined), is-tool = "קחו איתכם" (lime). Practice blocks use the "עכשיו תורכם" eyebrow. */
+.block-label {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.block-label.is-example {
+  border: 2px solid currentColor;
+}
+
+.block-label.is-tool {
+  background-color: var(--color-lime);
+  color: var(--color-dark);
 }
 
 /* ---------- 7b2. Section 2: channel scale ---------- */
@@ -1103,43 +1117,71 @@ input:focus-visible,
   color: var(--color-muted-on-light);
 }
 
-/* Four preparation questions as a 2x2 grid of numbered blocks */
-.prep-questions {
-  list-style: none;
-  counter-reset: prep;
-  padding: 0;
-  margin: 0 0 1.5rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+/* Agenda example: a light "document" on the dark section */
+.agenda-example {
+  margin-top: 3rem;
 }
 
-.prep-questions li {
-  counter-increment: prep;
-  padding: 1.1rem 1.25rem;
-  background-color: var(--color-dark-raised);
-  border: 1px solid var(--color-line-on-dark);
+.agenda-intro {
+  color: var(--color-muted-on-dark);
+  margin-bottom: 1rem;
+}
+
+.agenda-doc {
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  border-radius: calc(var(--radius) * 1.25);
+  border-top: 8px solid var(--color-lime);
+}
+
+.agenda-kicker {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-muted-on-light);
+  margin-bottom: 0.15rem;
+}
+
+.agenda-title {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+}
+
+/* Each agenda part (goal / topics / participants / prepare) */
+.agenda-part {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.15rem;
+  background-color: var(--color-cream);
   border-radius: var(--radius);
 }
 
-.prep-questions li::before {
-  content: "0" counter(prep);
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: var(--color-lime);
-  margin-bottom: 0.25rem;
-}
-
-.prep-q {
+.agenda-part-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 1.1rem;
   font-weight: 800;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 
-.prep-questions p {
-  margin: 0;
-  color: var(--color-muted-on-dark);
+/* Number badge = one of the 4 questions a good agenda answers */
+.agenda-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background-color: var(--color-dark);
+  color: var(--color-lime);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+/* Agenda topics table on the cream part */
+.agenda-table {
+  background-color: var(--color-white);
 }
 
 /* Checklist card: light card on the dark section */
@@ -1227,46 +1269,57 @@ input:focus-visible,
   inset: 0;
 }
 
-.checklist-note {
-  font-weight: 700;
+/* Live counter under the checklist; "is-complete" when all 5 are checked */
+.checklist-status {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  background-color: var(--color-white);
+  font-weight: 800;
 }
 
-@media (max-width: 575.98px) {
-  .prep-questions {
-    grid-template-columns: 1fr;
-  }
+.checklist-status.is-complete {
+  background-color: var(--color-dark);
+  color: var(--color-lime);
 }
 
-/* ---------- 7e. Decisions section ---------- */
+/* ---------- 7e. Decisions section: run the discussion and summarize ---------- */
 .media-frame-light {
   border-color: rgba(17, 24, 32, 0.15);
 }
 
-/* 4 details as a connected flow: numbered, with arrows between steps */
-.flow-steps {
+/* 4 moves as connected dark cards, with arrows between them (RTL: next is to the left) */
+.moves {
   list-style: none;
-  counter-reset: flow;
   padding: 0;
   margin: 1rem 0 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
-.flow-steps li {
-  counter-increment: flow;
+.move-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
   padding: 1.25rem;
   background-color: var(--color-dark);
   color: var(--color-white);
   border-radius: var(--radius);
 }
 
-.flow-steps li::before {
-  content: counter(flow);
+.move-card:not(:last-child)::after {
+  content: "←";
+  position: absolute;
+  inset-inline-end: -1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 800;
+  color: var(--color-dark);
+}
+
+/* Move number: lime circle */
+.move-num {
   width: 2rem;
   height: 2rem;
   display: grid;
@@ -1278,25 +1331,85 @@ input:focus-visible,
   font-weight: 800;
 }
 
-/* Arrow pointing to the next step (RTL: leftwards) */
-.flow-steps li:not(:last-child)::after {
-  content: "←";
-  position: absolute;
-  inset-inline-end: -0.85rem;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1;
+.move-name {
+  font-size: 1.25rem;
   font-weight: 800;
+  margin-bottom: 0.25rem;
+}
+
+.move-what {
+  color: var(--color-muted-on-dark);
+  margin-bottom: 0.9rem;
+}
+
+/* "What to say": the practical phrase, pushed to the bottom so all four line up */
+.move-say {
+  margin: auto 0 0;
+  padding: 0.7rem 0.85rem;
+  background-color: var(--color-dark-raised);
+  border-inline-start: 4px solid var(--color-lime);
+  font-weight: 700;
+}
+
+.move-say-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--color-lime);
+}
+
+/* Demo: the moves inside a conversation */
+.moves-demo {
+  margin-top: 3rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border: 2px solid var(--color-dark);
+  border-radius: calc(var(--radius) * 1.25);
+}
+
+.demo-hint {
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+/* Move buttons: stacked list, the pressed one is dark */
+.move-buttons {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.move-btn {
+  text-align: start;
+  padding: 0.65rem 1rem;
+  background-color: var(--color-white);
+  border: 2px solid var(--color-dark);
+  border-radius: 999px;
+  color: var(--color-dark);
+  font-weight: 800;
+}
+
+.move-btn:hover {
+  background-color: var(--color-lime);
+  border-color: var(--color-dark);
   color: var(--color-dark);
 }
 
-.flow-name {
-  font-size: 1.25rem;
-  font-weight: 800;
+.move-btn[aria-pressed="true"] {
+  background-color: var(--color-dark);
+  color: var(--color-lime);
 }
 
-.flow-q {
-  color: var(--color-muted-on-dark);
+/* Explanation of the selected move (hidden while empty) */
+.move-note {
+  margin: 0;
+  padding: 0.9rem 1.1rem;
+  background-color: var(--color-white);
+  border-inline-start: 6px solid var(--color-lime);
+  font-weight: 700;
+}
+
+.move-note:empty {
+  display: none;
 }
 
 /* Conversation transcript */
@@ -1309,8 +1422,24 @@ input:focus-visible,
   margin: 0;
   padding: 0.9rem 1.1rem;
   background-color: var(--color-white);
+  border: 2px solid transparent;
   border-radius: var(--radius);
   border-start-start-radius: 0.25rem;
+  transition: border-color 0.2s ease;
+}
+
+/* The line of the selected move: dark border + hand-drawn marker on the words */
+.dialogue .line.is-highlight {
+  border-color: var(--color-dark);
+}
+
+.dialogue .line.is-highlight .line-text {
+  background-image: var(--marker-stroke);
+  background-repeat: no-repeat;
+  background-size: 100% 1.2em;
+  background-position: 0 60%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .speaker {
@@ -1320,49 +1449,45 @@ input:focus-visible,
   margin-bottom: 0.2rem;
 }
 
-/* Analysis: each quote labelled by its type */
-.analysis-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.analysis-list li {
-  padding: 0.9rem 1.1rem;
-  border: 1px solid rgba(17, 24, 32, 0.15);
+/* Summary comparison: not enough (outlined) vs can be done (white card) */
+.summary-compare {
+  height: 100%;
+  padding: 1.25rem 1.4rem;
   border-radius: var(--radius);
 }
 
-.analysis-list li.is-key {
-  border: 2px solid var(--color-dark);
+.summary-compare.is-bad {
+  border: 2px dashed var(--color-muted-on-light);
+}
+
+.summary-compare.is-good {
   background-color: var(--color-white);
+  border: 2px solid var(--color-dark);
 }
 
-.tag {
-  display: inline-block;
-  margin-inline-end: 0.5rem;
-  margin-bottom: 0.25rem;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.85rem;
+.compare-title {
+  font-size: 1.15rem;
   font-weight: 800;
-  border-radius: 999px;
-  background-color: var(--color-dark);
-  color: var(--color-white);
+  margin-bottom: 0.75rem;
 }
 
-.analysis-list li.is-key .tag {
-  background-color: var(--color-lime);
-  color: var(--color-dark);
+.compare-quote {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Summary template table */
+.compare-missing {
+  padding: 0.5rem 0.75rem;
+  background-color: var(--color-white);
+  border-radius: var(--radius);
+}
+
+/* Shared table style (agenda + summary template); stacks into cards on mobile */
 .template-wrap {
   overflow-x: auto;
 }
 
-.summary-table {
+.stack-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
@@ -1371,23 +1496,27 @@ input:focus-visible,
   overflow: hidden;
 }
 
-.summary-table th {
-  padding: 1rem 1.1rem;
+.stack-table th {
+  padding: 0.85rem 1rem;
   background-color: var(--color-dark);
   color: var(--color-white);
   font-weight: 800;
   text-align: start;
+  vertical-align: top;
 }
 
-.summary-table td {
-  padding: 1rem 1.1rem;
+.stack-table td {
+  padding: 0.85rem 1rem;
   vertical-align: top;
   border-top: 1px solid rgba(17, 24, 32, 0.1);
 }
 
-.row-prompt td {
-  color: var(--color-muted-on-light);
-  font-style: italic;
+/* Guiding question under each column name of the summary template */
+.th-q {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-lime);
 }
 
 .row-badge {
@@ -1401,23 +1530,24 @@ input:focus-visible,
   color: var(--color-dark);
 }
 
+/* Tablet: moves in 2 columns, arrows hidden */
 @media (max-width: 991.98px) {
-  .flow-steps {
+  .moves {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .flow-steps li::after {
+  .move-card::after {
     display: none;
   }
 }
 
-/* Mobile: table rows become stacked cards, each cell labelled */
+/* Mobile: moves in one column; table rows become stacked cards, each cell labelled */
 @media (max-width: 575.98px) {
-  .flow-steps {
+  .moves {
     grid-template-columns: 1fr;
   }
 
-  .summary-table thead {
+  .stack-table thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1425,28 +1555,27 @@ input:focus-visible,
     clip: rect(0 0 0 0);
   }
 
-  .summary-table,
-  .summary-table tbody,
-  .summary-table tr,
-  .summary-table td {
+  .stack-table,
+  .stack-table tbody,
+  .stack-table tr,
+  .stack-table td {
     display: block;
   }
 
-  .summary-table tr + tr {
+  .stack-table tr + tr {
     border-top: 4px solid var(--color-cream);
   }
 
-  .summary-table td {
+  .stack-table td {
     border-top: 0;
     padding-block: 0.5rem;
   }
 
-  .summary-table td::before {
+  .stack-table td::before {
     content: attr(data-label);
     display: block;
     font-size: 0.8rem;
     font-weight: 800;
-    font-style: normal;
     color: var(--color-dark);
   }
 }
@@ -1785,6 +1914,54 @@ input:focus-visible,
 
 .consult-status.is-full {
   color: var(--color-lime);
+}
+
+/* Takeaways after the feedback: 4 rows "when → what → link" */
+.takeaways {
+  margin-top: 2rem;
+  padding: clamp(1.25rem, 3.5vw, 2rem);
+  border: 2px solid var(--color-lime);
+  border-radius: calc(var(--radius) * 1.25);
+}
+
+.takeaway-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.takeaway-list li {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-line-on-dark);
+}
+
+.takeaway-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.takeaway-when {
+  font-weight: 800;
+  color: var(--color-lime);
+}
+
+.takeaway-link {
+  color: var(--color-white);
+  font-weight: 700;
+}
+
+/* Mobile: "when" above "what", link under them */
+@media (max-width: 575.98px) {
+  .takeaway-list li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
 }
 
 /* ---------- 8. Footer ---------- */

@@ -58,6 +58,8 @@
             </div>
         </div>
     </nav>
+    <!-- Reading progress: thin lime bar that fills while scrolling (decorative; js/app.js → initReadProgress) -->
+    <div class="read-progress" aria-hidden="true"><span class="read-progress-bar" id="readProgressBar"></span></div>
 </div>
 
     <!-- ===== Page intro (inside <header>) ===== -->
@@ -241,38 +243,17 @@
         </div>
     </section>
 
-    <!-- ===== Section 3: Prepare (built in part 3) ===== -->
+    <!-- ===== Section 3: Prepare ===== -->
     <section id="prepare" class="section section-dark" aria-labelledby="prepare-title">
         <div class="container">
-            <p class="eyebrow">שלב 2 מתוך 3</p>
+            <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
             <h2 id="prepare-title" class="section-title mb-4">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
 
-            <div class="row gx-4 gy-5 align-items-start">
-                <!-- Instructional text + the 4 preparation questions -->
+            <div class="row gx-4 gy-5 align-items-center">
+                <!-- Short explanation: the 4 questions a good agenda answers -->
                 <div class="col-lg-7">
                     <p class="lead-text">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר.</p>
-                    <p class="muted-text">נושאים נוספים עולים, הדיון מתארך, ולא תמיד ברור מה צריך לצאת ממנו. הכנה קצרה מראש עוזרת למקד את הזמן המשותף ולתת למשתתפים אפשרות להגיע מוכנים.</p>
-
-                    <h3 class="sub-title mt-4">לפני ששולחים זימון, ודאו שאתם יודעים:</h3>
-                    <ol class="prep-questions">
-                        <li>
-                            <h4 class="prep-q">מה מטרת הישיבה?</h4>
-                            <p>מה צריך לקדם או להשיג?</p>
-                        </li>
-                        <li>
-                            <h4 class="prep-q">מה צריך לעלות לדיון?</h4>
-                            <p>אילו נושאים באמת דורשים שיחה משותפת?</p>
-                        </li>
-                        <li>
-                            <h4 class="prep-q">מי צריך להשתתף?</h4>
-                            <p>מי יכול לתרום לדיון או להיות שותף להחלטה?</p>
-                        </li>
-                        <li>
-                            <h4 class="prep-q">מה המשתתפים צריכים להכין?</h4>
-                            <p>האם יש מסמך, נתון או החלטה קודמת שכדאי לעבור עליהם?</p>
-                        </li>
-                    </ol>
-                    <p class="muted-text">לאחר מכן, שלחו מראש זימון עם אג'נדה מסודרת, כדי שהמשתתפים ידעו למה לצפות ויוכלו להיערך.</p>
+                    <p class="muted-text">הכנה של כמה דקות ממקדת את הזמן המשותף ומאפשרת לכולם להגיע מוכנים. אג'נדה טובה עונה על ארבע שאלות: <strong class="text-white">למה נפגשים, על מה מדברים, מי צריך להיות שם ומה מכינים מראש.</strong></p>
                 </div>
 
                 <!-- Image 2 placeholder: replace with assets/images/prepare-agenda.jpg (see docs/image-prompts.md) -->
@@ -285,8 +266,77 @@
                 </div>
             </div>
 
-            <!-- Preparation checklist (learning aid, not graded) -->
+            <!-- Example: an agenda for the meeting that stayed a meeting in the practice of step 1 -->
+            <div class="agenda-example">
+                <p class="block-label is-example">דוגמה</p>
+                <p class="agenda-intro">כך נראית אג'נדה לזימון „חלוקת עבודה לרבעון” – הזימון שנשאר ישיבה בתרגול של שלב 1:</p>
+
+                <article class="agenda-doc" aria-labelledby="agenda-title">
+                    <p class="agenda-kicker">זימון לישיבה · 60 דק'</p>
+                    <h3 class="agenda-title" id="agenda-title">חלוקת עבודה לרבעון</h3>
+
+                    <!-- 1) Goal -->
+                    <div class="agenda-part">
+                        <h4 class="agenda-part-title"><span class="agenda-num" aria-hidden="true">1</span>מטרה</h4>
+                        <p class="mb-0">להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה ברבעון הבא.</p>
+                    </div>
+
+                    <!-- 2) Topics: topic / why / expected outcome / time -->
+                    <div class="agenda-part">
+                        <h4 class="agenda-part-title" id="agenda-topics-title"><span class="agenda-num" aria-hidden="true">2</span>נושאים לדיון</h4>
+                        <table class="stack-table agenda-table" aria-labelledby="agenda-topics-title">
+                            <thead>
+                                <tr>
+                                    <th scope="col">נושא</th>
+                                    <th scope="col">למה דנים בו</th>
+                                    <th scope="col">מה צריך לצאת ממנו</th>
+                                    <th scope="col">זמן</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="נושא">הצרכים של כל צוות</td>
+                                    <td data-label="למה דנים בו">לראות את התמונה המלאה</td>
+                                    <td data-label="מה צריך לצאת ממנו">רשימה משותפת של הצרכים</td>
+                                    <td data-label="זמן">10 דק'</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="נושא">אילו פרויקטים קודמים</td>
+                                    <td data-label="למה דנים בו">יש יותר צרכים מאנשים</td>
+                                    <td data-label="מה צריך לצאת ממנו">סדר עדיפויות מוסכם</td>
+                                    <td data-label="זמן">25 דק'</td>
+                                </tr>
+                                <tr>
+                                    <td data-label="נושא">חלוקת האנשים</td>
+                                    <td data-label="למה דנים בו">להפוך את סדר העדיפויות לעבודה</td>
+                                    <td data-label="מה צריך לצאת ממנו">שיבוץ: מי עובד באיזה פרויקט, ומתי</td>
+                                    <td data-label="זמן">25 דק'</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- 3) Participants + 4) What to prepare -->
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="agenda-part mb-0">
+                                <h4 class="agenda-part-title"><span class="agenda-num" aria-hidden="true">3</span>משתתפים</h4>
+                                <p class="mb-0">מנהלי שני הצוותים וראשי הצוותים – מי שמחליט ומי שמכיר את העומס.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="agenda-part mb-0">
+                                <h4 class="agenda-part-title"><span class="agenda-num" aria-hidden="true">4</span>להכין מראש</h4>
+                                <p class="mb-0">כל צוות מביא רשימת פרויקטים לפי עדיפות, וכמה אנשים כל פרויקט צריך.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Preparation checklist (learning aid, not graded) + live counter -->
             <div class="checklist-card" id="prepChecklist">
+                <p class="block-label is-tool">קחו איתכם</p>
                 <fieldset>
                     <legend id="checklist-title" class="checklist-title">לפני שליחת הזימון – בדיקה מהירה</legend>
                     <p class="checklist-hint">סמנו את הפריטים שכבר הכנתם:</p>
@@ -314,7 +364,8 @@
                         </div>
                     </div>
 
-                    <p class="checklist-note mb-0">ככל שיותר מהפריטים מוכנים מראש, כך גדל הסיכוי שהישיבה תהיה ממוקדת ותאפשר להתקדם.</p>
+                    <!-- Live status: updated by JS on every change (announced to screen readers) -->
+                    <p class="checklist-status mb-0" id="checklistStatus" aria-live="polite">0 מתוך 5 מוכנים</p>
                 </fieldset>
             </div>
 
@@ -322,18 +373,16 @@
         </div>
     </section>
 
-    <!-- ===== Section 4: Decisions (built in part 4) ===== -->
+    <!-- ===== Section 4: Run the discussion and summarize ===== -->
     <section id="decisions" class="section section-light" aria-labelledby="decisions-title">
         <div class="container">
-            <p class="eyebrow">שלב 3 מתוך 3</p>
+            <p class="eyebrow">שלב 3 מתוך 3 · לנהל ולסכם</p>
             <h2 id="decisions-title" class="section-title mb-4">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
 
-            <div class="row gx-4 gy-5 align-items-start">
-                <!-- Instructional text -->
+            <div class="row gx-4 gy-5 align-items-center">
+                <!-- Short opening: the manager's role in the discussion -->
                 <div class="col-lg-7">
-                    <p class="lead-text">במהלך ישיבה עולים רעיונות, הצעות ודעות שונות. אבל חשוב להבחין בין משהו שעלה לדיון לבין החלטה שהתקבלה בפועל.</p>
-                    <p>החלטה צריכה להיות ברורה למשתתפים. אם בסיום הדיון כל אחד מבין משהו אחר – קשה להתקדם לביצוע.</p>
-                    <p>אחרי שמתקבלת החלטה, צריך לוודא שגם ברור מה עושים בעקבותיה, מי אחראי ומתי זה אמור לקרות.</p>
+                    <p class="lead-text">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: להוביל את השיחה מרעיון להחלטה – ומהחלטה למשימה.</p>
                 </div>
 
                 <!-- Image 3 placeholder: replace with assets/images/decisions-tasks.jpg (see docs/image-prompts.md) -->
@@ -346,81 +395,103 @@
                 </div>
             </div>
 
-            <!-- The 4 details: decision → task → owner → due date -->
-            <h3 class="sub-title mt-5">איך הופכים החלטה למשימה שאפשר לבצע?</h3>
-            <p>נשתמש בארבעה פרטים פשוטים:</p>
-            <ol class="flow-steps">
-                <li>
-                    <span class="flow-name">החלטה</span>
-                    <span class="flow-q">מה הוחלט?</span>
+            <!-- The 4 moves that lead a discussion to a decision -->
+            <h3 class="sub-title mt-5" id="moves-title">ארבעה מהלכים שמובילים שיחה להחלטה</h3>
+            <ol class="moves" aria-labelledby="moves-title">
+                <li class="move-card">
+                    <span class="move-num" aria-hidden="true">1</span>
+                    <h4 class="move-name">מיקוד</h4>
+                    <p class="move-what">שומרים על הנושא ועל המטרה.</p>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„בואו נחזור למה שאנחנו צריכים להחליט היום.”</p>
                 </li>
-                <li>
-                    <span class="flow-name">משימה</span>
-                    <span class="flow-q">מה צריך לעשות בפועל?</span>
+                <li class="move-card">
+                    <span class="move-num" aria-hidden="true">2</span>
+                    <h4 class="move-name">הצפת עמדות</h4>
+                    <p class="move-what">שומעים את הדעות והמידע הרלוונטי.</p>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„מה עוד צריך לשמוע לפני שמחליטים?”</p>
                 </li>
-                <li>
-                    <span class="flow-name">אחראי</span>
-                    <span class="flow-q">מי לוקח אחריות לביצוע?</span>
+                <li class="move-card">
+                    <span class="move-num" aria-hidden="true">3</span>
+                    <h4 class="move-name">גיבוש החלטה</h4>
+                    <p class="move-what">מזהים כיוון מוסכם ואומרים אותו בקול.</p>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„אז מה אנחנו מחליטים?”</p>
                 </li>
-                <li>
-                    <span class="flow-name">מועד ביצוע</span>
-                    <span class="flow-q">עד מתי המשימה צריכה להסתיים?</span>
+                <li class="move-card">
+                    <span class="move-num" aria-hidden="true">4</span>
+                    <h4 class="move-name">סגירת ביצוע</h4>
+                    <p class="move-what">הופכים את ההחלטה למשימה, אחראי ומועד.</p>
+                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>„מי לוקח את זה, ועד מתי?”</p>
                 </li>
             </ol>
 
-            <!-- Example: conversation + analysis -->
-            <div class="row gx-4 gy-4 mt-4">
-                <div class="col-lg-6">
-                    <h3 class="sub-title">דוגמה מתוך ישיבה</h3>
-                    <div class="dialogue" aria-label="קטע שיחה מתוך ישיבה">
-                        <p class="line"><span class="speaker">דנה</span>"אנחנו רואים שהלקוחות לא מקבלים את העדכון בזמן. אולי כדאי לשנות את אופן ההפצה."</p>
-                        <p class="line"><span class="speaker">אורי</span>"אפשר לשלוח את העדכון בכל יום ראשון בבוקר."</p>
-                        <p class="line"><span class="speaker">מיכל</span>"נשמע טוב. אז נתחיל כבר מהשבוע הקרוב. אורי, תכין את נוסח העדכון ותשלח אותו לצוות בכל יום ראשון עד 10:00."</p>
-                    </div>
-                </div>
+            <!-- Example: the 4 moves inside a real conversation (demonstration, not a quiz – see review-log) -->
+            <div class="moves-demo">
+                <p class="block-label is-example">דוגמה</p>
+                <h3 class="sub-title" id="demo-title">המהלכים בתוך שיחה</h3>
 
-                <div class="col-lg-6">
-                    <h3 class="sub-title">מה אפשר להבין מהשיחה?</h3>
-                    <ul class="analysis-list">
-                        <li><span class="tag">רעיון שהועלה</span>"אולי כדאי לשנות את אופן ההפצה"</li>
-                        <li><span class="tag">הצעה</span>"אפשר לשלוח את העדכון בכל יום ראשון בבוקר"</li>
-                        <li><span class="tag">הסכמה על כיוון פעולה</span>"נתחיל כבר מהשבוע הקרוב"</li>
-                        <li class="is-key"><span class="tag">משימה עם אחראי ומועד</span>"אורי, תכין את נוסח העדכון ותשלח אותו לצוות בכל יום ראשון עד 10:00" – משימה קונקרטית שנגזרת מההחלטה.</li>
-                    </ul>
+                <div class="row gx-4 gy-4">
+                    <!-- Move buttons + explanation (logic in js/app.js → moveNotes) -->
+                    <div class="col-lg-5">
+                        <p class="demo-hint">לחצו על מהלך כדי לראות איפה הוא קורה בשיחה:</p>
+                        <div class="move-buttons" id="moveButtons" role="group" aria-labelledby="demo-title">
+                            <button type="button" class="btn move-btn" data-move="1" aria-pressed="false">1 · מיקוד</button>
+                            <button type="button" class="btn move-btn" data-move="2" aria-pressed="false">2 · הצפת עמדות</button>
+                            <button type="button" class="btn move-btn" data-move="3" aria-pressed="false">3 · גיבוש החלטה</button>
+                            <button type="button" class="btn move-btn" data-move="4" aria-pressed="false">4 · סגירת ביצוע</button>
+                        </div>
+                        <p class="move-note" id="moveNote" aria-live="polite"></p>
+                    </div>
+
+                    <!-- The conversation; each line is linked to a move by data-move -->
+                    <div class="col-lg-7">
+                        <div class="dialogue" aria-label="קטע שיחה מתוך ישיבה">
+                            <p class="line" data-move="1"><span class="speaker">דנה</span><span class="line-text">"אנחנו רואים שהלקוחות לא מקבלים את העדכון בזמן. אולי כדאי לשנות את אופן ההפצה."</span></p>
+                            <p class="line" data-move="2"><span class="speaker">אורי</span><span class="line-text">"אפשר לשלוח את העדכון בכל יום ראשון בבוקר."</span></p>
+                            <p class="line" data-move="3"><span class="speaker">מיכל</span><span class="line-text">"נשמע טוב. אז נתחיל כבר מהשבוע הקרוב."</span></p>
+                            <p class="line" data-move="4"><span class="speaker">מיכל</span><span class="line-text">"אורי, תכין את נוסח העדכון ותשלח אותו לצוות בכל יום ראשון עד 10:00."</span></p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <aside class="rule-box mt-4">
-                <p class="mb-0">אל תסתפקו ב"נדבר על זה" או "צריך לטפל בזה". ודאו שאפשר להבין מה הוחלט ומה הצעד הבא.</p>
-            </aside>
+            <!-- Summary: not enough → can be done (the "good" side is also the template to take) -->
+            <h3 class="sub-title mt-5">מה כותבים בסיכום?</h3>
+            <div class="row gx-4 gy-4">
+                <div class="col-lg-4">
+                    <div class="summary-compare is-bad">
+                        <p class="compare-title"><span aria-hidden="true">✗</span> סיכום שלא מספיק</p>
+                        <p class="compare-quote">„דיברנו על העדכון ללקוחות. צריך לטפל בזה.”</p>
+                        <p class="compare-missing"><strong>חסר:</strong> מה הוחלט · מה עושים · מי · עד מתי</p>
+                        <p class="mb-0">„נדבר על זה” או „צריך לטפל בזה” לא מספיקים כדי להתקדם.</p>
+                    </div>
+                </div>
 
-            <!-- Summary template (illustration only – no data is saved) -->
-            <h3 class="sub-title mt-5" id="template-title">תבנית סיכום שאפשר לקחת לישיבה הבאה</h3>
-            <div class="template-wrap">
-                <table class="summary-table" aria-labelledby="template-title">
-                    <thead>
-                        <tr>
-                            <th scope="col">החלטה</th>
-                            <th scope="col">משימה</th>
-                            <th scope="col">אחראי</th>
-                            <th scope="col">מועד ביצוע</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="row-prompt">
-                            <td data-label="החלטה">מה הוחלט?</td>
-                            <td data-label="משימה">מה צריך לבצע?</td>
-                            <td data-label="אחראי">מי מבצע?</td>
-                            <td data-label="מועד ביצוע">עד מתי?</td>
-                        </tr>
-                        <tr class="row-example">
-                            <td data-label="החלטה"><span class="row-badge">דוגמה</span>שולחים ללקוחות עדכון קבוע בכל יום ראשון בבוקר</td>
-                            <td data-label="משימה">להכין את נוסח העדכון ולשלוח אותו לצוות</td>
-                            <td data-label="אחראי">אורי</td>
-                            <td data-label="מועד ביצוע">כל יום ראשון עד 10:00, החל מהשבוע הקרוב</td>
-                        </tr>
-                    </tbody>
-                </table>
+                <div class="col-lg-8">
+                    <div class="summary-compare is-good" id="summaryTemplate">
+                        <p class="compare-title"><span aria-hidden="true">✓</span> סיכום שאפשר לבצע</p>
+                        <p class="block-label is-tool" id="template-title">קחו איתכם · תבנית סיכום לישיבה הבאה</p>
+                        <div class="template-wrap">
+                            <table class="stack-table summary-table" aria-labelledby="template-title">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">החלטה<span class="th-q">מה הוחלט?</span></th>
+                                        <th scope="col">משימה<span class="th-q">מה צריך לבצע?</span></th>
+                                        <th scope="col">אחראי<span class="th-q">מי מבצע?</span></th>
+                                        <th scope="col">מועד ביצוע<span class="th-q">עד מתי?</span></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="row-example">
+                                        <td data-label="החלטה · מה הוחלט?"><span class="row-badge">דוגמה</span>שולחים ללקוחות עדכון קבוע בכל יום ראשון בבוקר</td>
+                                        <td data-label="משימה · מה צריך לבצע?">להכין את נוסח העדכון ולשלוח אותו לצוות</td>
+                                        <td data-label="אחראי · מי מבצע?">אורי</td>
+                                        <td data-label="מועד ביצוע · עד מתי?">כל יום ראשון עד 10:00, החל מהשבוע הקרוב</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <p class="closing-line">אם אי אפשר לענות על ארבע השאלות – כנראה שחסר פרט שצריך להשלים לפני שמסיימים את הישיבה.</p>
@@ -430,7 +501,7 @@
     <!-- ===== Section 5: Assessment (built in part 5) ===== -->
     <section id="assessment" class="section section-dark" aria-labelledby="assessment-title">
         <div class="container">
-            <p class="eyebrow">בדיקת יישום</p>
+            <p class="eyebrow">בדיקת יישום · 3 שאלות</p>
             <h2 id="assessment-title" class="section-title mb-3">האם אפשר להתקדם לביצוע?</h2>
             <p class="muted-text mb-5">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה. קראו כל מקרה בעיון ובחרו או כתבו את התשובה המתאימה.</p>
 
@@ -508,7 +579,7 @@
             <!-- Summary feedback screen: shown after a valid submission -->
             <div class="summary-screen" id="assessmentSummary" hidden>
                 <h2 class="section-title" id="summary-title" tabindex="-1">סיימתם! כך אפשר להתקדם מכאן</h2>
-                <p class="muted-text">השלמתם את היחידה. התשובות שלכם משקפות עד כמה אתם מוכנים לבחור את הערוץ המתאים, להיערך לישיבה ולוודא שהדיון מסתיים בהחלטות שאפשר לבצע.</p>
+                <p class="muted-text">השלמתם את היחידה. התשובות שלכם משקפות עד כמה אתם מוכנים להיערך לישיבה, לזהות החלטה בתוך שיחה ולוודא שהסיכום מוביל לביצוע.</p>
 
                 <p class="summary-personal" id="summaryPersonal"></p>
 
@@ -518,6 +589,34 @@
                     <h3 class="sub-title">תחומים להמשך הייעוץ</h3>
                     <ul class="consult-list" id="consultList"></ul>
                     <p class="mb-0">אפשר להביא את התחומים שכדאי לחזק לשיחת הייעוץ הבאה עם נתיב.</p>
+                </div>
+
+                <!-- Takeaways: the unit's tools in one place, linked back to their sections -->
+                <div class="takeaways">
+                    <p class="block-label is-tool">קחו איתכם</p>
+                    <h3 class="sub-title">לישיבה הבאה שלכם</h3>
+                    <ol class="takeaway-list">
+                        <li>
+                            <span class="takeaway-when">לפני הזימון</span>
+                            <span class="takeaway-what">יש מה להחליט? יש מחלוקת או תלות? – ישיבה, שיחה קצרה או מייל.</span>
+                            <a class="takeaway-link" href="#meeting-or-email">לשלב 1</a>
+                        </li>
+                        <li>
+                            <span class="takeaway-when">באג'נדה</span>
+                            <span class="takeaway-what">מטרה · נושאים (למה דנים ומה צריך לצאת) · משתתפים · מה מכינים מראש.</span>
+                            <a class="takeaway-link" href="#prepare">לשלב 2</a>
+                        </li>
+                        <li>
+                            <span class="takeaway-when">בדיון</span>
+                            <span class="takeaway-what">מיקוד · הצפת עמדות · גיבוש החלטה · סגירת ביצוע.</span>
+                            <a class="takeaway-link" href="#decisions">לשלב 3</a>
+                        </li>
+                        <li>
+                            <span class="takeaway-when">בסיכום</span>
+                            <span class="takeaway-what">החלטה · משימה · אחראי · מועד ביצוע.</span>
+                            <a class="takeaway-link" href="#summaryTemplate">לתבנית</a>
+                        </li>
+                    </ol>
                 </div>
 
                 <p class="closing-line">גם שינוי קטן – כמו שליחת אג'נדה מראש או הוספת אחראי ומועד לסיכום – יכול לעזור להפוך את הישיבה הבאה לממוקדת וברורה יותר.</p>
