@@ -576,54 +576,53 @@
                 <p class="visually-hidden" id="meetingStatus" aria-live="polite"></p>
             </div>
 
-            <!-- 3) Summary of this meeting: not enough → can be done (the "good" side is also the template to take) -->
+            <!-- 3) Summary of this meeting: one summary card, "before → after" in every row
+                 (same look as the invite card in step 2: the weak line struck through, the right line in marker).
+                 The 4 row names are the template for the next meeting. -->
             <h3 class="sub-title mt-5" id="summary-compare-title" tabindex="-1">מה כותבים בסיכום?</h3>
-            <div class="row gx-4 gy-4">
-                <div class="col-lg-4">
-                    <div class="summary-compare is-bad">
-                        <p class="compare-title"><span aria-hidden="true">✗</span> סיכום שלא מספיק</p>
-                        <p class="compare-quote">”דיברנו על חלוקת העבודה לרבעון. צריך לסגור את זה עם הצוותים.”</p>
-                        <p class="compare-missing"><strong>חסר:</strong> מה הוחלט · מה עושים · מי · עד מתי</p>
-                        <p class="mb-0">”נדבר על זה” או ”צריך לטפל בזה” לא מספיקים כדי להתקדם.</p>
-                    </div>
+            <p class="summary-intro">הסיכום של הישיבה שניהלתם – לפני ואחרי.</p>
+            <article class="invite-card summary-card" id="summaryTemplate" aria-labelledby="summaryCardTitle">
+                <div class="invite-top">
+                    <span class="invite-icon" aria-hidden="true">
+                        <svg class="icon-invite" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/></svg>
+                    </span>
+                    <p class="invite-kind">סיכום ישיבה</p>
                 </div>
+                <h4 class="invite-title" id="summaryCardTitle">חלוקת עבודה לרבעון</h4>
+                <!-- Column names (tablet / desktop only; decorative – the hidden words in each row say it in text) -->
+                <p class="summary-cols" aria-hidden="true"><span></span><span>לפני</span><span>אחרי</span></p>
+                <ol class="fix-rows">
+                    <li class="fix-row is-fixed">
+                        <p class="fix-label">1 · החלטה</p>
+                        <p class="fix-before"><span class="visually-hidden">בסיכום החלש: </span>”דיברנו על חלוקת העבודה לרבעון.”</p>
+                        <p class="fix-after mb-0"><span class="visually-hidden">בסיכום הטוב: </span><span class="fix-summary">שניים לתפעול, שניים להדרכה. ההטמעה נדחית בחודש.</span></p>
+                    </li>
+                    <li class="fix-row is-fixed">
+                        <p class="fix-label">2 · משימה</p>
+                        <p class="fix-before"><span class="visually-hidden">בסיכום החלש: </span>”צריך לסגור את זה עם הצוותים.”</p>
+                        <p class="fix-after mb-0"><span class="visually-hidden">בסיכום הטוב: </span><span class="fix-summary">לעדכן את לוח השיבוצים ולשלוח לצוותים.</span></p>
+                    </li>
+                    <li class="fix-row is-fixed">
+                        <p class="fix-label">3 · אחראי</p>
+                        <p class="fix-before"><span class="visually-hidden">בסיכום החלש: </span>לא נכתב</p>
+                        <p class="fix-after mb-0"><span class="visually-hidden">בסיכום הטוב: </span><span class="fix-summary">עומר</span></p>
+                    </li>
+                    <li class="fix-row is-fixed">
+                        <p class="fix-label">4 · מועד</p>
+                        <p class="fix-before"><span class="visually-hidden">בסיכום החלש: </span>לא נכתב</p>
+                        <p class="fix-after mb-0"><span class="visually-hidden">בסיכום הטוב: </span><span class="fix-summary">יום חמישי</span></p>
+                    </li>
+                </ol>
+            </article>
 
-                <div class="col-lg-8">
-                    <div class="summary-compare is-good" id="summaryTemplate">
-                        <p class="compare-title"><span aria-hidden="true">✓</span> סיכום שאפשר לבצע</p>
-                        <p class="block-label is-tool" id="template-title">קחו איתכם · תבנית סיכום לישיבה הבאה</p>
-                        <div class="template-wrap">
-                            <table class="stack-table summary-table" aria-labelledby="template-title">
-                                <thead>
-                                    <tr>
-                                        <th scope="col">החלטה<span class="th-q">מה הוחלט?</span></th>
-                                        <th scope="col">משימה<span class="th-q">מה צריך לבצע?</span></th>
-                                        <th scope="col">אחראי<span class="th-q">מי מבצע?</span></th>
-                                        <th scope="col">מועד ביצוע<span class="th-q">עד מתי?</span></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr class="row-example">
-                                        <td data-label="החלטה · מה הוחלט?"><span class="row-badge">דוגמה</span>שניים לתפעול, שניים להדרכה. פרויקט ההטמעה נדחה בחודש</td>
-                                        <td data-label="משימה · מה צריך לבצע?">לעדכן את לוח השיבוצים ולשלוח לצוותים</td>
-                                        <td data-label="אחראי · מי מבצע?">עומר</td>
-                                        <td data-label="מועד ביצוע · עד מתי?">יום חמישי</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <p class="closing-line">אם אחת מארבע העמודות נשארה ריקה, הישיבה עוד לא נגמרה.</p>
+            <p class="closing-line">אם אחת מארבע השורות נשארה ריקה, הישיבה עוד לא נגמרה.</p>
         </div>
     </section>
 
     <!-- ===== Section 5: Assessment (built in part 5) ===== -->
     <section id="assessment" class="section section-dark" aria-labelledby="assessment-title">
         <div class="container">
-            <p class="eyebrow">בדיקת יישום · 3 שאלות</p>
+            <p class="eyebrow">בדיקת יישום · 4 שאלות</p>
             <h2 id="assessment-title" class="section-title mb-3">האם אפשר להתקדם לביצוע?</h2>
             <p class="muted-text mb-5">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה. קראו כל מקרה בעיון ובחרו או כתבו את התשובה המתאימה.</p>
 
@@ -636,63 +635,85 @@
                     <ul id="errorSummaryList"></ul>
                 </div>
 
-                <!-- Question 1: multiple choice (checkboxes) -->
-                <fieldset class="question-card" id="q1" aria-describedby="q1-error">
+                <!-- Question 1: multiple choice (checkboxes) on a new invite (a different case from the practice in step 2).
+                     The invite is plain text (read by screen readers) and is linked to the question with aria-describedby. -->
+                <fieldset class="question-card" id="q1" aria-describedby="q1-invite q1-error">
                     <legend class="question-legend"><span class="q-num">שאלה 1</span> היערכות לישיבה</legend>
-                    <p class="question-text">מנהלת צוות מתכננת ישיבה בנושא עיכובים בפרויקט. אילו מהפעולות הבאות יעזרו לה להגיע מוכנה ולמקד את הישיבה? <strong>סמנו את כל האפשרויות המתאימות.</strong></p>
+                    <p class="question-text">הזימון הזה עומד לצאת. אילו שינויים יכינו את הישיבה כך שתסתיים בהחלטה? <strong>סמנו את כל השינויים המתאימים.</strong></p>
+                    <div class="invite-card q-invite" id="q1-invite">
+                        <p class="invite-kind">זימון לישיבה · טיוטה</p>
+                        <p class="invite-title">בחירת ספק למערכת השכר</p>
+                        <ul class="invite-meta">
+                            <li>90 דק'</li>
+                            <li>12 משתתפים</li>
+                        </ul>
+                        <p class="q-invite-line"><span class="q-invite-label">מטרה:</span> ”עדכון לגבי הצעות הספקים.”</p>
+                        <p class="q-invite-line mb-0"><span class="q-invite-label">נשלח:</span> היום ב-09:00 · הישיבה ב-10:00</p>
+                    </div>
                     <div class="options">
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-1" value="1"><label for="q1-1">להגדיר מה מטרת הישיבה ומה צריך לצאת ממנה.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-2" value="2"><label for="q1-2">להזמין את כל עובדי הארגון, כדי שאף אחד לא יפספס.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-3" value="3"><label for="q1-3">להכין אג'נדה מסודרת ולהעביר אותה למשתתפים מראש.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-4" value="4"><label for="q1-4">לבדוק מי באמת צריך להשתתף בדיון.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-5" value="5"><label for="q1-5">להחליט מראש שאין צורך לתעד החלטות, כי כולם יזכרו אותן.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-1" value="1"><label for="q1-1">לנסח את המטרה כהחלטה: ”להחליט איזה ספק עובר לשלב הבא.”</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-2" value="2"><label for="q1-2">להאריך את הישיבה לשעתיים, כדי שכל ספק יוצג בהרחבה.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-3" value="3"><label for="q1-3">להשאיר בחדר את מי שמחליט ואת מי שמכיר את הצרכים, ולעדכן את השאר בסיכום.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-4" value="4"><label for="q1-4">לפתוח בסבב עדכונים מכל צוות, כדי שכולם יהיו באותה תמונה.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-5" value="5"><label for="q1-5">לחלק את ההשוואה בין הספקים בתחילת הישיבה, כדי שכולם יקראו אותה יחד.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-6" value="6"><label for="q1-6">לשלוח יומיים מראש, עם ההשוואה בין ההצעות, כדי שיגיעו אחרי קריאה.</label></div>
                     </div>
                     <p class="field-error" id="q1-error" hidden></p>
                     <div class="question-feedback" id="q1-feedback" aria-live="polite"></div>
                 </fieldset>
 
                 <!-- Question 2: single choice (radio) -->
-                <fieldset class="question-card" id="q2" aria-describedby="q2-error">
+                <fieldset class="question-card" id="q2" aria-describedby="q2-dialogue q2-error">
                     <legend class="question-legend"><span class="q-num">שאלה 2</span> מזהים החלטה בתוך שיחה</legend>
-                    <p class="question-text">קראו את השיחה ובחרו איזו אמירה מבטאת את ההחלטה שהתקבלה.</p>
-                    <div class="dialogue dialogue-dark mb-4" aria-label="השיחה">
-                        <p class="line"><span class="speaker">נועה</span>”אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות.”</p>
-                        <p class="line"><span class="speaker">רון</span>”אולי נרכז את כל הפניות בקובץ אחד.”</p>
-                        <p class="line"><span class="speaker">יעל</span>”אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר.”</p>
-                        <p class="line"><span class="speaker">נועה</span>”נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון.”</p>
+                    <p class="question-text">קראו את השיחה מישיבת צוות ובחרו איזו אמירה מבטאת את ההחלטה שהתקבלה.</p>
+                    <!-- Dialogue as plain text, linked to the fieldset so screen readers get it with the question -->
+                    <div class="dialogue dialogue-dark mb-4" id="q2-dialogue">
+                        <p class="line"><span class="speaker">מיכל, מנהלת הצוות</span>”זמן המענה לפניות עלה לשלושה ימים. היום אנחנו מחליטים מה משנים.”</p>
+                        <p class="line"><span class="speaker">דניאל</span>”אולי כל הפניות הדחופות יגיעו אליי, ואני אחלק אותן לצוות.”</p>
+                        <p class="line"><span class="speaker">רותם</span>”זה יעמיס עליך מאוד. אפשר לחלק את הפניות בתורנות שבועית.”</p>
+                        <p class="line"><span class="speaker">מיכל</span>”אז סגרנו: תורנות שבועית לפניות דחופות. דניאל בונה את הסבב עד יום ראשון.”</p>
+                        <p class="line"><span class="speaker">דניאל</span>”מקובל עליי. אולי כדאי לשקול גם מענה אוטומטי ללקוחות?”</p>
+                        <p class="line"><span class="speaker">מיכל</span>”רעיון מעניין, נבדוק אותו בהמשך. תודה לכולם, נתקדם.”</p>
                     </div>
                     <div class="options">
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">”אנחנו חייבים למצוא דרך לקצר את זמן הטיפול בפניות.”</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">”אולי נרכז את כל הפניות בקובץ אחד.”</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">”אפשר גם לקבוע שמישהו יעבור על הפניות בכל בוקר.”</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">”נסכם שמעתה רון ירכז את הפניות בקובץ משותף, והצוות יעבור עליו בכל בוקר. נתחיל ביום ראשון.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">מיכל: ”זמן המענה לפניות עלה לשלושה ימים. היום אנחנו מחליטים מה משנים.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">רותם: ”זה יעמיס עליך מאוד. אפשר לחלק את הפניות בתורנות שבועית.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">מיכל: ”אז סגרנו: תורנות שבועית לפניות דחופות. דניאל בונה את הסבב עד יום ראשון.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">מיכל: ”רעיון מעניין, נבדוק אותו בהמשך. תודה לכולם, נתקדם.”</label></div>
                     </div>
                     <p class="field-error" id="q2-error" hidden></p>
                     <div class="question-feedback" id="q2-feedback" aria-live="polite"></div>
                 </fieldset>
 
                 <!-- Question 3: multiple choice + optional short text field -->
-                <fieldset class="question-card" id="q3" aria-describedby="q3-error">
+                <fieldset class="question-card" id="q3" aria-describedby="q3-summary q3-error">
                     <legend class="question-legend"><span class="q-num">שאלה 3</span> מה חסר בסיכום?</legend>
-                    <p class="question-text">קראו את סיכום הישיבה וחשבו איזה מידע עדיין חסר כדי שאפשר יהיה להתקדם לביצוע.</p>
-                    <blockquote class="summary-quote">”סוכם לשפר את תהליך קליטת העובדים החדשים. יש להכין מסמך מעודכן ולהעביר אותו לגורמים הרלוונטיים.”</blockquote>
-                    <p class="question-text"><strong>מה חסר בסיכום? סמנו את כל האפשרויות המתאימות.</strong></p>
+                    <p class="question-text">זה הסיכום שנשלח אחרי ישיבה על הזמנות הציוד בצוות.</p>
+                    <!-- Summary text linked to the fieldset so screen readers get it with the question -->
+                    <blockquote class="summary-quote" id="q3-summary">”סוכם: מעבירים את הזמנות הציוד למערכת החדשה. הצוות יעדכן את הספקים בהקדם.”</blockquote>
+                    <p class="question-text">מה עוד חסר בסיכום כדי שאפשר יהיה להתחיל לבצע? <strong>סמנו את כל האפשרויות המתאימות.</strong></p>
                     <div class="options">
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-1" value="1"><label for="q3-1">מה בדיוק צריך לכלול במסמך המעודכן או מה נדרש לשנות בו.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-2" value="2"><label for="q3-2">מי אחראי להכין את המסמך.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-3" value="3"><label for="q3-3">עד מתי צריך להכין ולהעביר את המסמך.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-4" value="4"><label for="q3-4">שם הישיבה שבה התקבלה ההחלטה.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-1" value="1"><label for="q3-1">רשימת המשתתפים שהיו בישיבה.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-2" value="2"><label for="q3-2">מי בדיוק מעדכן את הספקים. ”הצוות” הוא לא אדם אחד.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-3" value="3"><label for="q3-3">מה בדיוק הוחלט לגבי הזמנות הציוד.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-4" value="4"><label for="q3-4">עד מתי מעדכנים את הספקים. ”בהקדם” הוא לא מועד.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-5" value="5"><label for="q3-5">הנימוקים שהובילו לבחירה במערכת החדשה.</label></div>
                     </div>
                     <p class="field-error" id="q3-error" hidden></p>
 
-                    <!-- Optional reflective text: if filled, at least 10 characters -->
-                    <div class="text-field">
-                        <label for="q3-text" class="text-label">נסחו במשפט אחד מה כדאי להוסיף לסיכום כדי שיהיה ברור כיצד להתקדם לביצוע. <span class="optional">(לא חובה)</span></label>
-                        <p class="text-hint" id="q3-text-hint">אפשר לכתוב למשל מה בדיוק צריך להכין, מי ייקח אחריות או עד מתי יש להשלים את המשימה. אין צורך לחזור על כל האפשרויות שסימנתם.</p>
-                        <textarea class="form-control" id="q3-text" name="q3-text" rows="2" maxlength="200" aria-describedby="q3-text-hint q3-text-error"></textarea>
-                        <p class="field-error" id="q3-text-error" hidden></p>
-                    </div>
                     <div class="question-feedback" id="q3-feedback" aria-live="polite"></div>
+                </fieldset>
+
+                <!-- Question 4: required open text (not scored); at least 10 characters -->
+                <fieldset class="question-card" id="q4">
+                    <legend class="question-legend"><span class="q-num">שאלה 4</span> ישיבה, שיחה קצרה או מייל?</legend>
+                    <div class="text-field is-question">
+                        <label for="q4-text" class="text-label">חשבו על ישיבה קבועה ביומן שלכם. האם היא באמת צריכה להיות ישיבה, או שאפשר להסתפק בשיחה קצרה או במייל? כתבו במשפט אחד מה תעשו ולמה.</label>
+                        <p class="text-hint" id="q4-text-hint">היעזרו בשאלות משלב 1: יש מה להחליט? יש מחלוקת או תלות?</p>
+                        <textarea class="form-control" id="q4-text" name="q4-text" rows="2" maxlength="200" aria-required="true" aria-describedby="q4-text-hint q4-text-error"></textarea>
+                        <p class="field-error" id="q4-text-error" hidden></p>
+                    </div>
+                    <div class="question-feedback" id="q4-feedback" aria-live="polite"></div>
                 </fieldset>
 
                 <button type="submit" class="btn btn-lime btn-lg">קבלת משוב</button>

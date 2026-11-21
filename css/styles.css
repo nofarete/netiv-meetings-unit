@@ -1554,10 +1554,19 @@ input:focus-visible,
 
 /* Meeting practice: a photo of the meeting with speech bubbles over the people.
    Bubble positions are in percent of the photo, so they stay on the same person at every width. */
-/* The photo is cropped at the top (window area), so the photo and the answers fit on one screen.
-   Bubbles may reach a little above the photo on narrow screens – so no overflow: hidden here. */
+/* The photo is cropped at the top (window area), so the photo and the answers fit on one screen */
 .sim-stage {
   position: relative;
+}
+
+/* Tablet and up: the photo is never taller than the screen allows, so the progress line, the photo with the
+   bubbles, the situation and both answers fit in one screen (no scrolling between moments).
+   17rem ≈ the height of everything around the photo; 2.222 = the photo's width / height (1600 / 720). */
+@media (min-width: 576px) {
+  .sim-stage {
+    max-width: max(36rem, calc((100svh - var(--header-height) - 17rem) * 2.222));
+    margin-inline: auto;
+  }
 }
 
 .sim-photo {
@@ -1641,8 +1650,9 @@ input:focus-visible,
 }
 
 /* Where each person sits in the photo: Omer = far left, Shiran = far right, you (the manager) = center */
-.sim-bubble.at-omer   { left: 2%;  bottom: 77%; }
-.sim-bubble.at-shiran { right: 2%; bottom: 75%; }
+/* Bubbles are anchored to the top of the photo, so they always stay inside it */
+.sim-bubble.at-omer   { left: 2%;  top: 3%; }
+.sim-bubble.at-shiran { right: 2%; top: 4%; }
 .sim-bubble.at-omer::after   { left: 12%; }
 .sim-bubble.at-shiran::after { right: 12%; }
 
@@ -1653,7 +1663,7 @@ input:focus-visible,
 
 .sim-bubble.at-you {
   left: 50%;
-  bottom: 75%;
+  top: 2%;
   transform: translateX(-50%);
   background-color: var(--color-lime);
   z-index: 1;
@@ -1685,18 +1695,18 @@ input:focus-visible,
 
 /* What happens in the room now */
 .sim-situation {
-  margin: 0.9rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--color-muted-on-dark);
   font-style: italic;
 }
 
 /* Answer area under the photo */
 .meeting-ask {
-  margin-top: 1.25rem;
+  margin-top: 0.75rem;
 }
 
 .meeting-ask-title {
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
   font-size: 1.15rem;
   font-weight: 800;
 }
@@ -1720,8 +1730,9 @@ input:focus-visible,
   line-height: 1.45;
 }
 
-/* "Next moment" scrolls here: just below the fixed header */
-#meetingProgressText {
+/* "Next moment" and "To the summary" scroll here: just below the fixed header */
+#meetingProgressText,
+#summary-compare-title {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
@@ -1830,85 +1841,52 @@ input:focus-visible,
   }
 }
 
-/* Summary comparison: not enough (outlined) vs can be done (white card) */
-.summary-compare {
-  height: 100%;
-  padding: 1.25rem 1.4rem;
-  border-radius: var(--radius);
+/* Summary card (step 3): the invite card of step 2, with every row already fixed – before (struck) → after (marker) */
+.summary-intro {
+  color: var(--color-muted-on-light);
+  margin-bottom: 1rem;
 }
 
-.summary-compare.is-bad {
-  border: 2px dashed var(--color-muted-on-light);
-}
-
-.summary-compare.is-good {
-  background-color: var(--color-white);
+.summary-card {
+  height: auto;
   border: 2px solid var(--color-dark);
 }
 
-.compare-title {
-  font-size: 1.15rem;
-  font-weight: 800;
-  margin-bottom: 0.75rem;
+/* Phone: the fixed line sits right under the weak one */
+.summary-card .fix-after {
+  margin-top: 0.3rem;
 }
 
-.compare-quote {
-  font-size: 1.15rem;
-  margin-bottom: 0.75rem;
+/* Column names are shown only when the rows are side by side */
+.summary-cols {
+  display: none;
 }
 
-.compare-missing {
-  padding: 0.5rem 0.75rem;
-  background-color: var(--color-white);
-  border-radius: var(--radius);
-}
+/* Tablet and up: each row in one line – name | before (struck) | after (marker) */
+@media (min-width: 768px) {
+  .summary-cols,
+  .summary-card .fix-row {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1.5rem;
+    align-items: baseline;
+  }
 
-/* Shared table style (summary template); stacks into cards on mobile */
-.template-wrap {
-  overflow-x: auto;
-}
+  .summary-card .summary-cols {
+    max-width: none;                 /* ".section-light p" limits reading width; this line must span the card */
+    margin: 0 0 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-muted-on-light);
+  }
 
-.stack-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  background-color: var(--color-white);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
+  .summary-card .fix-label {
+    margin: 0;
+  }
 
-.stack-table th {
-  padding: 0.85rem 1rem;
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  font-weight: 800;
-  text-align: start;
-  vertical-align: top;
-}
-
-.stack-table td {
-  padding: 0.85rem 1rem;
-  vertical-align: top;
-  border-top: 1px solid rgba(17, 24, 32, 0.1);
-}
-
-/* Guiding question under each column name of the summary template */
-.th-q {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 400;
-  color: var(--color-lime);
-}
-
-.row-badge {
-  display: inline-block;
-  margin-inline-end: 0.5rem;
-  padding: 0 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 800;
-  border-radius: 999px;
-  background-color: var(--color-lime);
-  color: var(--color-dark);
+  .summary-card .fix-after {
+    margin-top: 0;
+  }
 }
 
 /* Tablet: the 4 moments as a 2×2 grid; the time line becomes a dot + label under each card (no arrow) */
@@ -1930,40 +1908,30 @@ input:focus-visible,
     gap: 1.25rem;
   }
 
-  .stack-table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
 
-  .stack-table,
-  .stack-table tbody,
-  .stack-table tr,
-  .stack-table td {
-    display: block;
-  }
-
-  .stack-table tr + tr {
-    border-top: 4px solid var(--color-cream);
-  }
-
-  .stack-table td {
-    border-top: 0;
-    padding-block: 0.5rem;
-  }
-
-  .stack-table td::before {
-    content: attr(data-label);
-    display: block;
-    font-size: 0.8rem;
-    font-weight: 800;
-    color: var(--color-dark);
-  }
 }
 
 /* ---------- 7f. Assessment form ---------- */
+/* Question 1: the invite to fix – the same invite card as in steps 1–2 (plain text, light card on the dark form) */
+.q-invite {
+  height: auto;
+  max-width: 34rem;
+  margin-bottom: 1.25rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.q-invite .invite-title {
+  margin-bottom: 0.5rem;
+}
+
+.q-invite-line {
+  margin-bottom: 0.3rem;
+}
+
+.q-invite-label {
+  font-weight: 800;
+}
+
 .assessment-form {
   display: grid;
   gap: 1.5rem;
@@ -2090,14 +2058,14 @@ input:focus-visible,
   margin-top: 1.5rem;
 }
 
+/* When the text field is the whole question (q4), it sits right under the legend */
+.text-field.is-question {
+  margin-top: 0;
+}
+
 .text-label {
   font-weight: 700;
   margin-bottom: 0.25rem;
-}
-
-.optional {
-  font-weight: 400;
-  color: var(--color-muted-on-dark);
 }
 
 .text-hint {

@@ -789,8 +789,8 @@ function initMeetingPractice() {
     // After the meeting: go to the summary
     document.getElementById("meetingToSummary").addEventListener("click", function () {
         const summaryTitle = document.getElementById("summary-compare-title");
-        summaryTitle.scrollIntoView({ block: "start" });
-        summaryTitle.focus();
+        summaryTitle.scrollIntoView({ block: "start" });   // smooth scroll (CSS), stops below the header (scroll-margin)
+        summaryTitle.focus({ preventScroll: true });       // focus without a second, sudden jump
     });
 
     showMeetingStep(0, false); // first moment on page load (no focus or scroll)
@@ -922,9 +922,11 @@ function finishMeetingPractice() {
     document.getElementById("meetingProgressText").textContent = meetingTexts.doneProgress;
     document.getElementById("meetingFeedback").replaceChildren();
     document.getElementById("meetingNext").hidden = true;
+    // Show the closing bubble on the photo (same scroll as every moment), then focus the button without jumping
+    document.getElementById("meetingProgressText").scrollIntoView({ block: "start" });
     const toSummary = document.getElementById("meetingToSummary");
     toSummary.hidden = false;
-    toSummary.focus();
+    toSummary.focus({ preventScroll: true });
 }
 
 // ---------- Assessment: configuration ----------
@@ -935,45 +937,48 @@ const assessmentQuestions = [
         id: "q1",
         title: "שאלה 1",
         type: "multi",
-        correct: ["1", "3", "4"],
+        correct: ["1", "3", "6"],             // goal as a decision · the right people · materials two days ahead
         domain: "prep",
         feedback: {
-            full: "מצוין. הגדרת מטרה, הכנת אג'נדה ובחירת המשתתפים הרלוונטיים עוזרות למקד את הישיבה ולאפשר למשתתפים להגיע מוכנים.",
-            partial: "אתם בכיוון הנכון, אבל חסרה לפחות פעולת הכנה אחת. חשבו על המטרה, האג'נדה ומי באמת צריך להיות בדיון.",
-            wrong: "כדאי לחזור לעקרונות ההיערכות. ישיבה ממוקדת מתחילה במטרה ברורה, באג'נדה שנשלחת מראש ובהזמנת המשתתפים הרלוונטיים בלבד."
+            full: "מצוין. מטרה שמנוסחת כהחלטה, רק מי שצריך להיות בחדר, וחומרים יומיים מראש – כך הישיבה מתחילה מוכנה ונגמרת בהחלטה.",
+            partial: "בכיוון הנכון, אבל חסר לפחות שינוי אחד. בדקו: האם ברור מה צריך להחליט, מי צריך להיות בחדר, ומתי המוזמנים מקבלים את החומרים?",
+            wrong: "חלק מהשינויים שבחרתם נראים כמו הכנה, אבל מאריכים את הישיבה: עוד זמן, סבב עדכונים או קריאה משותפת בחדר. הכנה טובה קורית לפני הישיבה – מטרה, משתתפים וחומרים מראש."
         }
     },
     {
         id: "q2",
         title: "שאלה 2",
         type: "single",
-        correct: ["4"],
+        correct: ["3"],                       // the only line with what + who + by when
         domain: "decision",
         feedback: {
-            full: "נכון. כאן נועה מסכמת במפורש מה הוחלט ומהו אופן הפעולה שיתחיל ביום ראשון. שאר האמירות מציגות צורך, רעיון או הצעה.",
-            wrong: "לא כל רעיון שעולה בשיחה הוא החלטה. חפשו את האמירה שבה ברור שהמשתתפים סיכמו כיצד לפעול."
+            full: "נכון. רק במשפט הזה יש בחירה ברורה (תורנות), אחראי (דניאל) ומועד (יום ראשון). ”נבדוק בהמשך” נשמע כמו סיכום, אבל לא נסגר בו דבר.",
+            wrong: "המשפט שבחרתם נשמע כמו החלטה, אבל חסר בו מה עושים, מי אחראי או עד מתי. חפשו את המשפט שבו שלושתם מופיעים."
         }
     },
     {
         id: "q3",
         title: "שאלה 3",
         type: "multi",
-        correct: ["1", "2", "3"],
+        correct: ["2", "4"],                  // a single owner · a real deadline (the decision itself is already there)
         domain: "summary",
         feedback: {
-            full: "נכון. כדי להפוך את הסיכום למשימה שאפשר לבצע, צריך להבין מה בדיוק נדרש, מי אחראי ומתי המשימה צריכה להסתיים.",
-            partial: "זיהיתם חלק מהמידע החסר, אבל עדיין חסרים פרטים שחשובים לביצוע. בדקו אם ברור מה עושים, מי עושה ועד מתי.",
-            wrong: "הסיכום מתאר כיוון כללי, אבל לא מספיק כדי להתחיל לעבוד. נסו לזהות אילו פרטים יהפכו את ההחלטה למשימה ברורה."
+            full: "נכון. ההחלטה כתובה, אבל ”הצוות” הוא לא אחראי ו”בהקדם” הוא לא מועד. בלי שני אלה, אף אחד לא יתחיל לעבוד.",
+            partial: "זיהיתם פרט אחד שחסר. בדקו שוב את המשפט השני: מי בדיוק עושה, ועד מתי?",
+            wrong: "חלק ממה שסימנתם כבר כתוב בסיכום, או שאינו נחוץ לביצוע. קראו שוב: מה הוחלט כתוב, אבל מי עושה ועד מתי?"
         }
     }
 ];
 
-// Optional text field rules (spec/content.md: min 10 chars if filled; max 200 via maxlength)
+// Required open text (q4) rules (spec/content.md: min 10 chars; max 200 via maxlength; not scored)
 const reflectionField = {
-    id: "q3-text",
+    id: "q4-text",
+    questionId: "q4",
+    title: "שאלה 4",
     minLength: 10,
-    errorText: "כתבו משפט קצר של 10 תווים לפחות, או השאירו את השדה ריק.",
-    thanksText: "תודה על הניסוח. לפני סיום הישיבה, ודאו שהסיכום מבהיר מה צריך לבצע, מי אחראי ועד מתי."
+    emptyText: "לא נכתבה תשובה לשאלה זו.",
+    errorText: "כתבו משפט של 10 תווים לפחות.",
+    thanksText: "תודה. כדאי לשאול את אותה שאלה גם על שאר הישיבות הקבועות ביומן."
 };
 
 // Visible text label for each state (feedback is never shown by color alone)
@@ -988,58 +993,56 @@ const domainFeedback = {
     prep: {
         name: "היערכות לישיבה",
         full: [
-            ["חוזקה", "זיהיתם את שלושת מרכיבי ההכנה המרכזיים: מטרה ברורה, אג'נדה מראש ובחירת המשתתפים הרלוונטיים."],
-            ["לשימור", "המשיכו לוודא שכל מי שמוזמן באמת נדרש לדיון."],
-            ["ליישום", "לפני שליחת הזימון, עברו על שלושת המרכיבים ובדקו שהאג'נדה והחומרים נשלחו מראש."]
+            ["חוזקה", "זיהיתם את שלושת השינויים שהופכים זימון לישיבה שמסתיימת בהחלטה: מטרה כהחלטה, המשתתפים הנכונים וחומרים מראש."],
+            ["ליישום", "לפני הזימון הבא, קראו אותו בעיני המוזמן – למה, כמה זמן, מי ומה להכין – ושלחו אותו מראש."]
         ],
         partial: [
-            ["חוזקה", "זיהיתם חלק מפעולות ההכנה החשובות."],
-            ["מה כדאי לשפר", "נותר מרכיב אחד או יותר שחשוב להשלים כדי שהישיבה תהיה ממוקדת."],
-            ["ליישום", "לפני הזימון, בדקו שוב: מה מטרת הישיבה, איזו אג'נדה תישלח ומי באמת צריך להשתתף."]
+            ["חוזקה", "זיהיתם חלק מהשינויים שמכינים את הישיבה."],
+            ["מה כדאי לשפר", "נשאר שינוי אחד או יותר שחשוב להוסיף כדי שהישיבה תהיה ממוקדת."],
+            ["ליישום", "לפני הזימון הבא, קראו אותו בעיני המוזמן – למה, כמה זמן, מי ומה להכין – ושלחו אותו מראש."]
         ],
         wrong: [
-            ["מה כדאי לשפר", "כדאי לבחון מחדש את היקף המשתתפים ואת החשיבות של תיעוד ההחלטות. הזמנת אנשים שאינם נדרשים לדיון או הסתמכות על הזיכרון בלבד עלולות לפגוע במיקוד ובהמשך הביצוע."],
-            ["ליישום", "הזמינו רק את מי שנדרש לתרום או לקבל החלטה, ודאגו לתעד את התוצרים."]
+            ["מה כדאי לשפר", "עוד זמן, סבב עדכונים או קריאה משותפת בחדר נראים כמו הכנה, אבל בפועל הם מאריכים את הישיבה."],
+            ["ליישום", "לפני הזימון הבא, קראו אותו בעיני המוזמן – למה, כמה זמן, מי ומה להכין – ושלחו אותו מראש."]
         ],
-        strengthWhenMixed: "זיהיתם גם פעולות הכנה מתאימות.",
-        strength: "אתם יודעים להגיע לישיבה עם מטרה, אג'נדה והמשתתפים הנכונים",
-        improve: "כדאי לחזק את ההיערכות לישיבה – מטרה ברורה, אג'נדה מראש ורק המשתתפים הרלוונטיים",
-        nextStep: "לפני הזימון הבא, עברו על שאלות ההכנה ושלחו אג'נדה מראש."
+        strengthWhenMixed: "זיהיתם גם שינויים מתאימים בזימון.",
+        strength: "אתם יודעים להכין זימון שמוביל להחלטה: מטרה כהחלטה, המשתתפים הנכונים וחומרים מראש",
+        improve: "כדאי לחזק את ההיערכות לישיבה – מטרה כהחלטה, רק מי שצריך להיות בחדר וחומרים מראש",
+        nextStep: "לפני הזימון הבא, קראו אותו בעיני המוזמן ושלחו אותו מראש."
     },
     decision: {
         name: "זיהוי החלטה בשיחה",
         full: [
-            ["חוזקה", "זיהיתם את האמירה שבה סוכמה דרך פעולה ברורה, ולא הסתפקתם בזיהוי של רעיון או הצעה."],
-            ["ליישום", "במהלך ישיבה, חפשו ניסוח שמבהיר מה הוחלט ומה הצעד הבא, וודאו שהמשתתפים מבינים אותו באותו אופן."]
+            ["חוזקה", "זיהיתם את המשפט שבו ההחלטה נסגרה – מה, מי ועד מתי – ולא התבלבלתם ממשפטים שרק נשמעים כמו החלטה."],
+            ["ליישום", "בסוף כל דיון, אמרו את ההחלטה בקול – מה, מי ועד מתי – ובדקו שכולם מסכימים."]
         ],
         wrong: [
-            ["מה כדאי לשפר", "חשוב להבחין בין אמירה שמציפה צורך, רעיון או אפשרות לבין אמירה שמסכמת מה עושים בפועל."],
-            ["ליישום", "חפשו בשיחה ניסוח שמציג הסכמה ברורה על דרך פעולה. בסיום הדיון, נסחו את ההחלטה במפורש ובדקו שיש עליה הסכמה."]
+            ["מה כדאי לשפר", "משפטים כמו ”היום מחליטים” או ”נבדוק בהמשך” נשמעים כמו החלטה, אבל לא נסגר בהם דבר. החלטה כוללת מה עושים, מי אחראי ועד מתי."],
+            ["ליישום", "בסוף כל דיון, אמרו את ההחלטה בקול – מה, מי ועד מתי – ובדקו שכולם מסכימים."]
         ],
-        strength: "אתם מזהים מתי שיחה מתקדמת להחלטה",
-        improve: "כדאי לחזק את ההבחנה בין רעיון או הצעה לבין החלטה שהתקבלה",
-        nextStep: "בסיום הדיון הבא, נסחו את ההחלטה במפורש ובדקו שיש עליה הסכמה."
+        strength: "אתם מבחינים בין החלטה שנסגרה לבין משפט שרק נשמע כמו החלטה",
+        improve: "כדאי לחזק את ההבחנה בין החלטה שנסגרה – מה, מי ועד מתי – לבין משפט שרק נשמע כמו החלטה",
+        nextStep: "בסוף הדיון הבא, אמרו את ההחלטה בקול – מה, מי ועד מתי – ובדקו שכולם מסכימים."
     },
     summary: {
         name: "סיכום לביצוע",
         full: [
-            ["חוזקה", "זיהיתם שסיכום שמאפשר להתקדם צריך לפרט מה נדרש לבצע, מי אחראי ועד מתי."],
-            ["לשימור", "הקפידו לוודא שכל שלושת הפרטים מופיעים בסיכום."],
-            ["ליישום", "השתמשו בתבנית: משימה, אחראי ומועד ביצוע, לצד תיעוד ההחלטה."]
+            ["חוזקה", "זיהיתם שהסיכום רק נראה שלם: ”הצוות” הוא לא אחראי ו”בהקדם” הוא לא מועד."],
+            ["ליישום", "לפני ששולחים סיכום, בדקו כל משימה: האם כתוב בה שם של אדם אחד ותאריך?"]
         ],
         partial: [
-            ["חוזקה", "זיהיתם חלק מהמידע החסר בסיכום."],
-            ["מה כדאי לשפר", "עדיין חסר פרט שבלעדיו עלולות להיווצר אי-הבנות או דחייה בביצוע."],
-            ["ליישום", "עברו על הסיכום ושאלו: מה בדיוק צריך לעשות? מי אחראי? עד מתי?"]
+            ["חוזקה", "זיהיתם פרט אחד שחסר בסיכום."],
+            ["מה כדאי לשפר", "גם כשכתוב ”הצוות” או ”בהקדם”, עדיין חסרים אחראי או מועד."],
+            ["ליישום", "לפני ששולחים סיכום, בדקו כל משימה: האם כתוב בה שם של אדם אחד ותאריך?"]
         ],
         wrong: [
-            ["מה כדאי לשפר", "כדאי להתמקד בפרטים שמאפשרים לבצע את ההחלטה, ולא בפרטים שאינם מבהירים את המשימה עצמה."],
-            ["ליישום", "בדקו אם ברור מה צריך לעשות, מי מבצע ועד מתי."]
+            ["מה כדאי לשפר", "כדאי להבחין בין מה שכבר כתוב בסיכום, או שאינו נחוץ לביצוע, לבין מה שבאמת חסר: אדם אחד שאחראי ומועד מוגדר."],
+            ["ליישום", "לפני ששולחים סיכום, בדקו כל משימה: האם כתוב בה שם של אדם אחד ותאריך?"]
         ],
-        strengthWhenMixed: "זיהיתם גם פרטים חסרים מתאימים.",
-        strength: "אתם יודעים מה צריך להופיע בסיכום כדי להתקדם לביצוע",
-        improve: "כדאי לחזק את המעבר מהחלטה לביצוע – משימה, אחראי ומועד בכל סיכום",
-        nextStep: "בפעם הבאה שאתם מסיימים ישיבה, ודאו שבסיכום מופיעים משימה, אחראי ומועד."
+        strengthWhenMixed: "זיהיתם גם פרט שבאמת חסר.",
+        strength: "אתם מזהים סיכום שרק נראה שלם – בלי אחראי אחד ומועד מוגדר",
+        improve: "כדאי לחזק את הקריאה של הסיכום: ”הצוות” הוא לא אחראי ו”בהקדם” הוא לא מועד",
+        nextStep: "לפני שאתם שולחים סיכום, בדקו שבכל משימה כתוב שם של אדם אחד ותאריך."
     }
 };
 
@@ -1070,11 +1073,11 @@ function handleAssessmentSubmit() {
     clearAssessmentMessages(); // start clean: remove old errors and old feedback
 
     const missing = findMissingAnswers();
-    const textIsValid = validateReflectionField();
+    const textError = getReflectionError();
 
     // Block submission: no feedback at all until everything is complete and valid
-    if (missing.length > 0 || !textIsValid) {
-        showErrorSummary(missing, textIsValid);
+    if (missing.length > 0 || textError !== "") {
+        showErrorSummary(missing, textError);
         return;
     }
 
@@ -1100,11 +1103,17 @@ function getSelectedValues(questionId) {
     });
 }
 
-// Text field: empty is fine; if filled, needs at least minLength characters
-function validateReflectionField() {
+// Text field (required): returns the error message, or "" when the answer is valid
+function getReflectionError() {
     const field = document.getElementById(reflectionField.id);
     const length = field.value.trim().length; // trim = ignore spaces at the start / end
-    return length === 0 || length >= reflectionField.minLength;
+    if (length === 0) {
+        return reflectionField.emptyText;
+    }
+    if (length < reflectionField.minLength) {
+        return reflectionField.errorText;
+    }
+    return "";
 }
 
 // Single place where answers are scored (ready for SCORM in stage 2)
@@ -1138,15 +1147,18 @@ function evaluateAssessment() {
 // ---------- Assessment: messages ----------
 
 // Shows what is missing/invalid: summary at the top + a message next to each field
-function showErrorSummary(missing, textIsValid) {
+function showErrorSummary(missing, textError) {
     const summary = document.getElementById("errorSummary");
     const list = document.getElementById("errorSummaryList");
     const text = document.getElementById("errorSummaryText");
 
-    // Summary sentence: which questions are still missing
-    if (missing.length > 0) {
-        const names = missing.map(function (question) { return question.title; }).join(" / ");
-        text.textContent = "כדי לקבל משוב, יש לענות על כל השאלות. נותרו להשלמה: " + names + ".";
+    // Summary sentence: which questions are still missing (an empty text answer counts as missing)
+    const names = missing.map(function (question) { return question.title; });
+    if (textError === reflectionField.emptyText) {
+        names.push(reflectionField.title);
+    }
+    if (names.length > 0) {
+        text.textContent = "כדי לקבל משוב, יש לענות על כל השאלות. נותרו להשלמה: " + names.join(" / ") + ".";
     } else {
         text.textContent = "כדי לקבל משוב, יש לתקן את השדה המסומן.";
     }
@@ -1158,12 +1170,15 @@ function showErrorSummary(missing, textIsValid) {
         list.appendChild(createErrorLink(question.id, question.title + ": לא נבחרה תשובה"));
     });
 
-    // Text field too short: mark it invalid for screen readers and explain the rule
-    if (!textIsValid) {
+    // Text field empty or too short: mark it invalid for screen readers and explain the rule
+    if (textError !== "") {
         const field = document.getElementById(reflectionField.id);
         field.setAttribute("aria-invalid", "true");
-        showFieldError(reflectionField.id + "-error", reflectionField.errorText);
-        list.appendChild(createErrorLink(reflectionField.id, "שאלה 3, שדה הטקסט: " + reflectionField.errorText));
+        showFieldError(reflectionField.id + "-error", textError);
+        document.getElementById(reflectionField.questionId).classList.add("has-error");
+        // Same short wording as the other questions when the answer is empty
+        const linkText = textError === reflectionField.emptyText ? "לא נכתבה תשובה" : textError;
+        list.appendChild(createErrorLink(reflectionField.id, reflectionField.title + ": " + linkText));
     }
 
     summary.hidden = false;
@@ -1225,11 +1240,9 @@ function showQuestionFeedback(results) {
         box.appendChild(card);
     });
 
-    // General acknowledgement for the optional text (not evaluated, spec: no semantic check)
-    if (document.getElementById(reflectionField.id).value.trim().length > 0) {
-        const thanks = createTextElement("p", "feedback-thanks", reflectionField.thanksText);
-        document.getElementById("q3-feedback").appendChild(thanks);
-    }
+    // General acknowledgement for the open text (required but not scored, spec: no semantic check)
+    const thanks = createTextElement("p", "feedback-thanks", reflectionField.thanksText);
+    document.getElementById(reflectionField.questionId + "-feedback").appendChild(thanks);
 }
 
 // Layer 2: summary screen (personal paragraph, domain cards, consultation list)
