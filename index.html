@@ -266,8 +266,7 @@
 
             <!-- 2) The invitee's eyes: the 4 questions every invitee asks (static – frames the problem before the practice) -->
             <div class="invitee-eyes">
-                <h3 class="sub-title" id="invitee-title">בעיני המוזמן</h3>
-                <p class="invitee-intro">כשזימון מגיע, כל מוזמן שואל את עצמו ארבע שאלות:</p>
+                <h3 class="sub-title" id="invitee-title">כשזימון מגיע, כל מוזמן שואל את עצמו ארבע שאלות:</h3>
                 <ol class="invitee-questions" aria-labelledby="invitee-title">
                     <li><span class="invitee-num" aria-hidden="true">1</span>למה אני בא?</li>
                     <li><span class="invitee-num" aria-hidden="true">2</span>כמה זמן, ועל מה?</li>
@@ -285,7 +284,7 @@
                 <div class="tool-head">
                     <p class="eyebrow">עכשיו תורכם</p>
                     <h3 id="prep-tool-title" class="tool-title">תקנו את הזימון</h3>
-                    <p class="tool-intro">אתם עומדים לשלוח את הזימון הזה, והוא ישאיר את המוזמנים עם ארבעת סימני השאלה. תקנו אותו בארבע החלטות.</p>
+                    <p class="tool-intro">לפניכם מופיע זימון לישיבה שמשאיר את המוזמנים עם ארבע השאלות. בחרו מבין התשובות המוצעות את האפשרות הנכונה ביותר, ותקנו את הזימון.</p>
                 </div>
 
                 <!-- Progress: "fix X of 4" + four dots (dots are decorative, the text is read) -->
@@ -373,16 +372,15 @@
                             <button type="button" class="btn btn-lime" id="prepNext" hidden>לתיקון הבא</button>
                         </div>
 
-                        <!-- 4) After the 4th fix: transfer to the learner's own next invite (one choice → one tip) -->
+                        <!-- 4) After the 4th fix: four tips to remember for the learner's own next invite (static list) -->
                         <div class="prep-own" id="prepOwn" hidden>
-                            <p class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובזימון הבא שלכם: מה הכי חסר?</p>
-                            <div class="prep-own-buttons" id="prepOwnButtons" role="group" aria-labelledby="prepOwnTitle">
-                                <button type="button" class="btn choice-btn" data-tip="0" aria-pressed="false">מטרה</button>
-                                <button type="button" class="btn choice-btn" data-tip="1" aria-pressed="false">נושאים וזמן</button>
-                                <button type="button" class="btn choice-btn" data-tip="2" aria-pressed="false">משתתפים</button>
-                                <button type="button" class="btn choice-btn" data-tip="3" aria-pressed="false">שליחה והכנה</button>
-                            </div>
-                            <p class="prep-tip" id="prepTip" aria-live="polite"></p>
+                            <h4 class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובפעם הבאה שתשלחו זימון: זכרו את הדברים הבאים</h4>
+                            <ol class="prep-tips" aria-labelledby="prepOwnTitle">
+                                <li><span class="prep-tip-name">מטרה</span>נסחו את המטרה כמשפט שמתחיל ב”להחליט”.</li>
+                                <li><span class="prep-tip-name">נושאים וזמן</span>לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.</li>
+                                <li><span class="prep-tip-name">משתתפים</span>על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.</li>
+                                <li><span class="prep-tip-name">שליחה והכנה</span>שלחו לפחות יום מראש, וכתבו מה כל אחד מביא.</li>
+                            </ol>
                         </div>
                     </div>
                 </div>
@@ -413,41 +411,92 @@
                 </div>
             </div>
 
-            <!-- 1) The 4 moments: the signal (when) + the action (what) + what to say.
-                 The practice below uses the same order; JS reads the action name and the signal from these cards. -->
+            <!-- 1) The 4 moments as flip cards: front = the signal + "what would you do?", back = the action + what to say.
+                 Flip on hover / keyboard focus / tap (js/app.js → initMomentCards). The practice below reads
+                 the action name and the signal from these cards. -->
             <h3 class="sub-title mt-5" id="moves-title">ארבעה רגעים בישיבה, ומה אומרים בכל אחד</h3>
-            <ol class="moves" id="moveCards" aria-labelledby="moves-title">
-                <li class="move-card">
-                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">השיחה זזה לנושא אחר</span></p>
-                    <span class="move-num" aria-hidden="true">1</span>
-                    <h4 class="move-name">מחזירים לנושא</h4>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”בואו נחזור למה שאנחנו צריכים להחליט היום.”</p>
+            <p class="moments-hint">קראו את הסימן, חשבו מה הייתם עושים – והפכו את הכרטיס.</p>
+            <ol class="moves moment-list" id="moveCards" aria-labelledby="moves-title">
+                <li class="moment-item">
+                    <div class="move-card flip-card">
+                        <div class="flip-inner">
+                            <!-- Front: the signal + a question to think about before flipping -->
+                            <div class="flip-face flip-front">
+                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">השיחה זזה לנושא אחר</span></p>
+                                <p class="flip-question">מה הייתם עושים?</p>
+                            </div>
+                            <!-- Back: the action + what to say -->
+                            <div class="flip-face flip-back">
+                                <h4 class="move-name">מחזירים לנושא</h4>
+                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”בואו נחזור למה שאנחנו צריכים להחליט היום.”</p>
+                            </div>
+                        </div>
+                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
+                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
+                    </div>
+                    <!-- Point on the meeting time line; fills after the card was flipped once -->
+                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>לאורך כל הישיבה</p>
                 </li>
-                <li class="move-card">
-                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">צד אחד מדבר, אחרים שותקים</span></p>
-                    <span class="move-num" aria-hidden="true">2</span>
-                    <h4 class="move-name">שומעים את כולם</h4>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”לפני שמחליטים: מה אתם חושבים? מה עוד צריך לשמוע?”</p>
+                <li class="moment-item">
+                    <div class="move-card flip-card">
+                        <div class="flip-inner">
+                            <!-- Front: the signal + a question to think about before flipping -->
+                            <div class="flip-face flip-front">
+                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">צד אחד מדבר, אחרים שותקים</span></p>
+                                <p class="flip-question">מה הייתם עושים?</p>
+                            </div>
+                            <!-- Back: the action + what to say -->
+                            <div class="flip-face flip-back">
+                                <h4 class="move-name">שומעים את כולם</h4>
+                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”לפני שמחליטים: מה אתם חושבים? מה עוד צריך לשמוע?”</p>
+                            </div>
+                        </div>
+                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
+                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
+                    </div>
+                    <!-- Point on the meeting time line; fills after the card was flipped once -->
+                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>לפני שמחליטים</p>
                 </li>
-                <li class="move-card">
-                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">כולם מהנהנים, אבל אף אחד לא סיכם</span></p>
-                    <span class="move-num" aria-hidden="true">3</span>
-                    <h4 class="move-name">אומרים את ההחלטה בקול</h4>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”אז מה אנחנו מחליטים? ... מסכימים?”</p>
+                <li class="moment-item">
+                    <div class="move-card flip-card">
+                        <div class="flip-inner">
+                            <!-- Front: the signal + a question to think about before flipping -->
+                            <div class="flip-face flip-front">
+                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">כולם מהנהנים, אבל אף אחד לא סיכם</span></p>
+                                <p class="flip-question">מה הייתם עושים?</p>
+                            </div>
+                            <!-- Back: the action + what to say -->
+                            <div class="flip-face flip-back">
+                                <h4 class="move-name">אומרים את ההחלטה בקול</h4>
+                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”אז מה אנחנו מחליטים? ... מסכימים?”</p>
+                            </div>
+                        </div>
+                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
+                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
+                    </div>
+                    <!-- Point on the meeting time line; fills after the card was flipped once -->
+                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>כשיש כיוון</p>
                 </li>
-                <li class="move-card">
-                    <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">אנשים מתחילים לקום</span></p>
-                    <span class="move-num" aria-hidden="true">4</span>
-                    <h4 class="move-name">סוגרים מי ועד מתי</h4>
-                    <p class="move-say"><span class="move-say-label">מה אומרים:</span>”רגע לפני שקמים: מי לוקח את זה, ועד מתי?”</p>
+                <li class="moment-item">
+                    <div class="move-card flip-card">
+                        <div class="flip-inner">
+                            <!-- Front: the signal + a question to think about before flipping -->
+                            <div class="flip-face flip-front">
+                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">אנשים מתחילים לקום</span></p>
+                                <p class="flip-question">מה הייתם עושים?</p>
+                            </div>
+                            <!-- Back: the action + what to say -->
+                            <div class="flip-face flip-back">
+                                <h4 class="move-name">סוגרים מי ועד מתי</h4>
+                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”רגע לפני שקמים: מי לוקח את זה, ועד מתי?”</p>
+                            </div>
+                        </div>
+                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
+                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
+                    </div>
+                    <!-- Point on the meeting time line; fills after the card was flipped once -->
+                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>בדקה האחרונה</p>
                 </li>
-            </ol>
-            <!-- When in the meeting each moment usually happens (desktop only, decorative – the signals say it in words) -->
-            <ol class="moves-track" aria-hidden="true">
-                <li>לאורך כל הישיבה</li>
-                <li>לפני שמחליטים</li>
-                <li>כשיש כיוון</li>
-                <li>בדקה האחרונה</li>
             </ol>
 
             <!-- 2) Practice: "Run the meeting" – the same meeting from steps 1–2, 4 moments × 2 options
@@ -458,7 +507,7 @@
                 <div class="tool-head">
                     <p class="eyebrow">עכשיו תורכם</p>
                     <h3 id="meeting-tool-title" class="tool-title">נהלו את הישיבה</h3>
-                    <p class="tool-intro">זו הישיבה על חלוקת העבודה לרבעון, עם הזימון שתיקנתם. בכל רגע בחרו מה אתם אומרים.</p>
+                    <p class="tool-intro">זו הישיבה על <span class="mark-lime">חלוקת העבודה לרבעון</span>, עם הזימון שתיקנתם. אתם יושבים בראש השולחן. בכל רגע בחרו מה אתם אומרים.</p>
                 </div>
 
                 <!-- Progress: "moment X of 4" + four dots (dots are decorative, the text is read) -->
@@ -472,53 +521,59 @@
                     </ol>
                 </div>
 
-                <!-- The meeting: one conversation column. Each moment is in the HTML; JS adds "is-active" to the tool
-                     (hides moments not reached yet), moves the answer area (#meetingAsk) under the current moment,
-                     and adds the learner's line after a right choice. The page only moves down, like a chat. -->
-                <div class="meeting-room">
-                    <p class="meeting-room-title">ישיבה · חלוקת עבודה לרבעון · 60 דק' · 4 משתתפים</p>
-                    <div class="dialogue meeting-dialogue" id="meetingDialogue">
+                <!-- The meeting room: a photo with speech bubbles over the people (desktop / tablet).
+                     Each moment's bubbles are in the HTML; JS shows the current moment ("is-shown"), adds the
+                     learner's lime bubble after a right choice and fades the earlier ones ("is-past").
+                     Phone: the bubbles move under the photo, and a small tag over the head shows who speaks. -->
+                <div class="sim-stage">
+                    <div class="sim-photo">
+                        <img src="assets/images/meeting-room.jpg" width="1600" height="720" loading="lazy"
+                             alt="ישיבה בחדר ישיבות, בצלליות: המנהל, אתם, יושב בגבו אלינו בראש השולחן, ומשני צדי השולחן ארבעה משתתפים.">
+                        <!-- Speaker tags over the heads (phone only; same tag as in the bubble) -->
+                        <span class="sim-mark at-omer" data-mark="omer" aria-hidden="true">ע</span>
+                        <span class="sim-mark at-shiran" data-mark="shiran" aria-hidden="true">ש</span>
+                        <span class="sim-mark at-you" data-mark="you" aria-hidden="true">אתם</span>
+                    </div>
+                    <div class="sim-moments" id="meetingDialogue" aria-live="polite">
                         <!-- Moment 1: the talk drifts -->
-                        <div class="moment" tabindex="-1">
-                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”ברבעון שעבר המערכת החדשה רק עיכבה אותנו. כל יום נתקענו איתה.”</span></p>
-                            <p class="line"><span class="speaker">עומר, ראש צוות ההדרכה</span><span class="line-text">”אצלנו בדיוק אותו דבר, אפילו יותר גרוע.”</span></p>
-                            <p class="moment-situation">עברו עשר דקות, והשיחה זזה לתלונות על המערכת.</p>
+                        <div class="moment" tabindex="-1" data-situation="עברו עשר דקות, והשיחה זזה לתלונות על המערכת.">
+                            <p class="sim-bubble at-shiran" data-speaker="shiran"><span class="sim-tag" aria-hidden="true">ש</span><span class="who">שירן, מנהלת התפעול</span><span class="sim-text">”ברבעון שעבר המערכת החדשה רק עיכבה אותנו. כל יום נתקענו איתה.”</span></p>
+                            <p class="sim-bubble at-omer" data-speaker="omer"><span class="sim-tag" aria-hidden="true">ע</span><span class="who">עומר, ראש צוות ההדרכה</span><span class="sim-text">”אצלנו בדיוק אותו דבר, אפילו יותר גרוע.”</span></p>
                         </div>
                         <!-- Moment 2: one side talks, the other is silent -->
-                        <div class="moment" tabindex="-1">
-                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”אנחנו צריכים את כל ארבעת האנשים, אחרת הפרויקט שלנו לא יוצא בזמן.”</span></p>
-                            <p class="moment-situation">עומר שותק. ראשי הצוותים מסתכלים עליכם.</p>
+                        <div class="moment" tabindex="-1" data-situation="עומר שותק. ראשי הצוותים מסתכלים עליכם.">
+                            <p class="sim-bubble at-shiran" data-speaker="shiran"><span class="sim-tag" aria-hidden="true">ש</span><span class="who">שירן, מנהלת התפעול</span><span class="sim-text">”אנחנו צריכים את כל ארבעת האנשים, אחרת הפרויקט שלנו לא יוצא בזמן.”</span></p>
                         </div>
                         <!-- Moment 3: everyone nods, nobody sums up -->
-                        <div class="moment" tabindex="-1">
-                            <p class="line"><span class="speaker">עומר, ראש צוות ההדרכה</span><span class="line-text">”אם נקבל שניים, נוכל לדחות את פרויקט ההטמעה בחודש.”</span></p>
-                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”עם שניים אנחנו יכולים לחיות.”</span></p>
-                            <p class="moment-situation">כולם מהנהנים. נראה שיש כיוון.</p>
+                        <div class="moment" tabindex="-1" data-situation="כולם מהנהנים. נראה שיש כיוון.">
+                            <p class="sim-bubble at-omer" data-speaker="omer"><span class="sim-tag" aria-hidden="true">ע</span><span class="who">עומר, ראש צוות ההדרכה</span><span class="sim-text">”אם נקבל שניים, נוכל לדחות את פרויקט ההטמעה בחודש.”</span></p>
+                            <p class="sim-bubble at-shiran" data-speaker="shiran"><span class="sim-tag" aria-hidden="true">ש</span><span class="who">שירן, מנהלת התפעול</span><span class="sim-text">”עם שניים אנחנו יכולים לחיות.”</span></p>
                         </div>
                         <!-- Moment 4: people start to get up -->
-                        <div class="moment" tabindex="-1">
-                            <p class="line"><span class="speaker">שירן, מנהלת התפעול</span><span class="line-text">”מצוין, סגרנו.”</span></p>
-                            <p class="moment-situation">אנשים מתחילים לקום מהכיסאות.</p>
+                        <div class="moment" tabindex="-1" data-situation="אנשים מתחילים לקום מהכיסאות.">
+                            <p class="sim-bubble at-shiran" data-speaker="shiran"><span class="sim-tag" aria-hidden="true">ש</span><span class="who">שירן, מנהלת התפעול</span><span class="sim-text">”מצוין, סגרנו.”</span></p>
                         </div>
-                        <!-- End of the meeting: shown after the 4th right choice, with the button to the summary -->
-                        <div class="moment moment-end" tabindex="-1">
-                            <p class="line"><span class="speaker">עומר, ראש צוות ההדרכה</span><span class="line-text">”אני מעדכן עד יום חמישי.”</span></p>
-                            <div class="tool-actions">
-                                <button type="button" class="btn btn-lime" id="meetingToSummary">לסיכום הישיבה</button>
-                            </div>
+                        <!-- End of the meeting (shown after the 4th right choice) -->
+                        <div class="moment moment-end" tabindex="-1" data-situation="הישיבה הסתיימה בזמן.">
+                            <p class="sim-bubble at-omer" data-speaker="omer"><span class="sim-tag" aria-hidden="true">ע</span><span class="who">עומר, ראש צוות ההדרכה</span><span class="sim-text">”אני מעדכן עד יום חמישי.”</span></p>
                         </div>
                     </div>
-
-                    <!-- Answer area: JS moves it under the current moment (two options + feedback for a wrong choice) -->
-                    <div class="meeting-ask" id="meetingAsk">
-                        <p class="meeting-ask-title" id="meetingQuestion">מה אתם אומרים?</p>
-                        <div class="prep-options" id="meetingOptions" role="group" aria-labelledby="meetingQuestion"></div>
-                        <div class="tool-feedback" id="meetingFeedback" tabindex="-1" aria-live="polite"></div>
-                    </div>
-
-                    <!-- Screen readers: announces the result of a right choice (the same text is visible under the line) -->
-                    <p class="visually-hidden" id="meetingStatus" aria-live="polite"></p>
                 </div>
+                <!-- What happens in the room now (text taken from data-situation of the current moment) -->
+                <p class="sim-situation" id="meetingSituation"></p>
+
+                <!-- Answer area: the two options + feedback for a wrong choice; after a right one – the move + "next" -->
+                <div class="meeting-ask" id="meetingAsk">
+                    <p class="meeting-ask-title" id="meetingQuestion">מה אתם אומרים?</p>
+                    <div class="sim-options" id="meetingOptions" role="group" aria-labelledby="meetingQuestion"></div>
+                    <div class="tool-feedback" id="meetingFeedback" tabindex="-1" aria-live="polite"></div>
+                    <div class="tool-actions">
+                        <button type="button" class="btn btn-lime" id="meetingNext" hidden>לרגע הבא</button>
+                        <button type="button" class="btn btn-lime" id="meetingToSummary" hidden>לסיכום הישיבה</button>
+                    </div>
+                </div>
+                <!-- Screen readers: announces the result of a right choice -->
+                <p class="visually-hidden" id="meetingStatus" aria-live="polite"></p>
             </div>
 
             <!-- 3) Summary of this meeting: not enough → can be done (the "good" side is also the template to take) -->

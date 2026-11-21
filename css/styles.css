@@ -1116,12 +1116,6 @@ input:focus-visible,
   margin-top: 3rem;
 }
 
-.invitee-intro {
-  font-size: 1.1rem;
-  color: var(--color-muted-on-dark);
-  margin-bottom: 1rem;
-}
-
 .invitee-questions {
   list-style: none;
   margin: 0 0 1rem;
@@ -1275,40 +1269,48 @@ input:focus-visible,
   outline: none;
 }
 
-/* Own next invite: one choice → one tip */
+/* Tips for the next invite: shown after the 4th fix */
 .prep-own {
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-line-on-dark);
 }
 
-.prep-own-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
+/* The 4 tips: one row each – lime label (the fix it belongs to) + the tip */
+.prep-tips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
 }
 
-/* Tip buttons size to their label (no two-line labels) */
-.prep-own-buttons .choice-btn {
-  flex: 0 1 auto;
-  padding-inline: 1.25rem;
-  white-space: nowrap;
-}
-
-/* The chosen tip button stays lime (the pressed state is also announced by aria-pressed) */
-.prep-own-buttons .choice-btn[aria-pressed="true"] {
-  background-color: var(--color-lime);
-  border-color: var(--color-lime);
-  color: var(--color-dark);
-}
-
-.prep-tip {
-  margin: 1rem 0 0;
+.prep-tips li {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-line-on-dark);
   font-size: 1.05rem;
 }
 
-.prep-tip:empty {
-  display: none;
+.prep-tips li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.prep-tip-name {
+  font-weight: 800;
+  color: var(--color-lime);
+}
+
+/* Mobile: label above the tip */
+@media (max-width: 575.98px) {
+  .prep-tips li {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
 }
 
 @media (max-width: 991.98px) {
@@ -1328,70 +1330,98 @@ input:focus-visible,
   border-color: rgba(17, 24, 32, 0.15);
 }
 
-/* The 4 moments: dark cards on the light section. Order in each card: signal (when) → number → action → what to say */
+/* The 4 moments as flip cards on a meeting time line.
+   Each item: a flip card (front = signal, back = action) + a point on the line under it. */
+.moments-hint {
+  font-weight: 700;
+  color: var(--color-muted-on-light);
+  margin-bottom: 1rem;
+}
+
 .moves {
   list-style: none;
   padding: 0;
-  margin: 1rem 0 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.move-card {
+.moment-item {
   display: flex;
   flex-direction: column;
-  padding: 1.25rem;
+}
+
+/* The card itself: perspective for the 3D flip; grows to the taller face */
+.flip-card {
+  position: relative;
+  flex: 1 1 auto;
+  perspective: 1200px;
+}
+
+/* Both faces sit in the same grid cell, so the card is as tall as the longer face (no fixed height) */
+.flip-inner {
+  display: grid;
+  height: 100%;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+/* Flip on mouse hover, or with the flip button (keyboard / touch – class added by JS) */
+.flip-card:hover .flip-inner,
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.1rem 1.15rem 3rem;      /* bottom space for the flip button */
   background-color: var(--color-dark);
   color: var(--color-white);
   border-radius: var(--radius);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* The back face starts turned around; the lime edge marks "the answer" side */
+.flip-back {
+  transform: rotateY(180deg);
+  border-top: 4px solid var(--color-lime);
 }
 
 /* The signal: when to use this move (same "הסימן" idea as the channel cards in step 1) */
 .move-signal {
-  margin-bottom: 0.9rem;
-  padding: 0.5rem 0.7rem;
-  background-color: var(--color-dark-raised);
-  border-radius: 0.4rem;
-  color: var(--color-muted-on-dark);
-  font-size: 0.95rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
 }
 
 .move-signal-label {
+  display: block;
+  font-size: 0.8rem;
   font-weight: 800;
-  color: var(--color-white);
+  color: var(--color-lime);
 }
 
-/* Desktop: same signal height in all 4 cards, so the numbers and names line up */
-@media (min-width: 992px) {
-  .move-signal {
-    min-height: 4.4em;
-  }
-}
-
-/* Move number: lime circle */
-.move-num {
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  margin-bottom: 0.5rem;
-  border-radius: 50%;
-  background-color: var(--color-lime);
-  color: var(--color-dark);
-  font-weight: 800;
+/* "What would you do?" – a moment to think before flipping */
+.flip-question {
+  margin: 0;
+  color: var(--color-muted-on-dark);
 }
 
 .move-name {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  margin-bottom: 0.9rem;
+  margin: 0;
 }
 
-/* "What to say": the practical phrase, pushed to the bottom so all four line up */
+/* "What to say": the practical phrase */
 .move-say {
-  margin: auto 0 0;
-  padding: 0.7rem 0.85rem;
+  margin: 0;
+  padding: 0.6rem 0.8rem;
   background-color: var(--color-dark-raised);
   border-inline-start: 4px solid var(--color-lime);
   font-weight: 700;
@@ -1404,18 +1434,100 @@ input:focus-visible,
   color: var(--color-lime);
 }
 
-/* When in the meeting each moment usually happens: a thin line under the 4 cards (desktop only) */
-.moves-track {
-  list-style: none;
+/* Flip button: one small text button at the bottom of the card, above both faces (not turned with them) */
+.flip-btn {
+  position: absolute;
+  inset-inline-start: 1.15rem;
+  bottom: 0.9rem;
+  padding: 0.15rem 0;
+  background: none;
+  border: 0;
+  color: var(--color-muted-on-dark);   /* quiet hint, not a call to action */
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+.flip-btn:hover {
+  color: var(--color-white);
+}
+
+.flip-btn:focus-visible {
+  outline: 3px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* Meeting time line under the cards: a line through all 4 points, ending in an arrow (RTL: forward = left) */
+.moment-when {
+  position: relative;
   margin: 0.75rem 0 0;
-  padding: 0.5rem 0 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  border-top: 2px solid var(--color-dark);
+  padding-top: 1.6rem;
+  text-align: center;
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--color-muted-on-light);
+}
+
+/* The line segment of each item reaches into the gap, so the 4 segments look like one line */
+.moment-when::before {
+  content: "";
+  position: absolute;
+  top: 0.55rem;
+  inset-inline: -0.5rem;
+  border-top: 2px solid var(--color-dark);
+}
+
+/* Arrow head at the end of the line (last item, left side in RTL) */
+.moment-item:last-child .moment-when::after {
+  content: "";
+  position: absolute;
+  top: calc(0.55rem - 6px);
+  inset-inline-end: -0.75rem;
+  border-block: 7px solid transparent;
+  border-inline-start: 12px solid var(--color-dark);   /* RTL: colored right edge = triangle pointing left */
+}
+
+/* The point of each moment: empty circle; fills while the card is turned, and stays filled once seen */
+.moment-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1.15rem;
+  height: 1.15rem;
+  transform: translateX(-50%);
+  background-color: var(--color-cream);
+  border: 2px solid var(--color-dark);
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.moment-item:hover .moment-dot,
+.moment-item.is-seen .moment-dot {
+  background-color: var(--color-lime);
+}
+
+/* Reduced motion: no 3D turn – the faces cross-fade instead */
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .flip-card:hover .flip-inner,
+  .flip-card.is-flipped .flip-inner {
+    transform: none;
+    transition: none;
+  }
+
+  .flip-back {
+    transform: none;
+    opacity: 0;
+  }
+
+  .flip-card:hover .flip-back,
+  .flip-card.is-flipped .flip-back {
+    opacity: 1;
+  }
+
+  .flip-card:hover .flip-front,
+  .flip-card.is-flipped .flip-front {
+    opacity: 0;
+  }
 }
 
 /* Conversation transcript (shared: the meeting practice + question 2 in the form) */
@@ -1440,65 +1552,147 @@ input:focus-visible,
   margin-bottom: 0.2rem;
 }
 
-/* Meeting practice: one conversation column (readable width), centered in the dark practice box */
-.meeting-room {
-  max-width: 46rem;
-  margin-inline: auto;
-  padding: 1.25rem;
-  background-color: var(--color-dark-raised);
+/* Meeting practice: a photo of the meeting with speech bubbles over the people.
+   Bubble positions are in percent of the photo, so they stay on the same person at every width. */
+/* The photo is cropped at the top (window area), so the photo and the answers fit on one screen.
+   Bubbles may reach a little above the photo on narrow screens – so no overflow: hidden here. */
+.sim-stage {
+  position: relative;
+}
+
+.sim-photo {
+  position: relative;
+}
+
+.sim-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: var(--radius);
 }
 
-.meeting-room-title {
-  margin-bottom: 1rem;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--color-muted-on-dark);
+/* All bubbles of the current moment sit on top of the photo */
+.sim-moments {
+  position: absolute;
+  inset: 0;
 }
 
-.meeting-dialogue .line {
-  color: var(--color-dark);
-}
-
-/* Each moment: its lines + the situation; JS adds "is-active" to the tool and "is-shown" to reached moments */
-.moment {
-  display: grid;
-  gap: 0.75rem;
+/* Each moment: JS adds "is-active" to the tool and "is-shown" to the current moment only */
+#meetingTool.is-active .moment:not(.is-shown) {
+  display: none;
 }
 
 .moment:focus {
   outline: none;
 }
 
-/* A new moment scrolls to just below the fixed header */
-.moment {
-  scroll-margin-top: calc(var(--header-height) + 1rem);
-}
-
-/* Chat bubbles: participants on the start side, the learner on the end side */
-.meeting-dialogue .line {
-  max-width: 88%;
-}
-
-.meeting-dialogue .line.is-me {
-  margin-inline-start: auto;
-}
-
-/* Short "right move" note under the learner's line */
-.moment-note {
+/* Speech bubble; the tail points down to the speaker's head */
+.sim-bubble {
+  position: absolute;
   margin: 0;
-  margin-inline-start: auto;
-  max-width: 88%;
-  font-size: 0.9rem;
+  padding: 0.6rem 0.9rem;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  border-radius: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  color: var(--color-lime);
+  line-height: 1.45;
+  animation: bubble-in 0.35s ease backwards;
 }
 
-/* Answer area under the current moment */
+/* Bubble width: limited, so the people stay visible
+   (".decision-tool" in the selector because ".decision-tool p" removes max-width from texts in the tool) */
+.decision-tool .sim-bubble {
+  max-width: 38%;
+}
+
+/* A second line in the same moment appears a moment later (like a real conversation); your answer – at once */
+.sim-bubble + .sim-bubble {
+  animation-delay: 0.8s;
+}
+
+.sim-bubble.at-you {
+  animation-delay: 0s;
+}
+
+.sim-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  border: 10px solid transparent;
+  border-top-color: var(--color-white);
+  border-bottom: 0;
+}
+
+.sim-bubble .who {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--color-muted-on-light);
+}
+
+.sim-text {
+  display: block;
+}
+
+/* Speaker tag inside the bubble: shown on the phone, next to the tag over the head */
+.sim-tag {
+  display: none;
+}
+
+/* Where each person sits in the photo: Omer = far left, Shiran = far right, you (the manager) = center */
+.sim-bubble.at-omer   { left: 2%;  bottom: 77%; }
+.sim-bubble.at-shiran { right: 2%; bottom: 75%; }
+.sim-bubble.at-omer::after   { left: 12%; }
+.sim-bubble.at-shiran::after { right: 12%; }
+
+/* Your line: lime bubble above the manager, in front of the earlier bubbles */
+.decision-tool .sim-bubble.at-you {
+  max-width: 46%;
+}
+
+.sim-bubble.at-you {
+  left: 50%;
+  bottom: 75%;
+  transform: translateX(-50%);
+  background-color: var(--color-lime);
+  z-index: 1;
+}
+
+.sim-bubble.at-you::after {
+  left: calc(50% - 10px);
+  border-top-color: var(--color-lime);
+}
+
+.sim-bubble.at-you .who {
+  color: var(--color-dark);
+}
+
+/* When you answer, the earlier bubbles step back */
+.sim-bubble.is-past {
+  opacity: 0.35;
+}
+
+@keyframes bubble-in {
+  from { opacity: 0; translate: 0 8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* Speaker tags over the heads (phone only): a small bubble with the first letter */
+.sim-mark {
+  display: none;
+}
+
+/* What happens in the room now */
+.sim-situation {
+  margin: 0.9rem 0 0;
+  color: var(--color-muted-on-dark);
+  font-style: italic;
+}
+
+/* Answer area under the photo */
 .meeting-ask {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px dashed var(--color-line-on-dark);
+  margin-top: 1.25rem;
 }
 
 .meeting-ask-title {
@@ -1507,35 +1701,133 @@ input:focus-visible,
   font-weight: 800;
 }
 
-#meetingTool.is-active .meeting-ask[hidden] {
+#meetingTool.is-active .meeting-ask[hidden],
+#meetingTool .meeting-ask-title[hidden] {
   display: none;
 }
 
-#meetingTool.is-active .moment:not(.is-shown) {
-  display: none;
+/* The two answers: bubble-shaped buttons side by side (one per row on the phone) */
+.sim-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
 }
 
-.moment-situation {
-  margin: 0;
-  color: var(--color-muted-on-dark);
-  font-style: italic;
+.sim-options .choice-btn {
+  text-align: start;
+  padding: 0.8rem 1rem;
+  border-radius: 1rem 1rem 1rem 0.25rem;
+  line-height: 1.45;
 }
 
-/* The learner's own line, added after a right choice: lime bubble + the move name as a tag */
-.dialogue .line.is-me {
-  background-color: var(--color-lime);
+/* "Next moment" scrolls here: just below the fixed header */
+#meetingProgressText {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+/* Marker on a dark box: dark letters on the lime stroke (readable) */
+.decision-tool .mark-lime {
   color: var(--color-dark);
-  border-start-start-radius: var(--radius);
-  border-start-end-radius: 0.25rem;
 }
 
-.move-tag {
-  display: inline-block;
-  margin-inline-start: 0.5rem;
-  padding: 0 0.5rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.75rem;
+/* Phone: the bubbles would cover the photo – they move under it, and a tag over the head shows who speaks */
+@media (max-width: 575.98px) {
+  .sim-stage {
+    overflow: visible;
+  }
+
+  .sim-moments {
+    position: static;
+  }
+
+  .moment.is-shown {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+
+  .decision-tool .sim-bubble,
+  .decision-tool .sim-bubble.at-you {
+    max-width: none;
+  }
+
+  .sim-bubble {
+    position: static;
+    transform: none;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.6rem;
+    align-items: start;
+  }
+
+  .sim-bubble.at-you {
+    transform: none;
+  }
+
+  .sim-bubble::after {
+    display: none;
+  }
+
+  .sim-bubble .sim-tag {
+    display: grid;
+    grid-row: span 2;
+  }
+
+  /* Same tag shape in the bubble and over the head: a small speech bubble with the first letter */
+  .sim-tag,
+  .sim-mark {
+    place-items: center;
+    min-width: 1.7rem;
+    height: 1.7rem;
+    padding-inline: 0.3rem;
+    border-radius: 0.8rem 0.8rem 0.8rem 0.2rem;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  /* Your tag: lime over the photo; inside your lime bubble – dark with lime letters */
+  .sim-mark.at-you {
+    background-color: var(--color-lime);
+    color: var(--color-dark);
+  }
+
+  .sim-bubble.at-you .sim-tag {
+    background-color: var(--color-dark);
+    color: var(--color-lime);
+  }
+
+  .sim-mark {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background-color: var(--color-white);
+    color: var(--color-dark);
+  }
+
+  /* JS adds "is-speaking" to the tags of the people who talk in the current moment */
+  .sim-mark.is-speaking {
+    display: grid;
+  }
+
+  .sim-mark.is-past {
+    opacity: 0.45;
+  }
+
+  .sim-mark.at-omer   { left: 11%; top: 23%; }
+  .sim-mark.at-shiran { left: 89%; top: 25%; }
+  .sim-mark.at-you    { left: 52%; top: 19%; }
+
+  .sim-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced motion: bubbles appear without moving */
+@media (prefers-reduced-motion: reduce) {
+  .sim-bubble {
+    animation: none;
+  }
 }
 
 /* Summary comparison: not enough (outlined) vs can be done (white card) */
@@ -1619,49 +1911,23 @@ input:focus-visible,
   color: var(--color-dark);
 }
 
-/* Tablet: moves in 2 columns, arrows hidden */
-/* Tablet: the 4 moments as a 2×2 grid; the time line is hidden (the signals say it in words) */
+/* Tablet: the 4 moments as a 2×2 grid; the time line becomes a dot + label under each card (no arrow) */
 @media (max-width: 991.98px) {
   .moves {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .moves-track {
+  .moment-when::before,
+  .moment-item:last-child .moment-when::after {
     display: none;
   }
 }
 
-/* Phone: the 4 moments in one compact column (number + action on one line); table rows become stacked cards */
 @media (max-width: 575.98px) {
+  /* Phone: one card per row; the cards flip with a tap on "הפכו את הכרטיס" */
   .moves {
     grid-template-columns: 1fr;
-    gap: 0.6rem;
-  }
-
-  .move-card {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.6rem;
-    align-items: center;
-    padding: 0.9rem;
-  }
-
-  .move-signal,
-  .move-say {
-    grid-column: 1 / -1;            /* signal and phrase take the full card width */
-  }
-
-  .move-num,
-  .move-name {
-    margin: 0;
-  }
-
-  .move-name {
-    font-size: 1.1rem;
-  }
-
-  .move-say {
-    margin-top: 0.7rem;
+    gap: 1.25rem;
   }
 
   .stack-table thead {
