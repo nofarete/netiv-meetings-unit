@@ -6,10 +6,9 @@
 // Wait until the whole page (HTML) is loaded, then start every interactive part
 document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
-    initReadProgress();
+    initChecklist();
     initDecisionTool();
     initPrepPractice();
-    initMomentCards();
     initMeetingPractice();
     initAssessment();
 });
@@ -48,6 +47,7 @@ function highlightCurrentSection(navLinks) {
             if (!entry.isIntersecting) {
                 return;
             }
+            showChecklistPart(entry.target.id); // the floating checklist follows the same section
             navLinks.forEach(function (link) {
                 // A link is "current" when its href points to the visible section
                 const isCurrent = link.getAttribute("href") === "#" + entry.target.id;
@@ -61,34 +61,65 @@ function highlightCurrentSection(navLinks) {
         });
     }, { rootMargin: "-45% 0px -50% 0px" }); // only the middle band of the screen counts
 
-    // Start watching every section that has a menu link
+    // Start watching every section that has a menu link, and the opening (the checklist hides there)
     navLinks.forEach(function (link) {
         const section = document.querySelector(link.getAttribute("href"));
         if (section) {
             observer.observe(section);
         }
     });
+    observer.observe(document.getElementById("intro"));
 }
 
-// ---------- Reading progress bar ----------
+// ---------- Floating checklist (the unit's 4 parts) ----------
 
-// Fills the lime bar under the header according to how far the page was scrolled
-function initReadProgress() {
-    const bar = document.getElementById("readProgressBar");
-    if (!bar) {
+const checklistTexts = {
+    doneText: " – בוצע"   // read by screen readers after a checked part
+};
+
+// Which part was shown last (so the sheet pops only when the part changes)
+let checklistCurrentPart = "";
+
+// Connects the pop animation: the class is removed when the animation ends, so the next part can pop again
+function initChecklist() {
+    const sheet = document.getElementById("progressSheet");
+    if (!sheet) {
         return;
     }
+    sheet.addEventListener("animationend", function () {
+        sheet.classList.remove("is-pop");
+    });
+}
 
-    // Calculates the scrolled part of the page (0 = top, 1 = bottom) and draws it
-    function updateReadProgress() {
-        const scrollable = document.documentElement.scrollHeight - window.innerHeight; // how much can be scrolled at all
-        const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
-        bar.style.transform = "scaleX(" + Math.min(progress, 1) + ")";
+// Called by the section observer: shows the sheet from step 1 on, marks the current part and pops
+function showChecklistPart(sectionId) {
+    const sheet = document.getElementById("progressSheet");
+    if (!sheet || sectionId === checklistCurrentPart) {
+        return;
     }
+    checklistCurrentPart = sectionId;
+    const item = sheet.querySelector('[data-part="' + sectionId + '"]');
+    sheet.classList.toggle("is-visible", item !== null); // hidden on the opening screen
+    sheet.querySelectorAll("li").forEach(function (li) {
+        li.classList.toggle("is-current", li === item);
+    });
+    if (item) {
+        sheet.classList.add("is-pop");
+    }
+}
 
-    window.addEventListener("scroll", updateReadProgress);
-    window.addEventListener("resize", updateReadProgress); // page height changes on resize
-    updateReadProgress(); // correct value on load (e.g. after a refresh in the middle of the page)
+// Checks a part after its practice is done (and updates the "x/4" count)
+function markChecklistDone(sectionId) {
+    const sheet = document.getElementById("progressSheet");
+    const item = sheet.querySelector('[data-part="' + sectionId + '"]');
+    if (!item || item.classList.contains("is-done")) {
+        return;
+    }
+    item.classList.add("is-done");
+    item.querySelector(".sheet-done-text").textContent = checklistTexts.doneText;
+    const doneCount = sheet.querySelectorAll("li.is-done").length;
+    document.getElementById("progressSheetCount").textContent = doneCount + "/4";
+    sheet.classList.add("is-pop");
 }
 
 // ---------- Practice: "Just before sending" (classify three invites) ----------
@@ -165,6 +196,7 @@ const practiceCases = [
             { text: " אותו." }
         ],
         correctChannel: "email",
+        buttonOrder: ["meeting", "email", "call"],   // order of the 3 channel buttons for this invite (the right one moves around)
         wrongTexts: {
             call: "שיחה מתאימה כשיש מה להחליט. כאן המזמינה רק רוצה שכולם יכירו את לוח הזמנים.",
             meeting: "ישיבה מתאימה כשצריך לחשוב יחד ולהחליט. כאן אין מה להחליט – רק מידע להעביר."
@@ -187,6 +219,7 @@ const practiceCases = [
             { text: " אם מאשרים." }
         ],
         correctChannel: "call",
+        buttonOrder: ["call", "meeting", "email"],   // order of the 3 channel buttons for this invite (the right one moves around)
         wrongTexts: {
             email: "מייל מתאים רק להעברת מידע. כאן צריך להחליט אם מאשרים.",
             meeting: "ישיבה מתאימה כשיש מחלוקת בין כמה אנשים. כאן ההחלטה רק של שניים."
@@ -209,6 +242,7 @@ const practiceCases = [
             { text: "." }
         ],
         correctChannel: "meeting",
+        buttonOrder: ["email", "call", "meeting"],   // order of the 3 channel buttons for this invite (the right one moves around)
         wrongTexts: {
             email: "מייל מתאים רק להעברת מידע. כאן צריך להגיע להסכמה.",
             call: "שיחה קצרה מתאימה כשההחלטה של שניים או שלושה אנשים. כאן שני צוותים חלוקים."
@@ -303,6 +337,12 @@ function loadCase(index, moveFocus) {
     document.getElementById("toolProgress").hidden = false;
     document.getElementById("toolProgressText").textContent = "זימון " + (index + 1) + " מתוך " + practiceCases.length;
     updateProgressDots("toolDots", index);
+
+    // The channel buttons in this invite's order (appendChild moves an existing button to the end)
+    const buttonsBox = document.getElementById("toolChoiceButtons");
+    practiceCase.buttonOrder.forEach(function (channel) {
+        buttonsBox.appendChild(buttonsBox.querySelector('[data-channel="' + channel + '"]'));
+    });
 
     // Practice mode: helper + choice buttons visible, own-invite questions hidden
     document.getElementById("toolHelper").hidden = false;
@@ -477,6 +517,7 @@ function showPracticeSummary() {
     document.getElementById("practiceSummaryTitle").textContent = practiceTexts.summaryTitle;
     document.getElementById("practiceSummaryText").textContent = practiceTexts.summaryText;
 
+    markChecklistDone("meeting-or-email");
     const summary = document.getElementById("practiceSummary");
     summary.hidden = false;
     summary.focus(); // screen readers read the summary
@@ -506,211 +547,59 @@ function createTextElement(tagName, className, text) {
 }
 
 // ---------- Practice: "Fix the invite" (step 2 – prepare) ----------
+// Every row of the draft invite starts with one of the invitee's 4 questions (a button).
+// A click opens that row's fix (the fixed line + why – all in the HTML). Any order; after the 4th – the tips.
 
-// The 4 fixes, in the order of the invite rows (content: spec/content.md, section 3).
-// Each step: the question, two options (correct: true / false + feedback for the wrong one), and "why" after a right choice.
-// The right option alternates between first and second place, so there is no fixed pattern to guess.
-// The fixed text itself lives in the HTML (.fix-summary) and is read from there – it is not repeated here.
-const prepSteps = [
-    {
-        question: "למה נפגשים?",
-        options: [
-            { text: "לעבור על כל הפרויקטים של הרבעון", correct: false,
-              feedback: "זה נושא לדיון, לא מטרה. מטרה טובה מנוסחת כהחלטה שצריך לקבל." },
-            { text: "להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה", correct: true }
-        ],
-        why: "מטרה שמנוסחת כהחלטה אומרת לכולם מה צריך לצאת מהישיבה."
-    },
-    {
-        question: "על מה מדברים?",
-        options: [
-            { text: "שלושה נושאים: מה צריך לצאת מכל אחד, וכמה זמן הוא לוקח", correct: true },
-            { text: "סבב עדכונים מכל צוות, ואחר כך דיון פתוח", correct: false,
-              feedback: "עדכונים אפשר לשלוח במייל, זוכרים את שלב 1? דיון פתוח בלי זמן הוא מה שמאריך ישיבות." }
-        ],
-        why: "לכל נושא יש תוצר וזמן, ולכן הישיבה נגמרת בזמן."
-    },
-    {
-        question: "מי צריך להיות שם?",
-        options: [
-            { text: "כל הצוות, כדי שאף אחד לא ירגיש בחוץ", correct: false,
-              feedback: "מי שלא מחליט ולא מכיר את העומס יכול לקבל סיכום אחרי הישיבה." },
-            { text: "מנהלי שני הצוותים וראשי הצוותים", correct: true }
-        ],
-        why: "בחדר יושבים רק מי שמחליט ומי שמכיר את העומס. שלושה אנשים קיבלו שעה בחזרה."
-    },
-    {
-        question: "מתי שולחים, ומה מכינים?",
-        options: [
-            { text: "יומיים מראש. כל צוות מביא רשימת פרויקטים לפי עדיפות", correct: true },
-            { text: "בבוקר הישיבה. כולם כבר מכירים את הנושא", correct: false,
-              feedback: "בלי זמן להתכונן, ההכנה קורית בתוך הישיבה ומאריכה אותה." }
-        ],
-        why: "כשמגיעים מוכנים, הזמן בחדר הולך להחלטה."
-    }
-];
-
-// Fixed texts of this practice
 const prepTexts = {
-    wrongTitle: "✗ עוד לא.",
-    wrongAction: "בחרו באפשרות האחרת.",
-    rightTitle: "✓ בזימון עכשיו: ",
+    progress: "תוקנו {n} מתוך 4",
+    fixedStatus: "✓ בזימון עכשיו: ",
     readyKind: "זימון לישיבה · מוכן לשליחה ✓",
-    readyProgress: "הזימון מוכן לשליחה",
-    readyText: "המוזמן יודע למה הוא בא, כמה זמן זה ייקח, אם הוא צריך להיות שם ומה להכין."
+    readyProgress: "הזימון מוכן לשליחה"
 };
 
-// Which fix is shown now (0–3)
-let prepStepIndex = 0;
-
-// Connects the practice buttons and shows the first fix
+// Connects the 4 question buttons (one listener for all of them – event delegation)
 function initPrepPractice() {
     const invite = document.getElementById("prepInvite");
     if (!invite) {
         return;
     }
-    invite.classList.add("is-active"); // from now on the "after" parts wait for a right choice
+    invite.classList.add("is-active"); // from now on the fixes are hidden until their question is clicked
+    document.getElementById("prepClosing").hidden = true; // the bridge to step 3 waits for the 4th fix
 
-    // One listener for the two option buttons of the current step (event delegation)
-    document.getElementById("prepOptions").addEventListener("click", function (event) {
-        const button = event.target.closest("button[data-option]");
-        if (button) {
-            choosePrepOption(button);
+    invite.addEventListener("click", function (event) {
+        const button = event.target.closest(".invitee-q");
+        if (button && button.getAttribute("aria-expanded") === "false") {
+            openFix(button);
         }
     });
-
-    // "Next fix"
-    document.getElementById("prepNext").addEventListener("click", function () {
-        showPrepStep(prepStepIndex + 1, true);
-    });
-
-    showPrepStep(0, false); // first fix on page load (no focus move)
 }
 
-// Shows one fix: marks its row in the invite, writes the question and builds the two option buttons
-function showPrepStep(index, moveFocus) {
-    const step = prepSteps[index];
-    prepStepIndex = index;
-
-    // Current row in the invite; the question panel moves into it (the question sits on the row it fixes)
-    const rows = document.querySelectorAll("#prepInvite .fix-row");
-    rows.forEach(function (row, rowIndex) {
-        row.classList.toggle("is-current", rowIndex === index);
-    });
-    rows[index].appendChild(document.getElementById("prepPanel"));
-
-    // Progress text + dots
-    document.getElementById("prepProgressText").textContent = "תיקון " + (index + 1) + " מתוך " + prepSteps.length;
-    updateProgressDots("prepDots", index);
-
-    // Question + option buttons
-    document.getElementById("prepQuestion").textContent = step.question;
-    const options = document.getElementById("prepOptions");
-    options.replaceChildren();
-    step.options.forEach(function (option, optionIndex) {
-        const button = createTextElement("button", "btn choice-btn prep-option", "");
-        button.type = "button";
-        button.dataset.option = optionIndex;
-        const mark = createTextElement("span", "choice-mark", "✗"); // shown only after a wrong choice (CSS)
-        mark.setAttribute("aria-hidden", "true");
-        button.appendChild(mark);
-        button.appendChild(createTextElement("span", "", option.text));
-        options.appendChild(button);
-    });
-
-    document.getElementById("prepFeedback").replaceChildren();
-    document.getElementById("prepNext").hidden = true;
-
-    if (moveFocus) {
-        options.querySelector("button").focus();
-    }
-}
-
-// Checks the chosen option of the current step
-function choosePrepOption(button) {
-    const step = prepSteps[prepStepIndex];
-    const option = step.options[button.dataset.option];
-    const feedback = document.getElementById("prepFeedback");
-
-    // Wrong: ✗ on the button (it stays clickable), short explanation, ask to choose the other option
-    if (!option.correct) {
-        button.classList.add("is-tried");
-        const box = document.createElement("div");
-        box.className = "practice-feedback is-hint";
-        box.appendChild(createTextElement("p", "feedback-title", prepTexts.wrongTitle));
-        box.appendChild(createTextElement("p", "", option.feedback));
-        box.appendChild(createTextElement("p", "feedback-action mb-0", prepTexts.wrongAction));
-        feedback.replaceChildren(box);
-        feedback.focus(); // keyboard / screen-reader users hear the message first
-        return;
-    }
-
-    // Right: the row shows its fixed version, the feedback repeats it in words (also for mobile / screen readers)
-    const row = document.querySelectorAll("#prepInvite .fix-row")[prepStepIndex];
+// Opens the fix of the question's row, updates the progress and announces the fix
+function openFix(button) {
+    const row = button.closest(".fix-row");
+    button.setAttribute("aria-expanded", "true");
     row.classList.add("is-fixed");
-    markProgressDone("prepDots", prepStepIndex);
-    document.getElementById("prepOptions").replaceChildren();
 
-    const box = document.createElement("div");
-    box.className = "practice-feedback is-correct";
-    box.appendChild(createTextElement("p", "feedback-title", prepTexts.rightTitle + row.querySelector(".fix-summary").textContent));
-    box.appendChild(createTextElement("p", "mb-0", step.why));
-    feedback.replaceChildren(box);
+    const rows = document.querySelectorAll("#prepInvite .fix-row");
+    const fixedCount = document.querySelectorAll("#prepInvite .fix-row.is-fixed").length;
+    markProgressDone("prepDots", Array.from(rows).indexOf(row));
+    document.getElementById("prepProgressText").textContent = prepTexts.progress.replace("{n}", fixedCount);
+    document.getElementById("prepStatus").textContent =
+        prepTexts.fixedStatus + row.querySelector(".fix-summary").textContent + " " + row.querySelector(".fix-why").textContent;
 
-    // More fixes left → "next"; after the last one → the invite is ready + the own-invite question
-    if (prepStepIndex < prepSteps.length - 1) {
-        const nextButton = document.getElementById("prepNext");
-        nextButton.hidden = false;
-        nextButton.focus();
-    } else {
-        finishPrepPractice(box);
+    if (fixedCount === rows.length) {
+        finishPrepPractice();
     }
 }
 
-// After the 4th fix: the invite is ready to send, then "what is missing in your next invite?"
-function finishPrepPractice(feedbackBox) {
-    document.querySelectorAll("#prepInvite .fix-row").forEach(function (item) {
-        item.classList.remove("is-current");
-    });
+// After the 4th fix: the invite is ready, then the closing line + 4 tips
+function finishPrepPractice() {
     document.getElementById("prepInviteKind").textContent = prepTexts.readyKind;
+    document.getElementById("prepInvite").classList.add("is-ready");
     document.getElementById("prepProgressText").textContent = prepTexts.readyProgress;
-    document.getElementById("prepQuestion").textContent = "";
-    document.getElementById("prepPanelHome").appendChild(document.getElementById("prepPanel")); // back under the card
-    feedbackBox.appendChild(createTextElement("p", "mt-2 mb-0", prepTexts.readyText));
-
-    // Show the 4 tips for the next invite (static list in the HTML) and move focus to their title
     document.getElementById("prepOwn").hidden = false;
-    document.getElementById("prepOwnTitle").focus();
-}
-
-// ---------- Step 3: the 4 moments as flip cards ----------
-
-// The mouse flips a card on hover (CSS); the flip button does it for keyboard and touch.
-// A moment counts as "seen" after its first flip – its point on the time line stays filled.
-function initMomentCards() {
-    const list = document.getElementById("moveCards");
-    if (!list) {
-        return;
-    }
-
-    // One listener for all 4 flip buttons (event delegation)
-    list.addEventListener("click", function (event) {
-        const button = event.target.closest(".flip-btn");
-        if (!button) {
-            return;
-        }
-        const card = button.closest(".flip-card");
-        const isFlipped = card.classList.toggle("is-flipped");          // toggle returns the new state
-        button.setAttribute("aria-pressed", isFlipped ? "true" : "false");
-        button.closest(".moment-item").classList.add("is-seen");        // fill the point on the time line
-    });
-
-    // Mouse hover also counts as "seen" (mouseenter does not bubble, so one listener per card)
-    list.querySelectorAll(".moment-item").forEach(function (item) {
-        item.addEventListener("mouseenter", function () {
-            item.classList.add("is-seen");
-        });
-    });
+    document.getElementById("prepClosing").hidden = false;
+    markChecklistDone("prepare");
 }
 
 // ---------- Practice: "Run the meeting" (step 3) ----------
@@ -721,13 +610,17 @@ function initMomentCards() {
 // live in the HTML (.moment); the move name and its signal are read from the move cards – not repeated here.
 const meetingSteps = [
     {
+        move: "מחזירים לנושא",       // the move this moment teaches
+        signal: "השיחה זזה לנושא אחר",
         options: [
-            { text: "”באמת? בואו נתקשר עכשיו לצוות המחשוב ונבין מה לא עובד.”", correct: false,
+            { text: "”באמת? בואו נתקשר עכשיו לצוות המחשוב ונבין יחד מה בדיוק לא עובד שם.”", correct: false,
               feedback: "אכפתי ויוזם – אבל עכשיו כל הישיבה עוברת לבעיה במערכת, וההחלטה על חלוקת העבודה נדחית. מכירים בתסכול, וקובעים לו זמן משלו." },
             { text: "”אני מבין/ה, זה חשוב. נקבע לזה שיחה נפרדת, ועכשיו נחזור לחלוקת העבודה.”", correct: true }
         ]
     },
     {
+        move: "שומעים את כולם",       // the move this moment teaches
+        signal: "צד אחד מדבר, אחרים שותקים",
         options: [
             { text: "”עומר, מה המשמעות של זה מבחינת הצוות שלך?”", correct: true },
             { text: "”תודה, שירן. לפני שנמשיך – למישהו יש מה להוסיף?”", correct: false,
@@ -735,6 +628,8 @@ const meetingSteps = [
         ]
     },
     {
+        move: "אומרים את ההחלטה בקול",       // the move this moment teaches
+        signal: "כולם מהנהנים, אבל אף אחד לא סיכם",
         options: [
             { text: "”אז סיכמנו: שניים לכל צוות, וההטמעה נדחית בחודש. כולם מסכימים?”", correct: true },
             { text: "”נשמע שיש הסכמה. אכתוב סיכום מסודר ואשלח לכולם אחרי הישיבה.”", correct: false,
@@ -742,6 +637,8 @@ const meetingSteps = [
         ]
     },
     {
+        move: "סוגרים מי ועד מתי",       // the move this moment teaches
+        signal: "אנשים מתחילים לקום",
         options: [
             { text: "”עומר, אתה מעדכן את לוח השיבוצים, נכון? תודה לכולם.”", correct: false,
               feedback: "יש אחראי, אבל אין מועד. בלי תאריך, ”אעדכן” הופך ל”מתישהו”." },
@@ -886,10 +783,9 @@ function chooseMeetingOption(button) {
     moment.appendChild(buildMyBubble(option.text));
     document.querySelector("#meetingTool .sim-mark.at-you").classList.add("is-speaking");
 
-    // The move name and the signal are read from the matching card (no duplicate text)
-    const card = document.querySelectorAll("#moveCards .move-card")[meetingStepIndex];
-    const moveName = card.querySelector(".move-name").textContent;
-    const signal = card.querySelector(".move-signal-text").textContent;
+    // The move this moment teaches + its signal
+    const moveName = meetingSteps[meetingStepIndex].move;
+    const signal = meetingSteps[meetingStepIndex].signal;
 
     document.getElementById("meetingOptions").replaceChildren();
     document.getElementById("meetingQuestion").hidden = true;
@@ -927,6 +823,7 @@ function finishMeetingPractice() {
     document.getElementById("meetingNext").hidden = true;
     // Show the closing bubble on the photo (same scroll as every moment), then focus the button without jumping
     document.getElementById("meetingProgressText").scrollIntoView({ block: "start" });
+    markChecklistDone("decisions");
     const toSummary = document.getElementById("meetingToSummary");
     toSummary.hidden = false;
     toSummary.focus({ preventScroll: true });
@@ -955,7 +852,7 @@ const assessmentQuestions = [
         correct: ["3"],                       // the only line with what + who + by when
         domain: "decision",
         feedback: {
-            full: "נכון. רק במשפט הזה יש בחירה ברורה (תורנות), אחראי (דניאל) ומועד (יום ראשון). ”נבדוק בהמשך” נשמע כמו סיכום, אבל לא נסגר בו דבר.",
+            full: "בדיוק. רק במשפט הזה יש בחירה ברורה (תורנות), אחראי (דניאל) ומועד (יום ראשון). ”נבדוק בהמשך” נשמע כמו סיכום, אבל לא נסגר בו דבר.",
             wrong: "המשפט שבחרתם נשמע כמו החלטה, אבל חסר בו מה עושים, מי אחראי או עד מתי. חפשו את המשפט שבו שלושתם מופיעים."
         }
     },
@@ -966,7 +863,7 @@ const assessmentQuestions = [
         correct: ["2", "4"],                  // a single owner · a real deadline (the decision itself is already there)
         domain: "summary",
         feedback: {
-            full: "נכון. ההחלטה כתובה, אבל ”הצוות” הוא לא אחראי ו”בהקדם” הוא לא מועד. בלי שני אלה, אף אחד לא יתחיל לעבוד.",
+            full: "בדיוק. ההחלטה כתובה, אבל ”הצוות” הוא לא אחראי ו”בהקדם” הוא לא מועד. בלי שני אלה, אף אחד לא יתחיל לעבוד.",
             partial: "זיהיתם פרט אחד שחסר. בדקו שוב את המשפט השני: מי בדיוק עושה, ועד מתי?",
             wrong: "חלק ממה שסימנתם כבר כתוב בסיכום, או שאינו נחוץ לביצוע. קראו שוב: מה הוחלט כתוב, אבל מי עושה ועד מתי?"
         }
@@ -986,9 +883,9 @@ const reflectionField = {
 
 // Visible text label for each state (feedback is never shown by color alone)
 const stateLabels = {
-    full: "✓ מענה מלא",
-    partial: "◐ מענה חלקי",
-    wrong: "✗ כדאי לחזור לעיקרון"
+    full: "התשובה שלכם מקדמת לביצוע",
+    partial: "חלק מהדרך – הנה מה שעוד חסר",
+    wrong: "שווה לחשוב על זה אחרת"
 };
 
 // Domain feedback cards (spec/assessment.md section 6)
@@ -1087,6 +984,7 @@ function handleAssessmentSubmit() {
     const results = evaluateAssessment();
     showQuestionFeedback(results);
     showSummaryScreen(results);
+    markChecklistDone("assessment");
 }
 
 // Returns the questions with no selected answer
@@ -1248,7 +1146,7 @@ function showQuestionFeedback(results) {
     document.getElementById(reflectionField.questionId + "-feedback").appendChild(thanks);
 }
 
-// Layer 2: summary screen (personal paragraph, domain cards, consultation list)
+// Layer 2: summary screen (personal paragraph, domain cards, consultation note)
 function showSummaryScreen(results) {
     // Each question measures one domain: prep / decision / summary
     const domainResults = assessmentQuestions.map(function (question) {
@@ -1257,19 +1155,11 @@ function showSummaryScreen(results) {
 
     document.getElementById("summaryPersonal").textContent = buildPersonalSummary(domainResults);
 
+    // One feedback card per domain (each card shows the domain's status)
     const cards = document.getElementById("domainCards");
-    const consult = document.getElementById("consultList");
     cards.replaceChildren();
-    consult.replaceChildren();
-
-    // For every domain: a feedback card + a line in "תחומים להמשך הייעוץ"
     domainResults.forEach(function (item) {
         cards.appendChild(buildDomainCard(item.key, item.result));
-        const info = domainFeedback[item.key];
-        const line = document.createElement("li");
-        line.appendChild(createTextElement("span", "consult-name", info.name + ":"));
-        line.appendChild(createTextElement("span", "consult-status is-" + item.result.state, domainStatusText[item.result.state]));
-        consult.appendChild(line);
     });
 
     const screen = document.getElementById("assessmentSummary");

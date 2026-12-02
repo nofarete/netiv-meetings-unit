@@ -58,9 +58,19 @@
             </div>
         </div>
     </nav>
-    <!-- Reading progress: thin lime bar that fills while scrolling (decorative; js/app.js → initReadProgress) -->
-    <div class="read-progress" aria-hidden="true"><span class="read-progress-bar" id="readProgressBar"></span></div>
 </div>
+
+    <!-- Floating checklist: the unit's 4 parts. A part is checked when its practice is done (js/app.js → checklist);
+         it "pops" each time the learner reaches a new part. Desktop: a small sheet at the side; phone: a compact chip. -->
+    <aside class="progress-sheet" id="progressSheet" aria-labelledby="progressSheetTitle">
+        <p class="progress-sheet-title" id="progressSheetTitle">ההתקדמות שלכם <span class="progress-sheet-count" id="progressSheetCount">0/4</span></p>
+        <ol class="progress-sheet-list">
+            <li data-part="meeting-or-email"><span class="sheet-box" aria-hidden="true"></span>לבחור ערוץ<span class="visually-hidden sheet-done-text"></span></li>
+            <li data-part="prepare"><span class="sheet-box" aria-hidden="true"></span>להגיע מוכנים<span class="visually-hidden sheet-done-text"></span></li>
+            <li data-part="decisions"><span class="sheet-box" aria-hidden="true"></span>לנהל ולסכם<span class="visually-hidden sheet-done-text"></span></li>
+            <li data-part="assessment"><span class="sheet-box" aria-hidden="true"></span>בדיקת יישום<span class="visually-hidden sheet-done-text"></span></li>
+        </ol>
+    </aside>
 
     <!-- ===== Page intro (inside <header>) – editorial hero =====
          Desktop: text on the right; photo on the left inside an offset lime frame.
@@ -163,7 +173,7 @@
                 <div class="tool-head">
                     <p class="eyebrow">עכשיו תורכם</p>
                     <h3 id="tool-title" class="tool-title">רגע לפני ששולחים</h3>
-                    <p class="tool-intro">שלושה זימונים מחכים לשליחה. קראו כל אחד, עצרו ושאלו את שתי השאלות – ובחרו את הערוץ המתאים.</p>
+                    <p class="tool-intro">שלושה זימונים מחכים לשליחה.<br><span class="instruction">קראו כל אחד, עצרו ושאלו את שתי השאלות – ובחרו את הערוץ המתאים.</span></p>
                 </div>
 
                 <!-- Progress: "invite X of 3" + three dots (dots are decorative, the text is read) -->
@@ -211,7 +221,7 @@
                             </div>
                             <!-- Choice: one click = one decision. Wrong choices get ✗ and stay clickable -->
                             <div class="tool-choice" id="toolChoice" role="group" aria-labelledby="choiceTitle">
-                                <p class="tool-choice-title" id="choiceTitle">לאיזה ערוץ הזימון הזה מתאים?</p>
+                                <p class="tool-choice-title" id="choiceTitle"><span class="instruction">לאיזה ערוץ הזימון הזה מתאים?</span></p>
                                 <div class="tool-choice-buttons" id="toolChoiceButtons">
                                     <button type="button" class="btn choice-btn" data-channel="email"><span class="choice-mark" aria-hidden="true">✗</span>מייל</button>
                                     <button type="button" class="btn choice-btn" data-channel="call"><span class="choice-mark" aria-hidden="true">✗</span>שיחה קצרה</button>
@@ -257,48 +267,38 @@
     </section>
 
     <!-- ===== Section 3: Prepare – the invitee's 4 questions + "fix the invite" practice ===== -->
-    <section id="prepare" class="section section-dark prepare-section" aria-labelledby="prepare-title">
+    <section id="prepare" class="section section-light" aria-labelledby="prepare-title">
         <div class="container">
 
             <!-- 1) Opening: centered title + one short line, then image 2 wide under it (same opening as step 1) -->
+            <!-- Opening: centered, big – the same opening as step 1 -->
             <div class="section-intro-center">
                 <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
-                <h2 id="prepare-title" class="section-title">ישיבה טובה מתחילה עוד <span class="accent">לפני</span> שנכנסים לחדר</h2>
-                <p class="lead-text mb-0">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר. הכנה של כמה דקות ממקדת את הזמן המשותף.</p>
+                <h2 id="prepare-title" class="section-title">ישיבה טובה מתחילה<br>עוד לפני שנכנסים לחדר</h2>
+                <p class="lead-text">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר. <span class="mark-lime">הכנה של כמה דקות</span> ממקדת את הזמן המשותף.</p>
             </div>
 
             <!-- Image 2 (AI-generated with ChatGPT – see docs/image-prompts.md): wide frame, lime line under it -->
-            <figure class="media-frame prepare-media ratio ratio-21x9 mb-0">
+            <figure class="media-frame wide-media ratio ratio-21x9 mb-0">
                 <img src="assets/images/prepare-agenda.jpg" width="1200" height="900" loading="lazy"
                      alt="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
             </figure>
 
-            <!-- 2) The invitee's eyes: the 4 questions every invitee asks (static – frames the problem before the practice) -->
-            <div class="invitee-eyes">
-                <h3 class="sub-title" id="invitee-title">כשזימון מגיע, כל מוזמן שואל את עצמו ארבע שאלות:</h3>
-                <ol class="invitee-questions" aria-labelledby="invitee-title">
-                    <li><span class="invitee-num" aria-hidden="true">1</span>למה אני בא?</li>
-                    <li><span class="invitee-num" aria-hidden="true">2</span>כמה זמן, ועל מה?</li>
-                    <li><span class="invitee-num" aria-hidden="true">3</span>אני באמת צריך להיות שם?</li>
-                    <li><span class="invitee-num" aria-hidden="true">4</span>מה להכין, ומתי?</li>
-                </ol>
-                <p class="invitee-answer">אג'נדה טובה עונה עליהן עוד לפני שהוא שואל.</p>
-            </div>
-
-            <!-- 3) Practice: "Fix the invite" – 4 decisions, the invite changes after each right choice
-                 (logic in js/app.js → prepSteps + initPrepPractice; same interaction as the practice in step 1) -->
-            <div class="decision-tool on-dark tool-centered" id="prepTool" role="region" aria-labelledby="prep-tool-title">
+            <!-- 2) Practice: "Fix the invite" – the draft invite answers none of the invitee's 4 questions.
+                 Each row starts with the question (a button); clicking it opens the fixed line + why (all texts in the HTML;
+                 js/app.js → initPrepPractice only toggles classes). Without JS all the fixes stay readable. -->
+            <div class="decision-tool" id="prepTool" role="region" aria-labelledby="prep-tool-title">
 
                 <!-- Practice header: title + instructions -->
                 <div class="tool-head">
                     <p class="eyebrow">עכשיו תורכם</p>
                     <h3 id="prep-tool-title" class="tool-title">תקנו את הזימון</h3>
-                    <p class="tool-intro">לפניכם מופיע זימון לישיבה שמשאיר את המוזמנים עם ארבע השאלות. בחרו מבין התשובות המוצעות את האפשרות הנכונה ביותר, ותקנו את הזימון.</p>
+                    <p class="tool-intro">כשזימון מגיע, כל מוזמן שואל את עצמו ארבע שאלות. הזימון שלפניכם לא עונה על אף אחת מהן.<br><span class="instruction">לחצו על כל שאלה, וראו איך מתקנים את השורה.</span></p>
                 </div>
 
-                <!-- Progress: "fix X of 4" + four dots (dots are decorative, the text is read) -->
+                <!-- Progress: "X of 4 fixed" + four dots (dots are decorative, the text is read) -->
                 <div class="tool-progress">
-                    <p class="tool-progress-text" id="prepProgressText">תיקון 1 מתוך 4</p>
+                    <p class="tool-progress-text" id="prepProgressText">תוקנו 0 מתוך 4</p>
                     <ol class="progress-dots" id="prepDots" aria-hidden="true">
                         <li></li>
                         <li></li>
@@ -308,9 +308,7 @@
                 </div>
 
                 <div class="prep-board">
-                    <!-- The invite: each row has the weak version (before) and the fixed version (after).
-                         Both are in the HTML; JS adds "is-active" to the card (hides the "after" parts)
-                         and "is-fixed" to a row after a right choice. Without JS both versions stay readable. -->
+                    <!-- The invite: each row = weak version (before) + the invitee's question + fixed version (after) -->
                     <div class="prep-route">
                         <article class="invite-card prep-invite" id="prepInvite" aria-labelledby="prepInviteTitle">
                             <div class="invite-top">
@@ -326,15 +324,20 @@
                                 <li class="fix-row">
                                     <p class="fix-label">1 · מטרה</p>
                                     <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>”נדבר על הרבעון הבא.”</p>
-                                    <div class="fix-after">
+                                    <!-- The invitee's question: opens the fix of this row -->
+                                    <button type="button" class="invitee-q" id="prepQ1" aria-expanded="false" aria-controls="prepFix1"><span class="invitee-q-num" aria-hidden="true">1</span>למה אני בא?</button>
+                                    <div class="fix-after" id="prepFix1">
                                         <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה ברבעון הבא.</span></p>
+                                        <p class="fix-why">מטרה שמנוסחת כהחלטה אומרת לכולם מה צריך לצאת מהישיבה.</p>
                                     </div>
                                 </li>
                                 <!-- Row 2: topics + time (the time bar shows where the hour goes) -->
                                 <li class="fix-row">
                                     <p class="fix-label">2 · נושאים וזמן</p>
                                     <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>אין סדר יום · 60 דק'</p>
-                                    <div class="fix-after">
+                                    <!-- The invitee's question: opens the fix of this row -->
+                                    <button type="button" class="invitee-q" id="prepQ2" aria-expanded="false" aria-controls="prepFix2"><span class="invitee-q-num" aria-hidden="true">2</span>כמה זמן, ועל מה?</button>
+                                    <div class="fix-after" id="prepFix2">
                                         <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">שלושה נושאים, שעה אחת. לכל נושא יש תוצר וזמן.</span></p>
                                         <!-- Decorative bar (width = minutes); the same information is in the list below it -->
                                         <div class="time-bar" aria-hidden="true">
@@ -347,179 +350,84 @@
                                             <li><span class="topic-time">25 דק'</span> אילו פרויקטים קודמים · תוצר: סדר עדיפויות מוסכם</li>
                                             <li><span class="topic-time">25 דק'</span> חלוקת האנשים · תוצר: מי עובד באיזה פרויקט, ומתי</li>
                                         </ul>
+                                        <p class="fix-why">לכל נושא יש תוצר וזמן, ולכן הישיבה נגמרת בזמן.</p>
                                     </div>
                                 </li>
                                 <!-- Row 3: participants -->
                                 <li class="fix-row">
                                     <p class="fix-label">3 · משתתפים</p>
                                     <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>7 משתתפים: כל מי שעובד על הפרויקטים</p>
-                                    <div class="fix-after">
-                                        <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">4 משתתפים: מנהלי שני הצוותים וראשי הצוותים, מי שמחליט ומי שמכיר את העומס.</span></p>
+                                    <!-- The invitee's question: opens the fix of this row -->
+                                    <button type="button" class="invitee-q" id="prepQ3" aria-expanded="false" aria-controls="prepFix3"><span class="invitee-q-num" aria-hidden="true">3</span>אני באמת צריך להיות שם?</button>
+                                    <div class="fix-after" id="prepFix3">
+                                        <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">4 משתתפים: מנהלי שני הצוותים וראשי הצוותים, מי שמחליט, ומי שמכיר מקרוב את הפרויקטים ואת האנשים.</span></p>
+                                        <p class="fix-why">בחדר יושבים רק מי שמחליט ומי שמכיר מקרוב את הפרויקטים ואת האנשים. שלושה אנשים קיבלו שעה בחזרה.</p>
                                     </div>
                                 </li>
                                 <!-- Row 4: when to send + what to prepare -->
                                 <li class="fix-row">
                                     <p class="fix-label">4 · שליחה והכנה</p>
                                     <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>נשלח היום ב-08:45 · הישיבה ב-09:00</p>
-                                    <div class="fix-after">
+                                    <!-- The invitee's question: opens the fix of this row -->
+                                    <button type="button" class="invitee-q" id="prepQ4" aria-expanded="false" aria-controls="prepFix4"><span class="invitee-q-num" aria-hidden="true">4</span>מה להכין, ומתי?</button>
+                                    <div class="fix-after" id="prepFix4">
                                         <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">נשלח יומיים מראש. כל צוות מביא רשימת פרויקטים לפי עדיפות, וכמה אנשים כל פרויקט צריך.</span></p>
+                                        <p class="fix-why">כשמגיעים מוכנים, הזמן בחדר הולך להחלטה.</p>
                                     </div>
                                 </li>
                             </ol>
                         </article>
                     </div>
 
-                    <!-- Decision panel: question + two options (built by JS), feedback, next button.
-                         JS moves it into the row being fixed (so the question sits on that row), and back here at the end. -->
-                    <div class="prep-panel-home" id="prepPanelHome">
-                        <div class="prep-panel" id="prepPanel">
-                            <p class="tool-choice-title" id="prepQuestion" tabindex="-1"></p>
-                            <div class="prep-options" id="prepOptions" role="group" aria-labelledby="prepQuestion"></div>
+                    <!-- Screen readers: announces each fix -->
+                    <p class="visually-hidden" id="prepStatus" aria-live="polite"></p>
 
-                            <!-- Feedback (announced to screen readers; gets focus after a wrong choice) -->
-                            <div class="tool-feedback" id="prepFeedback" tabindex="-1" aria-live="polite"></div>
-
-                            <div class="tool-actions">
-                                <button type="button" class="btn btn-lime" id="prepNext" hidden>לתיקון הבא</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 4) After the 4th fix: four tips to remember for the learner's own next invite (static list) -->
+                    <!-- After the 4th fix: the closing line + four tips to remember for the learner's own next invite (static list) -->
                     <div class="prep-own" id="prepOwn" hidden>
+                        <p class="invitee-answer">זימון טוב עונה מראש על ארבע השאלות של המוזמן.</p>
+                        <p class="prep-ready">המוזמן יודע למה הוא בא, כמה זמן זה ייקח, אם הוא צריך להיות שם ומה להכין.</p>
                         <h4 class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובפעם הבאה שתשלחו זימון: זכרו את הדברים הבאים</h4>
                         <ol class="prep-tips" aria-labelledby="prepOwnTitle">
                             <li><span class="prep-tip-name">מטרה</span>נסחו את המטרה כמשפט שמתחיל ב”להחליט”.</li>
                             <li><span class="prep-tip-name">נושאים וזמן</span>לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.</li>
                             <li><span class="prep-tip-name">משתתפים</span>על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.</li>
-                            <li><span class="prep-tip-name">שליחה והכנה</span>שלחו לפחות יום מראש, וכתבו מה כל אחד מביא.</li>
+                            <li><span class="prep-tip-name">שליחה והכנה</span>השתדלו לשלוח לפחות יומיים מראש, וכתבו מה כל משתתף צריך להכין.</li>
                         </ol>
                     </div>
                 </div>
             </div>
 
-            <!-- 5) Bridge to step 3 -->
-            <p class="closing-line">הזימון נשלח. בשלב הבא: איך מנהלים את הישיבה עצמה.</p>
+            <!-- 3) Bridge to step 3: shown after the 4th fix (JS hides it until then; without JS it stays visible) -->
+            <p class="closing-line closing-after-practice" id="prepClosing">הזימון נשלח. בשלב הבא: איך מנהלים את הישיבה עצמה.</p>
         </div>
     </section>
 
     <!-- ===== Section 4: Run the meeting and summarize – 4 moments + "run the meeting" practice + summary ===== -->
     <section id="decisions" class="section section-light" aria-labelledby="decisions-title">
         <div class="container">
-            <!-- Opening: eyebrow + title + one line next to image 3 (same layout as step 2) -->
-            <div class="row gx-4 gy-4 align-items-center">
-                <div class="col-lg-7">
-                    <p class="eyebrow">שלב 3 מתוך 3 · לנהל ולסכם</p>
-                    <h2 id="decisions-title" class="section-title mb-4">שיחה טובה היא התחלה. החלטה ברורה היא התקדמות.</h2>
-                    <p class="lead-text mb-0">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: להוביל את השיחה מרעיון להחלטה – ומהחלטה למשימה.</p>
-                </div>
-
-                <!-- Image 3 (AI-generated with ChatGPT – see docs/image-prompts.md) -->
-                <div class="col-lg-5">
-                    <figure class="media-frame media-frame-light ratio ratio-4x3 mb-0">
-                        <img src="assets/images/decisions-tasks.jpg" width="1200" height="900" loading="lazy"
-                             alt="שני עמיתים מוסיפים משימה ללוח בסיום ישיבה">
-                    </figure>
-                </div>
+            <!-- Opening: centered title + one line, image 3 wide under it (same opening as steps 1–2) -->
+            <!-- Opening: centered, big – the same opening as step 1 -->
+            <div class="section-intro-center">
+                <p class="eyebrow">שלב 3 מתוך 3 · לנהל ולסכם</p>
+                <h2 id="decisions-title" class="section-title title-long">שיחה טובה היא התחלה.<br>החלטה ברורה היא התקדמות.</h2>
+                <p class="lead-text">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: <span class="mark-lime">להוביל את השיחה</span> מרעיון להחלטה, ומהחלטה למשימה.</p>
             </div>
 
-            <!-- 1) The 4 moments as flip cards: front = the signal + "what would you do?", back = the action + what to say.
-                 Flip on hover / keyboard focus / tap (js/app.js → initMomentCards). The practice below reads
-                 the action name and the signal from these cards. -->
-            <h3 class="sub-title mt-5" id="moves-title">ארבעה רגעים בישיבה, ומה אומרים בכל אחד</h3>
-            <p class="moments-hint">קראו את הסימן, חשבו מה הייתם עושים – והפכו את הכרטיס.</p>
-            <ol class="moves moment-list" id="moveCards" aria-labelledby="moves-title">
-                <li class="moment-item">
-                    <div class="move-card flip-card">
-                        <div class="flip-inner">
-                            <!-- Front: the signal + a question to think about before flipping -->
-                            <div class="flip-face flip-front">
-                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">השיחה זזה לנושא אחר</span></p>
-                                <p class="flip-question">מה הייתם עושים?</p>
-                            </div>
-                            <!-- Back: the action + what to say -->
-                            <div class="flip-face flip-back">
-                                <h4 class="move-name">מחזירים לנושא</h4>
-                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”בואו נחזור למה שאנחנו צריכים להחליט היום.”</p>
-                            </div>
-                        </div>
-                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
-                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
-                    </div>
-                    <!-- Point on the meeting time line; fills after the card was flipped once -->
-                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>לאורך כל הישיבה</p>
-                </li>
-                <li class="moment-item">
-                    <div class="move-card flip-card">
-                        <div class="flip-inner">
-                            <!-- Front: the signal + a question to think about before flipping -->
-                            <div class="flip-face flip-front">
-                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">צד אחד מדבר, אחרים שותקים</span></p>
-                                <p class="flip-question">מה הייתם עושים?</p>
-                            </div>
-                            <!-- Back: the action + what to say -->
-                            <div class="flip-face flip-back">
-                                <h4 class="move-name">שומעים את כולם</h4>
-                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”לפני שמחליטים: מה אתם חושבים? מה עוד צריך לשמוע?”</p>
-                            </div>
-                        </div>
-                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
-                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
-                    </div>
-                    <!-- Point on the meeting time line; fills after the card was flipped once -->
-                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>לפני שמחליטים</p>
-                </li>
-                <li class="moment-item">
-                    <div class="move-card flip-card">
-                        <div class="flip-inner">
-                            <!-- Front: the signal + a question to think about before flipping -->
-                            <div class="flip-face flip-front">
-                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">כולם מהנהנים, אבל אף אחד לא סיכם</span></p>
-                                <p class="flip-question">מה הייתם עושים?</p>
-                            </div>
-                            <!-- Back: the action + what to say -->
-                            <div class="flip-face flip-back">
-                                <h4 class="move-name">אומרים את ההחלטה בקול</h4>
-                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”אז מה אנחנו מחליטים? ... מסכימים?”</p>
-                            </div>
-                        </div>
-                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
-                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
-                    </div>
-                    <!-- Point on the meeting time line; fills after the card was flipped once -->
-                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>כשיש כיוון</p>
-                </li>
-                <li class="moment-item">
-                    <div class="move-card flip-card">
-                        <div class="flip-inner">
-                            <!-- Front: the signal + a question to think about before flipping -->
-                            <div class="flip-face flip-front">
-                                <p class="move-signal"><span class="move-signal-label">הסימן:</span> <span class="move-signal-text">אנשים מתחילים לקום</span></p>
-                                <p class="flip-question">מה הייתם עושים?</p>
-                            </div>
-                            <!-- Back: the action + what to say -->
-                            <div class="flip-face flip-back">
-                                <h4 class="move-name">סוגרים מי ועד מתי</h4>
-                                <p class="move-say"><span class="move-say-label">מה אומרים:</span>”רגע לפני שקמים: מי לוקח את זה, ועד מתי?”</p>
-                            </div>
-                        </div>
-                        <!-- One flip button for both faces (needed for touch screens and keyboards; the mouse flips on hover) -->
-                        <button type="button" class="flip-btn" aria-pressed="false">הפכו את הכרטיס <span aria-hidden="true">⇄</span></button>
-                    </div>
-                    <!-- Point on the meeting time line; fills after the card was flipped once -->
-                    <p class="moment-when"><span class="moment-dot" aria-hidden="true"></span>בדקה האחרונה</p>
-                </li>
-            </ol>
+            <!-- Image 3 (AI-generated with ChatGPT – see docs/image-prompts.md): wide frame, lime line under it -->
+            <figure class="media-frame wide-media ratio ratio-21x9 mb-0">
+                <img src="assets/images/decisions-tasks.jpg" width="1200" height="900" loading="lazy"
+                     alt="שני עמיתים מוסיפים משימה ללוח בסיום ישיבה">
+            </figure>
 
-            <!-- 2) Practice: "Run the meeting" – the same meeting from steps 1–2, 4 moments × 2 options
-                 (logic in js/app.js → meetingSteps + initMeetingPractice; same interaction as steps 1–2) -->
+            <!-- 1) Practice: "Run the meeting" – the same meeting from steps 1–2, 4 moments × 2 options (each teaches one move)
+                 (logic in js/app.js → meetingSteps + initMeetingPractice; the feedback names the move and its signal) -->
             <div class="decision-tool" id="meetingTool" role="region" aria-labelledby="meeting-tool-title">
 
                 <!-- Practice header: title + instructions -->
                 <div class="tool-head">
                     <p class="eyebrow">עכשיו תורכם</p>
                     <h3 id="meeting-tool-title" class="tool-title">נהלו את הישיבה</h3>
-                    <p class="tool-intro">זו הישיבה על <span class="mark-lime">חלוקת העבודה לרבעון</span>, עם הזימון שתיקנתם. אתם יושבים בראש השולחן. בכל רגע בחרו מה אתם אומרים.</p>
+                    <p class="tool-intro">זו הישיבה על חלוקת העבודה לרבעון, עם הזימון שתיקנתם. אתם יושבים בראש השולחן.<br><span class="instruction">בכל רגע בחרו מה אתם אומרים.</span></p>
                 </div>
 
                 <!-- Progress: "moment X of 4" + four dots (dots are decorative, the text is read) -->
@@ -576,7 +484,7 @@
 
                 <!-- Answer area: the two options + feedback for a wrong choice; after a right one – the move + "next" -->
                 <div class="meeting-ask" id="meetingAsk">
-                    <p class="meeting-ask-title" id="meetingQuestion">מה אתם אומרים?</p>
+                    <p class="meeting-ask-title" id="meetingQuestion"><span class="instruction">מה אתם אומרים?</span></p>
                     <div class="sim-options" id="meetingOptions" role="group" aria-labelledby="meetingQuestion"></div>
                     <div class="tool-feedback" id="meetingFeedback" tabindex="-1" aria-live="polite"></div>
                     <div class="tool-actions">
@@ -591,7 +499,7 @@
             <!-- 3) Summary of this meeting: one summary card, "before → after" in every row
                  (same look as the invite card in step 2: the weak line struck through, the right line in marker).
                  The 4 row names are the template for the next meeting. -->
-            <h3 class="sub-title mt-5" id="summary-compare-title" tabindex="-1">מה כותבים בסיכום?</h3>
+            <h3 class="sub-title section-sub" id="summary-compare-title" tabindex="-1">מה כותבים בסיכום?</h3>
             <p class="summary-intro">הסיכום של הישיבה שניהלתם – לפני ואחרי.</p>
             <article class="invite-card summary-card" id="summaryTemplate" aria-labelledby="summaryCardTitle">
                 <div class="invite-top">
@@ -634,9 +542,12 @@
     <!-- ===== Section 5: Assessment (built in part 5) ===== -->
     <section id="assessment" class="section section-dark" aria-labelledby="assessment-title">
         <div class="container">
-            <p class="eyebrow">בדיקת יישום · 4 שאלות</p>
-            <h2 id="assessment-title" class="section-title mb-3">האם אפשר להתקדם לביצוע?</h2>
-            <p class="muted-text mb-5">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה. קראו כל מקרה בעיון ובחרו או כתבו את התשובה המתאימה.</p>
+            <!-- Opening: centered, like the three steps -->
+            <div class="section-intro">
+                <p class="eyebrow">בדיקת יישום · 4 שאלות</p>
+                <h2 id="assessment-title" class="section-title">האם אפשר להתקדם לביצוע?</h2>
+                <p class="lead-text mb-0">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה.<br><span class="instruction">קראו כל מקרה בעיון, ובחרו או כתבו את מה שמתאים בעיניכם.</span></p>
+            </div>
 
             <!-- Assessment form: custom validation in js/app.js (novalidate disables the browser's default bubbles) -->
             <form id="assessmentForm" class="assessment-form" novalidate>
@@ -651,7 +562,7 @@
                      The invite is plain text (read by screen readers) and is linked to the question with aria-describedby. -->
                 <fieldset class="question-card" id="q1" aria-describedby="q1-invite q1-error">
                     <legend class="question-legend"><span class="q-num">שאלה 1</span> היערכות לישיבה</legend>
-                    <p class="question-text">הזימון הזה עומד לצאת. אילו שינויים יכינו את הישיבה כך שתסתיים בהחלטה? <strong>סמנו את כל השינויים המתאימים.</strong></p>
+                    <p class="question-text">הזימון הזה עומד לצאת. אילו שינויים יכינו את הישיבה כך שתסתיים בהחלטה?<br><span class="instruction">סמנו את כל מה שמתאים בעיניכם.</span></p>
                     <div class="invite-card q-invite" id="q1-invite">
                         <p class="invite-kind">זימון לישיבה · טיוטה</p>
                         <p class="invite-title">בחירת ספק למערכת השכר</p>
@@ -664,8 +575,8 @@
                     </div>
                     <div class="options">
                         <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-1" value="1"><label for="q1-1">לנסח את המטרה כהחלטה: ”להחליט איזה ספק עובר לשלב הבא.”</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-2" value="2"><label for="q1-2">להאריך את הישיבה לשעתיים, כדי שכל ספק יוצג בהרחבה.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-3" value="3"><label for="q1-3">להשאיר בחדר את מי שמחליט ואת מי שמכיר את הצרכים, ולעדכן את השאר בסיכום.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-2" value="2"><label for="q1-2">להאריך את הישיבה לשעתיים, כדי שכל ספק יוצג בהרחבה ובלי לחץ.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-3" value="3"><label for="q1-3">להשאיר בחדר רק את מי שמחליט ואת מי שמכיר את הצרכים, ולעדכן את השאר.</label></div>
                         <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-4" value="4"><label for="q1-4">לפתוח בסבב עדכונים מכל צוות, כדי שכולם יהיו באותה תמונה.</label></div>
                         <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-5" value="5"><label for="q1-5">לחלק את ההשוואה בין הספקים בתחילת הישיבה, כדי שכולם יקראו אותה יחד.</label></div>
                         <div class="option"><input class="form-check-input" type="checkbox" name="q1" id="q1-6" value="6"><label for="q1-6">לשלוח יומיים מראש, עם ההשוואה בין ההצעות, כדי שיגיעו אחרי קריאה.</label></div>
@@ -677,21 +588,21 @@
                 <!-- Question 2: single choice (radio) -->
                 <fieldset class="question-card" id="q2" aria-describedby="q2-dialogue q2-error">
                     <legend class="question-legend"><span class="q-num">שאלה 2</span> מזהים החלטה בתוך שיחה</legend>
-                    <p class="question-text">קראו את השיחה מישיבת צוות ובחרו איזו אמירה מבטאת את ההחלטה שהתקבלה.</p>
+                    <p class="question-text"><span class="instruction">קראו את השיחה מישיבת צוות ובחרו איזו אמירה מבטאת את ההחלטה שהתקבלה.</span></p>
                     <!-- Dialogue as plain text, linked to the fieldset so screen readers get it with the question -->
                     <div class="dialogue dialogue-dark mb-4" id="q2-dialogue">
-                        <p class="line"><span class="speaker">מיכל, מנהלת הצוות</span>”זמן המענה לפניות עלה לשלושה ימים. היום אנחנו מחליטים מה משנים.”</p>
+                        <p class="line"><span class="speaker">מיכל, מנהלת הצוות</span>”זמן המענה לפניות עלה לשלושה ימים. היום אנחנו צריכים להחליט מה משנים.”</p>
                         <p class="line"><span class="speaker">דניאל</span>”אולי כל הפניות הדחופות יגיעו אליי, ואני אחלק אותן לצוות.”</p>
-                        <p class="line"><span class="speaker">רותם</span>”זה יעמיס עליך מאוד. אפשר לחלק את הפניות בתורנות שבועית.”</p>
+                        <p class="line"><span class="speaker">רותם</span>”זה יעמיס עליך מאוד. אפשר לחלק את הפניות הדחופות בתורנות שבועית בצוות.”</p>
                         <p class="line"><span class="speaker">מיכל</span>”אז סגרנו: תורנות שבועית לפניות דחופות. דניאל בונה את הסבב עד יום ראשון.”</p>
                         <p class="line"><span class="speaker">דניאל</span>”מקובל עליי. אולי כדאי לשקול גם מענה אוטומטי ללקוחות?”</p>
-                        <p class="line"><span class="speaker">מיכל</span>”רעיון מעניין, נבדוק אותו בהמשך. תודה לכולם, נתקדם.”</p>
+                        <p class="line"><span class="speaker">מיכל</span>”רעיון מעניין, נבדוק אותו בהמשך. תודה לכולם על הדיון, נתקדם.”</p>
                     </div>
                     <div class="options">
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">מיכל: ”זמן המענה לפניות עלה לשלושה ימים. היום אנחנו מחליטים מה משנים.”</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">רותם: ”זה יעמיס עליך מאוד. אפשר לחלק את הפניות בתורנות שבועית.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">מיכל: ”זמן המענה לפניות עלה לשלושה ימים. היום אנחנו צריכים להחליט מה משנים.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">רותם: ”זה יעמיס עליך מאוד. אפשר לחלק את הפניות הדחופות בתורנות שבועית בצוות.”</label></div>
                         <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">מיכל: ”אז סגרנו: תורנות שבועית לפניות דחופות. דניאל בונה את הסבב עד יום ראשון.”</label></div>
-                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">מיכל: ”רעיון מעניין, נבדוק אותו בהמשך. תודה לכולם, נתקדם.”</label></div>
+                        <div class="option"><input class="form-check-input" type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">מיכל: ”רעיון מעניין, נבדוק אותו בהמשך. תודה לכולם על הדיון, נתקדם.”</label></div>
                     </div>
                     <p class="field-error" id="q2-error" hidden></p>
                     <div class="question-feedback" id="q2-feedback" aria-live="polite"></div>
@@ -703,12 +614,12 @@
                     <p class="question-text">זה הסיכום שנשלח אחרי ישיבה על הזמנות הציוד בצוות.</p>
                     <!-- Summary text linked to the fieldset so screen readers get it with the question -->
                     <blockquote class="summary-quote" id="q3-summary">”סוכם: מעבירים את הזמנות הציוד למערכת החדשה. הצוות יעדכן את הספקים בהקדם.”</blockquote>
-                    <p class="question-text">מה עוד חסר בסיכום כדי שאפשר יהיה להתחיל לבצע? <strong>סמנו את כל האפשרויות המתאימות.</strong></p>
+                    <p class="question-text">מה עוד חסר בסיכום כדי שאפשר יהיה להתחיל לבצע?<br><span class="instruction">סמנו את כל מה שמתאים בעיניכם.</span></p>
                     <div class="options">
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-1" value="1"><label for="q3-1">רשימת המשתתפים שהיו בישיבה.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-2" value="2"><label for="q3-2">מי בדיוק מעדכן את הספקים. ”הצוות” הוא לא אדם אחד.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-3" value="3"><label for="q3-3">מה בדיוק הוחלט לגבי הזמנות הציוד.</label></div>
-                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-4" value="4"><label for="q3-4">עד מתי מעדכנים את הספקים. ”בהקדם” הוא לא מועד.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-1" value="1"><label for="q3-1">רשימת כל המשתתפים שהיו בישיבה, לפי צוותים.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-2" value="2"><label for="q3-2">מי מעדכן את הספקים. ”הצוות” הוא לא אדם אחד.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-3" value="3"><label for="q3-3">מה בדיוק הוחלט לגבי הזמנות הציוד בצוות.</label></div>
+                        <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-4" value="4"><label for="q3-4">עד מתי מעדכנים. ”בהקדם” הוא לא מועד.</label></div>
                         <div class="option"><input class="form-check-input" type="checkbox" name="q3" id="q3-5" value="5"><label for="q3-5">הנימוקים שהובילו לבחירה במערכת החדשה.</label></div>
                     </div>
                     <p class="field-error" id="q3-error" hidden></p>
@@ -720,7 +631,7 @@
                 <fieldset class="question-card" id="q4">
                     <legend class="question-legend"><span class="q-num">שאלה 4</span> ישיבה, שיחה קצרה או מייל?</legend>
                     <div class="text-field is-question">
-                        <label for="q4-text" class="text-label">חשבו על ישיבה קבועה ביומן שלכם. האם היא באמת צריכה להיות ישיבה, או שאפשר להסתפק בשיחה קצרה או במייל? כתבו במשפט אחד מה תעשו ולמה.</label>
+                        <label for="q4-text" class="text-label">חשבו על ישיבה קבועה ביומן שלכם. האם היא באמת צריכה להיות ישיבה, או שאפשר להסתפק בשיחה קצרה או במייל?<br><span class="instruction">כתבו במשפט אחד מה תעשו ולמה.</span></label>
                         <p class="text-hint" id="q4-text-hint">היעזרו בשאלות משלב 1: יש מה להחליט? יש מחלוקת או תלות?</p>
                         <textarea class="form-control" id="q4-text" name="q4-text" rows="2" maxlength="200" aria-required="true" aria-describedby="q4-text-hint q4-text-error"></textarea>
                         <p class="field-error" id="q4-text-error" hidden></p>
@@ -733,18 +644,17 @@
 
             <!-- Summary feedback screen: shown after a valid submission -->
             <div class="summary-screen" id="assessmentSummary" hidden>
-                <h2 class="section-title" id="summary-title" tabindex="-1">סיימתם! כך אפשר להתקדם מכאן</h2>
-                <p class="muted-text">השלמתם את היחידה. התשובות שלכם משקפות עד כמה אתם מוכנים להיערך לישיבה, לזהות החלטה בתוך שיחה ולוודא שהסיכום מוביל לביצוע.</p>
+                <div class="section-intro">
+                    <h2 class="section-title" id="summary-title" tabindex="-1">סיימתם! כך אפשר להתקדם מכאן</h2>
+                    <p class="lead-text mb-0">השלמתם את היחידה. התשובות שלכם משקפות עד כמה אתם מוכנים להיערך לישיבה, לזהות החלטה בתוך שיחה ולוודא שהסיכום מוביל לביצוע.</p>
+                </div>
 
                 <p class="summary-personal" id="summaryPersonal"></p>
 
                 <div class="row g-3 domain-cards" id="domainCards"></div>
 
-                <div class="consult-box">
-                    <h3 class="sub-title">תחומים להמשך הייעוץ</h3>
-                    <ul class="consult-list" id="consultList"></ul>
-                    <p class="mb-0">אפשר להביא את התחומים שכדאי לחזק לשיחת הייעוץ הבאה עם נתיב.</p>
-                </div>
+                <!-- For Netiv's consulting (brief): the cards above already show each domain's status -->
+                <p class="consult-note">אפשר להביא את התחומים שכדאי לחזק לשיחת הייעוץ הבאה עם נתיב.</p>
 
                 <!-- Takeaways: the unit's tools in one place, linked back to their sections -->
                 <div class="takeaways">
@@ -757,8 +667,8 @@
                             <a class="takeaway-link" href="#meeting-or-email">לשלב 1</a>
                         </li>
                         <li>
-                            <span class="takeaway-when">באג'נדה</span>
-                            <span class="takeaway-what">מטרה · נושאים (למה דנים ומה צריך לצאת) · משתתפים · מה מכינים מראש.</span>
+                            <span class="takeaway-when">בזימון</span>
+                            <span class="takeaway-what">מטרה · נושאים וזמן · משתתפים · שליחה מראש והכנה.</span>
                             <a class="takeaway-link" href="#prepare">לשלב 2</a>
                         </li>
                         <li>
@@ -772,6 +682,12 @@
                             <a class="takeaway-link" href="#summaryTemplate">לתבנית</a>
                         </li>
                     </ol>
+
+                    <!-- Downloadable Word file: the takeaways + an invite template + a summary template (texts from the unit) -->
+                    <a class="btn btn-lime takeaway-download" href="assets/files/meeting-templates.docx" download>
+                        <svg class="icon-download" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                        הורדת התבניות לישיבה הבאה · קובץ Word · 12KB
+                    </a>
                 </div>
 
                 <p class="closing-line">גם שינוי קטן – כמו שליחת אג'נדה מראש או הוספת אחראי ומועד לסיכום – יכול לעזור להפוך את הישיבה הבאה לממוקדת וברורה יותר.</p>
@@ -811,6 +727,7 @@
             <div class="col-md-4">
                 <h2 class="footer-heading">קרדיטים</h2>
                 <p class="footer-credits">Bootstrap (MIT) · גופן Heebo (SIL OFL) · התמונות נוצרו באמצעות בינה מלאכותית (ChatGPT)</p>
+                <p class="footer-credits">האתר פותח בליווי כלי בינה מלאכותית: Claude (קוד, עיצוב ועריכת ניסוח) ו-ChatGPT (תמונות). התוכן נבדק ואושר על ידי צוות הפיתוח.</p>
             </div>
         </div>
     </div>

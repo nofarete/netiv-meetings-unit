@@ -60,15 +60,16 @@
   --marker-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 50' preserveAspectRatio='none'%3E%3Cpath fill='%23C6F52D' fill-opacity='.85' d='M4 8 C40 5 110 7 160 9 C178 10 190 9 198 12 C194 18 199 24 195 30 C198 35 194 40 197 44 C150 42 80 41 30 40 C18 40 9 41 2 39 C6 33 1 27 5 21 C2 16 6 12 4 8 Z'/%3E%3Cpath fill='%23B9EA1C' fill-opacity='.55' d='M9 22 C60 19 130 21 194 24 C196 30 193 36 195 42 C140 40 70 40 8 37 C11 32 6 27 9 22 Z'/%3E%3Cpath fill='%23E4FF8A' fill-opacity='.6' d='M14 14 C70 12 140 13 186 15 L186 17 C140 16 70 16 14 17 Z'/%3E%3C/svg%3E");
   --color-white: #FFFFFF;
   --color-cream: #F1F3E4;
-  --color-cream-deep: #E4E8D2; /* second step of the channel stairs */
   --color-muted-on-dark: #AAB4BA;
+  --color-cream-deep: #E4E8D2; /* second step of the channel stairs */
   --color-muted-on-light: #5c646b; /* 5.35:1 on cream, 4.81:1 on cream-deep, 6.02:1 on white (was #687178 = 4.42 on cream, below AA) */
   --color-line-on-dark: #2c3742;
   --color-line-on-light: #cfd5c0; /* decorative dashed rows on white cards */
 
   --font-primary: "Heebo", "Segoe UI", Arial, sans-serif;
 
-  --space-section: clamp(4rem, 9vw, 7.5rem);
+  --space-section: clamp(3rem, 7vw, 5rem);
+  --content-max: 54rem; /* one reading column for every learning section (like a course page) */
   --radius: 0.75rem;
   --header-height: 4.5rem;
   --text-max: 65ch;
@@ -146,23 +147,6 @@ input:focus-visible,
   min-height: var(--header-height);
 }
 
-/* Reading progress bar at the bottom edge of the fixed header.
-   JS sets scaleX from 0 to 1; it grows from the right (RTL start). */
-.read-progress {
-  position: absolute;
-  inset-inline: 0;
-  bottom: -1px;
-  height: 4px;
-}
-
-.read-progress-bar {
-  display: block;
-  height: 100%;
-  background-color: var(--color-lime);
-  transform: scaleX(0);
-  transform-origin: right center;
-}
-
 .brand {
   display: inline-flex;
   align-items: center;
@@ -238,6 +222,16 @@ input:focus-visible,
   padding-block: var(--space-section);
 }
 
+/* Two light sections in a row: a thin rule between them */
+.section-light + .section-light {
+  border-top: 1px solid var(--color-line-on-light);
+}
+
+/* Learning sections (steps 1–3, form): one narrow reading column (Bootstrap's .container keeps its side padding) */
+.section > .container {
+  max-width: var(--content-max);
+}
+
 .section-dark {
   background-color: var(--color-dark);
   color: var(--color-white);
@@ -256,20 +250,9 @@ input:focus-visible,
   margin-bottom: 0.75rem;
 }
 
-/* On light sections the lime is decorative only, so the eyebrow uses dark text with a lime marker */
+/* On light sections the eyebrow is quiet dark-grey text (lime text fails contrast on cream) */
 .section-light .eyebrow {
-  color: var(--color-dark);
-}
-
-.section-light .eyebrow::before {
-  content: "";
-  display: inline-block;
-  width: 1.5rem;
-  height: 0.35rem;
-  margin-inline-end: 0.5rem;
-  vertical-align: middle;
-  background-color: var(--color-lime);
-  border-radius: 999px;
+  color: var(--color-muted-on-light);
 }
 
 .display-title {
@@ -282,11 +265,9 @@ input:focus-visible,
 }
 
 .section-title {
-  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
   font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  max-width: 22ch;
+  line-height: 1.2;
   text-wrap: balance;
 }
 
@@ -592,10 +573,21 @@ input:focus-visible,
 }
 
 /* Closing sentence at the end of each section */
+.section-light .closing-line {
+  max-width: none; /* the rule above it spans the whole column */
+}
+
 .closing-line {
   margin-top: 2.5rem;
-  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
-  font-weight: 800;
+  padding-top: 1.25rem;
+  border-top: 1px solid currentColor;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+/* A bridge line right after a practice: closer to the practice box */
+.closing-line.closing-after-practice {
+  margin-top: 1.5rem;
 }
 
 /* Block labels: one visual language for the type of each block
@@ -619,6 +611,25 @@ input:focus-visible,
   color: var(--color-dark);
 }
 
+/* What the learner should do (practice instructions and questions to answer): bold, with a lime marker line under it.
+   An underline (not a highlight behind the text), so the contrast stays the same on dark and light. */
+.instruction {
+  font-weight: 700;
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-lime);
+  text-decoration-thickness: 0.28em;
+  text-underline-offset: 0.3em;
+  text-decoration-skip-ink: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* In the dark practice boxes and the form: white, not the muted grey of the line around it */
+.section-dark .instruction,
+.decision-tool .instruction {
+  color: var(--color-white);
+}
+
 /* ---------- 7b2. Section 2: channel scale ---------- */
 /* Hand-drawn highlighter on the key question.
    An SVG "marker stroke" is stretched behind the words: two overlapping passes
@@ -637,9 +648,61 @@ input:focus-visible,
   box-decoration-break: clone;       /* if the text wraps, each line gets its own stroke */
 }
 
-/* Section 2: tighter top padding than other sections – the big centered title carries the space */
+/* Section opening (steps 1–3, form, summary): eyebrow + title + one line, start-aligned like a course page */
+.section-intro {
+  margin-bottom: 2rem;
+}
+
+.section-intro .section-title {
+  margin-bottom: 0.75rem;
+}
+
+.section-intro .lead-text {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.section-dark .section-intro .lead-text {
+  color: var(--color-muted-on-dark);
+}
+
+/* ---- Step 1 (approved design, kept as is: E2a stairs + centered opening) ---- */
+/* Tighter padding – the big centered title carries the space */
 .channel-section {
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* Steps 2–3 open the same way: a short space above the centered opening */
+.section:has(> .container > .section-intro-center) {
+  padding-top: clamp(2.5rem, 5vw, 3.5rem);
+}
+
+/* Centered openings (steps 1–3): the eyebrow with its lime marker */
+.section-intro-center .eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 0.35rem;
+  margin-inline-end: 0.5rem;
+  vertical-align: middle;
+  background-color: var(--color-lime);
+  border-radius: 999px;
+}
+
+.section-intro-center .eyebrow {
+  color: var(--color-dark);
+}
+
+/* A longer opening title (step 3: two sentences) – a bit smaller, so each sentence keeps one line */
+.section-intro-center .section-title.title-long {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+}
+
+/* Steps 2–3: the image comes right after the centered opening */
+.section-intro-center + .wide-media {
+  margin-top: 2rem;
 }
 
 /* Section 2 opening: centered, big (Apple-like "one moment" header) */
@@ -825,8 +888,12 @@ input:focus-visible,
   color: var(--color-dark);
 }
 
-.channel-section .closing-line,
-.prepare-section .closing-line {
+.channel-section .closing-line {
+  margin-top: 2.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.6rem);
+  font-weight: 800;
   text-align: center;
   max-width: none;
 }
@@ -1309,7 +1376,7 @@ input:focus-visible,
 }
 
 /* ---------- 7c2. Step 1 practice as a deck of invites (Claude Design G1c) ---------- */
-/* Centered practice (steps 1 and 2): head and progress in the middle */
+/* Step 1 practice: centered head and progress (approved G1c deck, kept as is) */
 .tool-centered .tool-head,
 .tool-centered .tool-intro {
   text-align: center;
@@ -1418,8 +1485,7 @@ input:focus-visible,
 }
 
 /* Choice buttons on a white card (step 1 deck, step 2 invite): dark filled, lime on hover */
-.deck-card .choice-btn,
-.prep-invite .choice-btn {
+.deck-card .choice-btn {
   border-radius: 0.9rem;
   border-color: var(--color-dark);
   background-color: var(--color-dark);
@@ -1427,9 +1493,7 @@ input:focus-visible,
 }
 
 .deck-card .choice-btn:hover,
-.deck-card .choice-btn:active,
-.prep-invite .choice-btn:hover,
-.prep-invite .choice-btn:active {
+.deck-card .choice-btn:active {
   background-color: var(--color-lime);
   border-color: var(--color-lime);
   color: var(--color-dark);
@@ -1438,10 +1502,7 @@ input:focus-visible,
 /* A wrong choice on the light card: dashed, muted, transparent */
 .deck-card .choice-btn.is-tried,
 .deck-card .choice-btn.is-tried:hover,
-.deck-card .choice-btn.is-tried:active,
-.prep-invite .choice-btn.is-tried,
-.prep-invite .choice-btn.is-tried:hover,
-.prep-invite .choice-btn.is-tried:active {
+.deck-card .choice-btn.is-tried:active {
   background-color: transparent;
   border-color: var(--color-muted-on-light);
   color: var(--color-muted-on-light);
@@ -1470,7 +1531,7 @@ input:focus-visible,
 
 /* Focus on the white card: a white gap + dark ring (the lime ring is too light on white – WCAG 1.4.11) */
 .deck-card .btn:focus-visible,
-.prep-invite .btn:focus-visible {
+.prep-invite .invitee-q:focus-visible {
   box-shadow: 0 0 0 3px var(--color-white), 0 0 0 6px var(--color-dark);
 }
 
@@ -1480,9 +1541,7 @@ input:focus-visible,
 }
 
 .deck-card .practice-feedback.is-correct,
-.deck-card .practice-feedback.is-hint,
-.prep-invite .practice-feedback.is-correct,
-.prep-invite .practice-feedback.is-hint {
+.deck-card .practice-feedback.is-hint {
   padding: 0.85rem 0 0;
   background-color: transparent;
   color: var(--color-dark);
@@ -1523,104 +1582,42 @@ input:focus-visible,
 }
 
 /* ---- Step 2 opening (Claude Design H3): centered like step 1, image 2 wide under it ---- */
-.section-dark .section-intro-center .lead-text {
-  max-width: 34em;
-  margin: 1rem auto 0;
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
-  font-weight: 500;
-  color: var(--color-muted-on-dark);
+/* Sub-titles that open a block inside a step */
+.section-sub {
+  margin-top: 3rem;
 }
 
-/* Wide image: square top, round bottom, lime line under it (the line that runs through the unit) */
-.prepare-media {
-  max-width: 62.5rem;
-  margin: 2.5rem auto 0;
-  border: 0;
-  border-bottom: 3px solid var(--color-lime);
-  border-radius: 0 0 calc(var(--radius) * 2) calc(var(--radius) * 2);
+/* Images 2–3: full column width, a calm frame */
+.wide-media {
+  margin-bottom: 0.5rem;
 }
 
-.prepare-media img {
+.wide-media img {
   object-position: 50% 45%;
 }
 
 /* Phones: 16:9 instead of 21:9, so the photo is not a thin strip */
 @media (max-width: 575.98px) {
-  .prepare-media.ratio-21x9 {
+  .wide-media.ratio-21x9 {
     --bs-aspect-ratio: 56.25%;
   }
 }
 
-/* The invitee's eyes: 4 static question cards that frame the problem before the practice */
-.invitee-eyes {
-  margin-top: 4.5rem;
-  text-align: center;
-}
-
-.invitee-eyes .sub-title {
-  margin-bottom: 1.5rem;
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-}
-
-.invitee-questions {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-/* Each question is a thought bubble of the invitee: one small corner = the bubble's tail */
-.invitee-questions li {
-  padding: 1.25rem 1.35rem 1.5rem;
-  background-color: var(--color-dark-raised);
-  border: 1px solid var(--color-line-on-dark);
-  border-radius: 1.4rem;
-  border-end-start-radius: 0.25rem;
-  text-align: start;
-  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
-  font-weight: 800;
-  line-height: 1.3;
-}
-
-/* Number = the matching fix in the practice below */
-.invitee-num {
-  display: block;
-  margin-bottom: 0.4rem;
-  color: var(--color-lime);
-  font-size: 0.95rem;
-  font-weight: 800;
-}
-
 .invitee-answer {
-  margin: 1.75rem 0 0;
-  font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+  margin: 0 0 0.5rem;
+  font-size: 1.2rem;
   font-weight: 800;
 }
 
-/* Practice box on a dark section: raised shade so it stands out from the background */
-.decision-tool.on-dark {
-  background-color: var(--color-dark-raised);
-  border: 1px solid var(--color-line-on-dark);
-}
-
-/* The "right answer" box is raised by default; inside the raised tool it goes back to dark for contrast */
-.decision-tool.on-dark .practice-feedback.is-correct {
-  background-color: var(--color-dark);
-}
-
-/* ---- Step 2 practice (Claude Design H3): one centered invite with a route of fixes along it ---- */
+/* ---- Step 2 practice: the invite with a route of fixes along it ---- */
 .prep-board {
-  max-width: 54rem;
-  margin: 2rem auto 0;
-  text-align: start;
+  margin-top: 1.5rem;
   --route-gap: 1.5rem;   /* space between the card and the route line */
-  --route-line: 3px;
+  --route-line: 2px;
   --route-dot: 2.1rem;
 }
 
-/* The route: a lime line along the card (decorative; the progress text says the same) */
+/* The route: a quiet line along the card (decorative; the progress text says the same) */
 .prep-route {
   position: relative;
   padding-inline-end: var(--route-gap);
@@ -1632,7 +1629,7 @@ input:focus-visible,
   inset-block: 0;
   inset-inline-end: 0;
   width: var(--route-line);
-  background-color: var(--color-lime);
+  background-color: var(--color-muted-on-dark);
 }
 
 .prep-invite {
@@ -1645,15 +1642,11 @@ input:focus-visible,
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
-/* One point on the route per row: empty = to fix, lime ring = now, lime full + ✓ = fixed.
-   --row-out = distance from the row's edge to the card's edge (the current row reaches the card's edge). */
+/* One point on the route per row: empty = to fix, lime full + ✓ = fixed.
+   --row-out = distance from the row's edge to the card's edge. */
 .fix-row {
   position: relative;
   --row-out: 1.5rem;
-}
-
-.fix-row.is-current {
-  --row-out: 0rem;
 }
 
 .prep-invite.is-active .fix-row::before {
@@ -1666,10 +1659,6 @@ input:focus-visible,
   border: 3px solid var(--color-line-on-dark);
   border-radius: 50%;
   background-color: var(--color-dark-raised);
-}
-
-.prep-invite.is-active .fix-row.is-current::before {
-  border-color: var(--color-lime);
 }
 
 .prep-invite.is-active .fix-row.is-fixed::before {
@@ -1688,33 +1677,6 @@ input:focus-visible,
   border-bottom: 3px solid var(--color-dark);
   border-right: 3px solid var(--color-dark);
   transform: rotate(45deg);
-}
-
-/* The question and the two options open inside the row being fixed (JS moves the panel there) */
-.fix-row .prep-panel {
-  margin-top: 1rem;
-}
-
-.prep-invite .tool-choice-title {
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
-  margin-bottom: 0.75rem;
-}
-
-/* Two options side by side from tablet up */
-@media (min-width: 768px) {
-  .prep-invite .prep-options {
-    display: flex;
-    gap: 0.75rem;
-  }
-
-  .prep-invite .choice-btn.prep-option {
-    flex: 1 1 0;
-  }
-}
-
-/* After the 4th fix the panel is back under the card: the ready text, centered */
-.prep-panel-home .tool-feedback {
-  margin-top: 1.5rem;
 }
 
 /* Phones: smaller route */
@@ -1737,13 +1699,6 @@ input:focus-visible,
   border-top: 2px solid var(--color-cream);
 }
 
-/* The row being fixed right now */
-.fix-row.is-current {
-  margin-inline: -1.5rem;            /* full card width (card padding is 1.5rem) */
-  padding-inline: 1.5rem;
-  background-color: var(--color-cream);
-}
-
 .fix-label {
   margin-bottom: 0.2rem;
   font-size: 0.85rem;
@@ -1753,6 +1708,56 @@ input:focus-visible,
 
 .fix-before {
   margin: 0;
+}
+
+/* The invitee's question in the row: a thought bubble (button) that opens the fix */
+.invitee-q {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  padding: 0.45rem 0.95rem;
+  border: 2px solid var(--color-dark);
+  border-radius: 1.2rem;
+  border-end-start-radius: 0.25rem;  /* the bubble's tail */
+  background-color: var(--color-dark);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: 700;
+}
+
+.invitee-q:hover {
+  background-color: var(--color-lime);
+  border-color: var(--color-lime);
+  color: var(--color-dark);
+}
+
+.invitee-q-num {
+  color: var(--color-lime);
+  font-weight: 800;
+}
+
+.invitee-q:hover .invitee-q-num {
+  color: var(--color-dark);
+}
+
+/* Answered: the question stays as a quiet label */
+.invitee-q[aria-expanded="true"] {
+  background-color: transparent;
+  border-color: var(--color-line-on-light);
+  color: var(--color-muted-on-light);
+  cursor: default;
+}
+
+.invitee-q[aria-expanded="true"] .invitee-q-num {
+  color: var(--color-muted-on-light);
+}
+
+/* Why the fix works: a short line under the fixed version */
+.fix-why {
+  margin: 0.4rem 0 0;
+  color: var(--color-muted-on-light);
+  font-size: 0.95rem;
 }
 
 /* JS adds "is-active": the "after" part waits for a right choice (without JS both stay visible) */
@@ -1811,18 +1816,6 @@ input:focus-visible,
   font-weight: 800;
 }
 
-/* Option buttons: same look as the channel buttons, but full width with start-aligned text (long sentences) */
-.choice-btn.prep-option {
-  display: block;
-  width: 100%;
-  margin-bottom: 0.75rem;
-  padding: 0.85rem 1.1rem;
-  border-radius: var(--radius);
-  text-align: start;
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
 .tool-choice-title:focus {
   outline: none;
 }
@@ -1871,223 +1864,7 @@ input:focus-visible,
   }
 }
 
-@media (max-width: 991.98px) {
-  .invitee-questions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 575.98px) {
-  .invitee-questions {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ---------- 7e. Decisions section: the 4 moments + "run the meeting" practice + summary ---------- */
-.media-frame-light {
-  border-color: rgba(17, 24, 32, 0.15);
-}
-
-/* The 4 moments as flip cards on a meeting time line.
-   Each item: a flip card (front = signal, back = action) + a point on the line under it. */
-.moments-hint {
-  font-weight: 700;
-  color: var(--color-muted-on-light);
-  margin-bottom: 1rem;
-}
-
-.moves {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-}
-
-.moment-item {
-  display: flex;
-  flex-direction: column;
-}
-
-/* The card itself: perspective for the 3D flip; grows to the taller face */
-.flip-card {
-  position: relative;
-  flex: 1 1 auto;
-  perspective: 1200px;
-}
-
-/* Both faces sit in the same grid cell, so the card is as tall as the longer face (no fixed height) */
-.flip-inner {
-  display: grid;
-  height: 100%;
-  transition: transform 0.5s ease;
-  transform-style: preserve-3d;
-}
-
-/* Flip on mouse hover, or with the flip button (keyboard / touch – class added by JS) */
-.flip-card:hover .flip-inner,
-.flip-card.is-flipped .flip-inner {
-  transform: rotateY(180deg);
-}
-
-.flip-face {
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 1.1rem 1.15rem 3rem;      /* bottom space for the flip button */
-  background-color: var(--color-dark);
-  color: var(--color-white);
-  border-radius: var(--radius);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-/* The back face starts turned around; the lime edge marks "the answer" side */
-.flip-back {
-  transform: rotateY(180deg);
-  border-top: 4px solid var(--color-lime);
-}
-
-/* The signal: when to use this move (same "הסימן" idea as the channel cards in step 1) */
-.move-signal {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-}
-
-.move-signal-label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--color-lime);
-}
-
-/* "What would you do?" – a moment to think before flipping */
-.flip-question {
-  margin: 0;
-  color: var(--color-muted-on-dark);
-}
-
-.move-name {
-  font-size: 1.2rem;
-  font-weight: 800;
-  margin: 0;
-}
-
-/* "What to say": the practical phrase */
-.move-say {
-  margin: 0;
-  padding: 0.6rem 0.8rem;
-  background-color: var(--color-dark-raised);
-  border-inline-start: 4px solid var(--color-lime);
-  font-weight: 700;
-}
-
-.move-say-label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 800;
-  color: var(--color-lime);
-}
-
-/* Flip button: one small text button at the bottom of the card, above both faces (not turned with them) */
-.flip-btn {
-  position: absolute;
-  inset-inline-start: 1.15rem;
-  bottom: 0.9rem;
-  padding: 0.15rem 0;
-  background: none;
-  border: 0;
-  color: var(--color-muted-on-dark);   /* quiet hint, not a call to action */
-  font-weight: 400;
-  font-size: 0.8rem;
-}
-
-.flip-btn:hover {
-  color: var(--color-white);
-}
-
-.flip-btn:focus-visible {
-  outline: 3px solid var(--color-lime);
-  outline-offset: 3px;
-}
-
-/* Meeting time line under the cards: a line through all 4 points, ending in an arrow (RTL: forward = left) */
-.moment-when {
-  position: relative;
-  margin: 0.75rem 0 0;
-  padding-top: 1.6rem;
-  text-align: center;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--color-muted-on-light);
-}
-
-/* The line segment of each item reaches into the gap, so the 4 segments look like one line */
-.moment-when::before {
-  content: "";
-  position: absolute;
-  top: 0.55rem;
-  inset-inline: -0.5rem;
-  border-top: 2px solid var(--color-dark);
-}
-
-/* Arrow head at the end of the line (last item, left side in RTL) */
-.moment-item:last-child .moment-when::after {
-  content: "";
-  position: absolute;
-  top: calc(0.55rem - 6px);
-  inset-inline-end: -0.75rem;
-  border-block: 7px solid transparent;
-  border-inline-start: 12px solid var(--color-dark);   /* RTL: colored right edge = triangle pointing left */
-}
-
-/* The point of each moment: empty circle; fills while the card is turned, and stays filled once seen */
-.moment-dot {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 1.15rem;
-  height: 1.15rem;
-  transform: translateX(-50%);
-  background-color: var(--color-cream);
-  border: 2px solid var(--color-dark);
-  border-radius: 50%;
-  transition: background-color 0.3s ease;
-}
-
-.moment-item:hover .moment-dot,
-.moment-item.is-seen .moment-dot {
-  background-color: var(--color-lime);
-}
-
-/* Reduced motion: no 3D turn – the faces cross-fade instead */
-@media (prefers-reduced-motion: reduce) {
-  .flip-inner,
-  .flip-card:hover .flip-inner,
-  .flip-card.is-flipped .flip-inner {
-    transform: none;
-    transition: none;
-  }
-
-  .flip-back {
-    transform: none;
-    opacity: 0;
-  }
-
-  .flip-card:hover .flip-back,
-  .flip-card.is-flipped .flip-back {
-    opacity: 1;
-  }
-
-  .flip-card:hover .flip-front,
-  .flip-card.is-flipped .flip-front {
-    opacity: 0;
-  }
-}
-
+/* ---------- 7e. Decisions section: "run the meeting" practice + summary ---------- */
 /* Conversation transcript (shared: the meeting practice + question 2 in the form) */
 .dialogue {
   display: grid;
@@ -2399,6 +2176,24 @@ input:focus-visible,
   }
 }
 
+/* Download button under the takeaways (summary screen) */
+.takeaway-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.icon-download {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Summary card (step 3): the invite card of step 2, with every row already fixed – before (struck) → after (marker) */
 .summary-intro {
   color: var(--color-muted-on-light);
@@ -2445,28 +2240,6 @@ input:focus-visible,
   .summary-card .fix-after {
     margin-top: 0;
   }
-}
-
-/* Tablet: the 4 moments as a 2×2 grid; the time line becomes a dot + label under each card (no arrow) */
-@media (max-width: 991.98px) {
-  .moves {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .moment-when::before,
-  .moment-item:last-child .moment-when::after {
-    display: none;
-  }
-}
-
-@media (max-width: 575.98px) {
-  /* Phone: one card per row; the cards flip with a tap on "הפכו את הכרטיס" */
-  .moves {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-
 }
 
 /* ---------- 7f. Assessment form ---------- */
@@ -2524,6 +2297,15 @@ input:focus-visible,
   font-size: 0.85rem;
   font-weight: 800;
   color: var(--color-lime);
+}
+
+/* Form text: a bit larger than the body, easier to read the cases and the options (the invite card keeps its size) */
+.question-card {
+  font-size: 1.15rem;
+}
+
+.question-card .q-invite {
+  font-size: 1rem;
 }
 
 .question-text {
@@ -2797,32 +2579,10 @@ input:focus-visible,
   margin: 0;
 }
 
-.consult-box {
-  margin-top: 2rem;
-  padding: 1.5rem;
-  border: 1px solid var(--color-line-on-dark);
-  border-radius: var(--radius);
-}
-
-.consult-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 1rem;
-  display: grid;
-  gap: 0.5rem;
-}
-
-.consult-name {
+/* One line under the domain cards: what to take to the next consulting session */
+.consult-note {
+  margin: 1.5rem 0 0;
   font-weight: 700;
-  margin-inline-end: 0.5rem;
-}
-
-.consult-status {
-  font-weight: 800;
-}
-
-.consult-status.is-full {
-  color: var(--color-lime);
 }
 
 /* Takeaways after the feedback: 4 rows "when → what → link" */
@@ -2946,5 +2706,166 @@ input:focus-visible,
   *::after {
     transition: none !important;
     animation: none !important;
+  }
+}
+
+/* ---------- 9. Floating checklist (the unit's 4 parts) ---------- */
+/* A small white "sheet" at the bottom of the side margin (left in RTL), in the page's language:
+   white card, dark text, dark top rule; a part's box turns dark with a lime check when its practice is done. */
+.progress-sheet {
+  position: fixed;
+  inset-inline-end: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1020;                       /* under the fixed header (1030) */
+  width: 13.5rem;
+  padding: 0.9rem 1rem 1rem;
+  background-color: var(--color-white);
+  color: var(--color-dark);
+  border-top: 4px solid var(--color-dark);
+  border-radius: var(--radius);
+  box-shadow: 0 0.75rem 2rem rgba(17, 24, 32, 0.18);
+  visibility: hidden;                  /* hidden on the opening screen */
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+}
+
+.progress-sheet.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.progress-sheet-title {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.progress-sheet-count {
+  color: var(--color-muted-on-light);
+}
+
+.progress-sheet-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.95rem;
+}
+
+.progress-sheet-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-muted-on-light);
+}
+
+/* The part the learner is in now */
+.progress-sheet-list li.is-current {
+  color: var(--color-dark);
+  font-weight: 800;
+}
+
+/* The check box: empty square → dark square with a lime check (drawn with two borders, not read) */
+.sheet-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 0.25rem;
+}
+
+.progress-sheet-list li.is-done {
+  color: var(--color-dark);
+}
+
+.progress-sheet-list li.is-done .sheet-box {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+}
+
+.progress-sheet-list li.is-done .sheet-box::after {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.08rem;
+  width: 0.3rem;
+  height: 0.6rem;
+  border-right: 2px solid var(--color-lime);
+  border-bottom: 2px solid var(--color-lime);
+  transform: rotate(45deg);
+  animation: sheet-check 0.45s ease-out;
+}
+
+/* The pop: the sheet lifts, swings slightly and settles (each new part / each new check) */
+.progress-sheet.is-visible.is-pop {
+  animation: sheet-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sheet-pop {
+  0% {
+    transform: translateY(0.75rem) scale(0.94) rotate(0deg);
+  }
+  45% {
+    transform: translateY(-0.4rem) scale(1.04) rotate(-2deg);
+  }
+  70% {
+    transform: translateY(0) scale(0.99) rotate(1deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sheet-check {
+  0% {
+    transform: rotate(45deg) scale(0);
+  }
+  70% {
+    transform: rotate(45deg) scale(1.3);
+  }
+  100% {
+    transform: rotate(45deg) scale(1);
+  }
+}
+
+/* Below 1340px the side margin is narrower than the sheet: it shrinks to a chip with the count */
+@media (max-width: 1339.98px) {
+  .progress-sheet {
+    width: auto;
+    padding: 0.45rem 0.85rem;
+    border-top: 0;
+    border-radius: 999px;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    box-shadow: 0 0.5rem 1.25rem rgba(17, 24, 32, 0.3);
+  }
+
+  .progress-sheet-title {
+    gap: 0.5rem;
+    margin: 0;
+  }
+
+  .progress-sheet-count {
+    color: var(--color-lime);
+  }
+
+  .progress-sheet-list {
+    display: none;
+  }
+}
+
+/* Reduced motion: no pop and no check animation – the sheet just appears */
+@media (prefers-reduced-motion: reduce) {
+  .progress-sheet,
+  .progress-sheet.is-visible.is-pop,
+  .progress-sheet-list li.is-done .sheet-box::after {
+    animation: none;
+    transition: none;
   }
 }
