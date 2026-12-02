@@ -592,10 +592,12 @@ function showPrepStep(index, moveFocus) {
     const step = prepSteps[index];
     prepStepIndex = index;
 
-    // Current row in the invite
-    document.querySelectorAll("#prepInvite .fix-row").forEach(function (row, rowIndex) {
+    // Current row in the invite; the question panel moves into it (the question sits on the row it fixes)
+    const rows = document.querySelectorAll("#prepInvite .fix-row");
+    rows.forEach(function (row, rowIndex) {
         row.classList.toggle("is-current", rowIndex === index);
     });
+    rows[index].appendChild(document.getElementById("prepPanel"));
 
     // Progress text + dots
     document.getElementById("prepProgressText").textContent = "תיקון " + (index + 1) + " מתוך " + prepSteps.length;
@@ -673,6 +675,7 @@ function finishPrepPractice(feedbackBox) {
     document.getElementById("prepInviteKind").textContent = prepTexts.readyKind;
     document.getElementById("prepProgressText").textContent = prepTexts.readyProgress;
     document.getElementById("prepQuestion").textContent = "";
+    document.getElementById("prepPanelHome").appendChild(document.getElementById("prepPanel")); // back under the card
     feedbackBox.appendChild(createTextElement("p", "mt-2 mb-0", prepTexts.readyText));
 
     // Show the 4 tips for the next invite (static list in the HTML) and move focus to their title

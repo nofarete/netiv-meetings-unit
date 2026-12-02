@@ -157,7 +157,7 @@
             </aside>
 
             <!-- 4) Practice: "Just before sending" – classify three invites (logic in js/app.js → practiceCases + decisionTree) -->
-            <div class="decision-tool deck-tool" id="decisionTool" role="region" aria-labelledby="tool-title">
+            <div class="decision-tool tool-centered" id="decisionTool" role="region" aria-labelledby="tool-title">
 
                 <!-- Practice header: title + instructions -->
                 <div class="tool-head">
@@ -257,25 +257,21 @@
     </section>
 
     <!-- ===== Section 3: Prepare – the invitee's 4 questions + "fix the invite" practice ===== -->
-    <section id="prepare" class="section section-dark" aria-labelledby="prepare-title">
+    <section id="prepare" class="section section-dark prepare-section" aria-labelledby="prepare-title">
         <div class="container">
 
-            <!-- 1) Opening: title + one short line + image 2 -->
-            <div class="row gx-4 gy-4 align-items-center">
-                <div class="col-lg-7">
-                    <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
-                    <h2 id="prepare-title" class="section-title mb-4">ישיבה טובה מתחילה עוד לפני שנכנסים לחדר</h2>
-                    <p class="lead-text mb-0">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר. הכנה של כמה דקות ממקדת את הזמן המשותף.</p>
-                </div>
-
-                <!-- Image 2 (AI-generated with ChatGPT – see docs/image-prompts.md) -->
-                <div class="col-lg-5">
-                    <figure class="media-frame prepare-media ratio ratio-4x3 mb-0">
-                        <img src="assets/images/prepare-agenda.jpg" width="1200" height="900" loading="lazy"
-                             alt="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
-                    </figure>
-                </div>
+            <!-- 1) Opening: centered title + one short line, then image 2 wide under it (same opening as step 1) -->
+            <div class="section-intro-center">
+                <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
+                <h2 id="prepare-title" class="section-title">ישיבה טובה מתחילה עוד <span class="accent">לפני</span> שנכנסים לחדר</h2>
+                <p class="lead-text mb-0">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר. הכנה של כמה דקות ממקדת את הזמן המשותף.</p>
             </div>
+
+            <!-- Image 2 (AI-generated with ChatGPT – see docs/image-prompts.md): wide frame, lime line under it -->
+            <figure class="media-frame prepare-media ratio ratio-21x9 mb-0">
+                <img src="assets/images/prepare-agenda.jpg" width="1200" height="900" loading="lazy"
+                     alt="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
+            </figure>
 
             <!-- 2) The invitee's eyes: the 4 questions every invitee asks (static – frames the problem before the practice) -->
             <div class="invitee-eyes">
@@ -291,7 +287,7 @@
 
             <!-- 3) Practice: "Fix the invite" – 4 decisions, the invite changes after each right choice
                  (logic in js/app.js → prepSteps + initPrepPractice; same interaction as the practice in step 1) -->
-            <div class="decision-tool on-dark" id="prepTool" role="region" aria-labelledby="prep-tool-title">
+            <div class="decision-tool on-dark tool-centered" id="prepTool" role="region" aria-labelledby="prep-tool-title">
 
                 <!-- Practice header: title + instructions -->
                 <div class="tool-head">
@@ -311,11 +307,11 @@
                     </ol>
                 </div>
 
-                <div class="row gx-4 gy-4">
+                <div class="prep-board">
                     <!-- The invite: each row has the weak version (before) and the fixed version (after).
                          Both are in the HTML; JS adds "is-active" to the card (hides the "after" parts)
                          and "is-fixed" to a row after a right choice. Without JS both versions stay readable. -->
-                    <div class="col-lg-6">
+                    <div class="prep-route">
                         <article class="invite-card prep-invite" id="prepInvite" aria-labelledby="prepInviteTitle">
                             <div class="invite-top">
                                 <span class="invite-icon" aria-hidden="true">
@@ -373,28 +369,31 @@
                         </article>
                     </div>
 
-                    <!-- Decision panel: question + two options (built by JS), feedback, next button -->
-                    <div class="col-lg-6">
-                        <p class="tool-choice-title" id="prepQuestion" tabindex="-1"></p>
-                        <div class="prep-options" id="prepOptions" role="group" aria-labelledby="prepQuestion"></div>
+                    <!-- Decision panel: question + two options (built by JS), feedback, next button.
+                         JS moves it into the row being fixed (so the question sits on that row), and back here at the end. -->
+                    <div class="prep-panel-home" id="prepPanelHome">
+                        <div class="prep-panel" id="prepPanel">
+                            <p class="tool-choice-title" id="prepQuestion" tabindex="-1"></p>
+                            <div class="prep-options" id="prepOptions" role="group" aria-labelledby="prepQuestion"></div>
 
-                        <!-- Feedback (announced to screen readers; gets focus after a wrong choice) -->
-                        <div class="tool-feedback" id="prepFeedback" tabindex="-1" aria-live="polite"></div>
+                            <!-- Feedback (announced to screen readers; gets focus after a wrong choice) -->
+                            <div class="tool-feedback" id="prepFeedback" tabindex="-1" aria-live="polite"></div>
 
-                        <div class="tool-actions">
-                            <button type="button" class="btn btn-lime" id="prepNext" hidden>לתיקון הבא</button>
+                            <div class="tool-actions">
+                                <button type="button" class="btn btn-lime" id="prepNext" hidden>לתיקון הבא</button>
+                            </div>
                         </div>
+                    </div>
 
-                        <!-- 4) After the 4th fix: four tips to remember for the learner's own next invite (static list) -->
-                        <div class="prep-own" id="prepOwn" hidden>
-                            <h4 class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובפעם הבאה שתשלחו זימון: זכרו את הדברים הבאים</h4>
-                            <ol class="prep-tips" aria-labelledby="prepOwnTitle">
-                                <li><span class="prep-tip-name">מטרה</span>נסחו את המטרה כמשפט שמתחיל ב”להחליט”.</li>
-                                <li><span class="prep-tip-name">נושאים וזמן</span>לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.</li>
-                                <li><span class="prep-tip-name">משתתפים</span>על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.</li>
-                                <li><span class="prep-tip-name">שליחה והכנה</span>שלחו לפחות יום מראש, וכתבו מה כל אחד מביא.</li>
-                            </ol>
-                        </div>
+                    <!-- 4) After the 4th fix: four tips to remember for the learner's own next invite (static list) -->
+                    <div class="prep-own" id="prepOwn" hidden>
+                        <h4 class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובפעם הבאה שתשלחו זימון: זכרו את הדברים הבאים</h4>
+                        <ol class="prep-tips" aria-labelledby="prepOwnTitle">
+                            <li><span class="prep-tip-name">מטרה</span>נסחו את המטרה כמשפט שמתחיל ב”להחליט”.</li>
+                            <li><span class="prep-tip-name">נושאים וזמן</span>לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.</li>
+                            <li><span class="prep-tip-name">משתתפים</span>על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.</li>
+                            <li><span class="prep-tip-name">שליחה והכנה</span>שלחו לפחות יום מראש, וכתבו מה כל אחד מביא.</li>
+                        </ol>
                     </div>
                 </div>
             </div>
