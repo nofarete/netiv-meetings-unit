@@ -63,12 +63,20 @@
     <!-- Floating checklist: the unit's 4 parts. A part is checked when its practice is done (js/app.js → checklist);
          it "pops" each time the learner reaches a new part. Desktop: a small sheet at the side; phone: a compact chip. -->
     <aside class="progress-sheet" id="progressSheet" aria-labelledby="progressSheetTitle">
-        <p class="progress-sheet-title" id="progressSheetTitle">ההתקדמות שלכם <span class="progress-sheet-count" id="progressSheetCount">0/4</span></p>
-        <ol class="progress-sheet-list">
-            <li data-part="meeting-or-email"><span class="sheet-box" aria-hidden="true"></span>לבחור ערוץ<span class="visually-hidden sheet-done-text"></span></li>
-            <li data-part="prepare"><span class="sheet-box" aria-hidden="true"></span>להגיע מוכנים<span class="visually-hidden sheet-done-text"></span></li>
-            <li data-part="decisions"><span class="sheet-box" aria-hidden="true"></span>לנהל ולסכם<span class="visually-hidden sheet-done-text"></span></li>
-            <li data-part="assessment"><span class="sheet-box" aria-hidden="true"></span>בדיקת יישום<span class="visually-hidden sheet-done-text"></span></li>
+        <div class="sheet-head">
+            <p class="progress-sheet-title" id="progressSheetTitle">ההתקדמות שלכם</p>
+            <p class="progress-sheet-count" id="progressSheetCount">0/4</p>
+            <!-- Open / fold the list of the 4 parts with their names -->
+            <button type="button" class="sheet-btn sheet-toggle" id="progressSheetToggle" aria-expanded="false" aria-controls="progressSheetList" aria-label="פירוט ההתקדמות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+            <!-- Close: hides the sheet until the next part (then it pops back) -->
+            <button type="button" class="sheet-btn" id="progressSheetClose" aria-label="סגירת ההתקדמות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <!-- The 4 parts: folded = a row of numbered boxes; open = a list with the names -->
+        <ol class="progress-sheet-list" id="progressSheetList">
+            <li data-part="meeting-or-email"><span class="sheet-num" aria-hidden="true">01</span><span class="sheet-name">לבחור ערוץ</span><span class="visually-hidden sheet-done-text"></span><span class="sheet-box" aria-hidden="true"></span></li>
+            <li data-part="prepare"><span class="sheet-num" aria-hidden="true">02</span><span class="sheet-name">להגיע מוכנים</span><span class="visually-hidden sheet-done-text"></span><span class="sheet-box" aria-hidden="true"></span></li>
+            <li data-part="decisions"><span class="sheet-num" aria-hidden="true">03</span><span class="sheet-name">לנהל ולסכם</span><span class="visually-hidden sheet-done-text"></span><span class="sheet-box" aria-hidden="true"></span></li>
+            <li data-part="assessment"><span class="sheet-num" aria-hidden="true">04</span><span class="sheet-name">בדיקת יישום</span><span class="visually-hidden sheet-done-text"></span><span class="sheet-box" aria-hidden="true"></span></li>
         </ol>
     </aside>
 
@@ -124,7 +132,8 @@
         <div class="container">
 
             <!-- 1) Opening: one question to ask before sending an invite (centered, big) -->
-            <div class="section-intro-center">
+            <div class="section-intro-center has-numeral reveal">
+                <span class="step-numeral" aria-hidden="true">01</span>
                 <p class="eyebrow">שלב 1 מתוך 3 · לבחור ערוץ</p>
                 <h2 id="meeting-title" class="section-title">לא כל דבר צריך ישיבה</h2>
                 <p class="lead-text">לפני ששולחים זימון, עצרו ושאלו: <span class="mark-lime">מה אנחנו צריכים להשיג?</span></p>
@@ -193,7 +202,8 @@
                     <div class="practice-deck">
                         <div class="deck-card">
                             <article class="invite-card in-deck" id="inviteCard" aria-labelledby="inviteTitle">
-                                <div class="invite-top">
+                                <!-- Like an e-mail window: title bar (icon + kind), then the fields, then the body -->
+                                <div class="invite-top mail-bar">
                                     <!-- One icon per channel; CSS shows only the one that matches the card state -->
                                     <span class="invite-icon" aria-hidden="true">
                                         <svg class="icon-invite" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
@@ -202,12 +212,13 @@
                                         <svg class="icon-meeting" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg>
                                     </span>
                                     <p class="invite-kind" id="inviteKind">זימון לישיבה</p>
+                                    <span class="mail-controls" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18h14"/></svg><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                                 </div>
-                                <h4 class="invite-title" id="inviteTitle"></h4>
-                                <ul class="invite-meta" id="inviteMeta">
-                                    <li id="inviteDuration"></li>
-                                    <li id="inviteParticipants"></li>
-                                </ul>
+                                <div class="mail-field"><span class="mail-label">נושא</span><h4 class="invite-title" id="inviteTitle"></h4></div>
+                                <div class="mail-meta" id="inviteMeta">
+                                    <p class="mail-field"><span class="mail-label">אל</span><span id="inviteParticipants"></span></p>
+                                    <p class="mail-field"><span class="mail-label">משך</span><span id="inviteDuration"></span></p>
+                                </div>
                                 <!-- Organizer's note: built by JS from parts, clue words are wrapped in <span class="clue"> -->
                                 <p class="invite-note mb-0" id="inviteNote"></p>
                             </article>
@@ -272,14 +283,15 @@
 
             <!-- 1) Opening: centered title + one short line, then image 2 wide under it (same opening as step 1) -->
             <!-- Opening: centered, big – the same opening as step 1 -->
-            <div class="section-intro-center">
+            <div class="section-intro-center has-numeral reveal">
+                <span class="step-numeral" aria-hidden="true">02</span>
                 <p class="eyebrow">שלב 2 מתוך 3 · להגיע מוכנים</p>
                 <h2 id="prepare-title" class="section-title">ישיבה טובה מתחילה<br>עוד לפני שנכנסים לחדר</h2>
                 <p class="lead-text">כשמגיעים לישיבה בלי מטרה ברורה, קל להתפזר. <span class="mark-lime">הכנה של כמה דקות</span> ממקדת את הזמן המשותף.</p>
             </div>
 
             <!-- Image 2 (AI-generated with ChatGPT – see docs/image-prompts.md): wide frame, lime line under it -->
-            <figure class="media-frame wide-media ratio ratio-21x9 mb-0">
+            <figure class="media-frame wide-media ratio ratio-21x9 mb-0 reveal">
                 <img src="assets/images/prepare-agenda.jpg" width="1200" height="900" loading="lazy"
                      alt="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
             </figure>
@@ -311,13 +323,15 @@
                     <!-- The invite: each row = weak version (before) + the invitee's question + fixed version (after) -->
                     <div class="prep-route">
                         <article class="invite-card prep-invite" id="prepInvite" aria-labelledby="prepInviteTitle">
-                            <div class="invite-top">
+                            <!-- Like an e-mail window: title bar (icon + kind), then the fields, then the body -->
+                            <div class="invite-top mail-bar">
                                 <span class="invite-icon" aria-hidden="true">
                                     <svg class="icon-invite" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
                                 </span>
                                 <p class="invite-kind" id="prepInviteKind">זימון לישיבה · טיוטה</p>
+                                <span class="mail-controls" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18h14"/></svg><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                             </div>
-                            <h4 class="invite-title" id="prepInviteTitle">חלוקת עבודה לרבעון</h4>
+                            <div class="mail-field"><span class="mail-label">נושא</span><h4 class="invite-title" id="prepInviteTitle">חלוקת עבודה לרבעון</h4></div>
 
                             <ol class="fix-rows">
                                 <!-- Row 1: goal -->
@@ -407,14 +421,15 @@
         <div class="container">
             <!-- Opening: centered title + one line, image 3 wide under it (same opening as steps 1–2) -->
             <!-- Opening: centered, big – the same opening as step 1 -->
-            <div class="section-intro-center">
+            <div class="section-intro-center has-numeral reveal">
+                <span class="step-numeral" aria-hidden="true">03</span>
                 <p class="eyebrow">שלב 3 מתוך 3 · לנהל ולסכם</p>
                 <h2 id="decisions-title" class="section-title title-long">שיחה טובה היא התחלה.<br>החלטה ברורה היא התקדמות.</h2>
                 <p class="lead-text">בישיבה עולים רעיונות, הצעות ודעות. התפקיד שלכם: <span class="mark-lime">להוביל את השיחה</span> מרעיון להחלטה, ומהחלטה למשימה.</p>
             </div>
 
             <!-- Image 3 (AI-generated with ChatGPT – see docs/image-prompts.md): wide frame, lime line under it -->
-            <figure class="media-frame wide-media ratio ratio-21x9 mb-0">
+            <figure class="media-frame wide-media ratio ratio-21x9 mb-0 reveal">
                 <img src="assets/images/decisions-tasks.jpg" width="1200" height="900" loading="lazy"
                      alt="שני עמיתים מוסיפים משימה ללוח בסיום ישיבה">
             </figure>
@@ -502,13 +517,15 @@
             <h3 class="sub-title section-sub" id="summary-compare-title" tabindex="-1">מה כותבים בסיכום?</h3>
             <p class="summary-intro">הסיכום של הישיבה שניהלתם – לפני ואחרי.</p>
             <article class="invite-card summary-card" id="summaryTemplate" aria-labelledby="summaryCardTitle">
-                <div class="invite-top">
+                <!-- Like an e-mail window: title bar (icon + kind), then the fields, then the body -->
+                <div class="invite-top mail-bar">
                     <span class="invite-icon" aria-hidden="true">
                         <svg class="icon-invite" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 12h6M10 16h6"/></svg>
                     </span>
                     <p class="invite-kind">סיכום ישיבה</p>
+                    <span class="mail-controls" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18h14"/></svg><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
                 </div>
-                <h4 class="invite-title" id="summaryCardTitle">חלוקת עבודה לרבעון</h4>
+                <div class="mail-field"><span class="mail-label">נושא</span><h4 class="invite-title" id="summaryCardTitle">חלוקת עבודה לרבעון</h4></div>
                 <!-- Column names (tablet / desktop only; decorative – the hidden words in each row say it in text) -->
                 <p class="summary-cols" aria-hidden="true"><span></span><span>לפני</span><span>אחרי</span></p>
                 <ol class="fix-rows">
@@ -543,7 +560,7 @@
     <section id="assessment" class="section section-dark" aria-labelledby="assessment-title">
         <div class="container">
             <!-- Opening: centered, like the three steps -->
-            <div class="section-intro">
+            <div class="section-intro reveal">
                 <p class="eyebrow">בדיקת יישום · 4 שאלות</p>
                 <h2 id="assessment-title" class="section-title">האם אפשר להתקדם לביצוע?</h2>
                 <p class="lead-text mb-0">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה.<br><span class="instruction">קראו כל מקרה בעיון, ובחרו או כתבו את מה שמתאים בעיניכם.</span></p>
@@ -564,12 +581,17 @@
                     <legend class="question-legend"><span class="q-num">שאלה 1</span> היערכות לישיבה</legend>
                     <p class="question-text">הזימון הזה עומד לצאת. אילו שינויים יכינו את הישיבה כך שתסתיים בהחלטה?<br><span class="instruction">סמנו את כל מה שמתאים בעיניכם.</span></p>
                     <div class="invite-card q-invite" id="q1-invite">
-                        <p class="invite-kind">זימון לישיבה · טיוטה</p>
-                        <p class="invite-title">בחירת ספק למערכת השכר</p>
-                        <ul class="invite-meta">
-                            <li>90 דק'</li>
-                            <li>12 משתתפים</li>
-                        </ul>
+                        <!-- Like an e-mail window: title bar (icon + kind), then the fields, then the body -->
+                        <div class="invite-top mail-bar">
+                            <span class="invite-icon" aria-hidden="true">
+                                <svg class="icon-invite" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>
+                            </span>
+                            <p class="invite-kind">זימון לישיבה · טיוטה</p>
+                            <span class="mail-controls" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 18h14"/></svg><svg viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+                        </div>
+                        <div class="mail-field"><span class="mail-label">נושא</span><p class="invite-title">בחירת ספק למערכת השכר</p></div>
+                        <p class="mail-field"><span class="mail-label">אל</span>12 משתתפים</p>
+                        <p class="mail-field"><span class="mail-label">משך</span>90 דק'</p>
                         <p class="q-invite-line"><span class="q-invite-label">מטרה:</span> ”עדכון לגבי הצעות הספקים.”</p>
                         <p class="q-invite-line mb-0"><span class="q-invite-label">נשלח:</span> היום ב-09:00 · הישיבה ב-10:00</p>
                     </div>
@@ -726,7 +748,7 @@
 
             <div class="col-md-4">
                 <h2 class="footer-heading">קרדיטים</h2>
-                <p class="footer-credits">Bootstrap (MIT) · גופן Heebo (SIL OFL) · התמונות נוצרו באמצעות בינה מלאכותית (ChatGPT)</p>
+                <p class="footer-credits">Bootstrap (MIT) · גופנים Heebo ו-Assistant (SIL OFL) · התמונות נוצרו באמצעות בינה מלאכותית (ChatGPT)</p>
                 <p class="footer-credits">האתר פותח בליווי כלי בינה מלאכותית: Claude (קוד, עיצוב ועריכת ניסוח) ו-ChatGPT (תמונות). התוכן נבדק ואושר על ידי צוות הפיתוח.</p>
             </div>
         </div>

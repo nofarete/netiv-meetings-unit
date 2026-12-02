@@ -2,11 +2,11 @@
    Netiv – "Summarize the meeting, move to action"
    Site styles (Dark & Bold). Bootstrap 5.3.2 RTL handles grid & utilities;
    this file holds the custom visual language.
-   Sections: 1 Fonts · 2 Tokens · 3 Base · 4 Header · 5 Sections & type
+   Sections: 1 Fonts · 2 Tokens · 3 Base · 4 Header · 5 Sections & type (… 10b Motion · 11 Floating checklist)
              6 Buttons · 7 Media placeholders · 8 Footer · 9 Responsive · 10 Motion
    ========================================================= */
 
-/* ---------- 1. Fonts (Heebo, local, SIL OFL) ----------
+/* ---------- 1. Fonts (local, SIL OFL): Heebo – titles and every digit · Assistant – all other text ----------
    One rule per subset; unicode-range lets the browser load only what the page needs. */
 @font-face {
   font-family: "Heebo";
@@ -51,6 +51,86 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
+
+
+@font-face {
+  font-family: "Assistant";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-hebrew-400-normal.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-002F, U+003A-00FF, U+2000-206F, U+20AC, U+2122; /* latin without the digits */
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-hebrew-500-normal.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-latin-500-normal.woff2") format("woff2");
+  unicode-range: U+0000-002F, U+003A-00FF, U+2000-206F, U+20AC, U+2122; /* latin without the digits */
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-hebrew-700-normal.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-002F, U+003A-00FF, U+2000-206F, U+20AC, U+2122; /* latin without the digits */
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-hebrew-800-normal.woff2") format("woff2");
+  unicode-range: U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Assistant";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/assistant/assistant-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-002F, U+003A-00FF, U+2000-206F, U+20AC, U+2122; /* latin without the digits */
+}
+@font-face {
+  font-family: "Heebo Digits";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/heebo/heebo-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039; /* digits only: every number on the site is in Heebo */
+}
+@font-face {
+  font-family: "Heebo Digits";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../assets/fonts/heebo/heebo-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039; /* digits only: every number on the site is in Heebo */
+}
+@font-face {
+  font-family: "Heebo Digits";
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/heebo/heebo-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0030-0039; /* digits only: every number on the site is in Heebo */
+}
+
 /* ---------- 2. Design tokens (from spec/design.md) ---------- */
 :root {
   --color-dark: #111820;
@@ -65,18 +145,30 @@
   --color-muted-on-light: #5c646b; /* 5.35:1 on cream, 4.81:1 on cream-deep, 6.02:1 on white (was #687178 = 4.42 on cream, below AA) */
   --color-line-on-dark: #2c3742;
   --color-line-on-light: #cfd5c0; /* decorative dashed rows on white cards */
+  --color-mail-bar: #eef2f8;  /* the e-mail window's title bar (like a mail app) */
+  --color-mail-line: #dfe3e8; /* hairlines between the e-mail fields */
 
-  --font-primary: "Heebo", "Segoe UI", Arial, sans-serif;
+  /* "Heebo Digits" holds digits only (unicode-range), so it comes first: every number is in Heebo,
+     every letter falls through to Assistant */
+  --font-primary: "Heebo Digits", "Assistant", "Segoe UI", Arial, sans-serif;
+  --font-heading: "Heebo", "Segoe UI", Arial, sans-serif;   /* all titles */
+  --font-display-num: var(--font-heading);                  /* step numbers 01 / 02 / 03, the checklist count */
 
   --space-section: clamp(3rem, 7vw, 5rem);
   --content-max: 54rem; /* one reading column for every learning section (like a course page) */
-  --radius: 0.75rem;
+  --radius: 2px; /* nearly square corners: a mature, editorial look (inspired by Obys / Bōjka) */
   --header-height: 4.5rem;
   --text-max: 65ch;
   --focus-ring: 0 0 0 3px var(--color-dark), 0 0 0 6px var(--color-lime);
 }
 
 /* ---------- 3. Base ---------- */
+/* Every title (and the form's question titles) in Heebo; the rest of the text in Assistant (body) */
+h1, h2, h3, h4, h5, h6,
+legend {
+  font-family: var(--font-heading);
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -282,18 +374,23 @@ input:focus-visible,
 }
 
 /* ---------- 6. Buttons ---------- */
+/* Lime pill; on hover a white fill wipes across it from right to left (inspired by Bōjka) */
 .btn-lime {
   background-color: var(--color-lime);
+  background-image: linear-gradient(to left, var(--color-white) 50%, var(--color-lime) 50%);
+  background-size: 200% 100%;
+  background-position: left center;   /* shows the lime half */
   border: 2px solid var(--color-lime);
   color: var(--color-dark);
   font-weight: 800;
   border-radius: 999px;
   padding-inline: 2rem;
+  transition: background-position 0.35s ease, border-color 0.35s ease;
 }
 
 .btn-lime:hover,
 .btn-lime:active {
-  background-color: var(--color-white);
+  background-position: right center;  /* the white half slides in */
   border-color: var(--color-white);
   color: var(--color-dark);
 }
@@ -596,7 +693,7 @@ input:focus-visible,
   display: inline-block;
   margin-bottom: 0.75rem;
   padding: 0.2rem 0.85rem;
-  border-radius: 999px;
+  border-radius: var(--radius);
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -628,6 +725,11 @@ input:focus-visible,
 .section-dark .instruction,
 .decision-tool .instruction {
   color: var(--color-white);
+}
+
+/* …but dark again on the white cards inside the practice boxes */
+.decision-tool .deck-card .instruction {
+  color: var(--color-dark);
 }
 
 /* ---------- 7b2. Section 2: channel scale ---------- */
@@ -762,7 +864,7 @@ input:focus-visible,
   padding: 1.35rem 1.5rem 1.5rem;
   background-color: var(--color-white);
   border-top: var(--line) solid var(--color-lime);
-  border-radius: 0 0 1.5rem 1.5rem;
+  border-radius: var(--radius);
 }
 
 .channel-card:nth-child(2) {
@@ -939,7 +1041,7 @@ input:focus-visible,
   padding: clamp(1.5rem, 4vw, 2.75rem);
   background-color: var(--color-dark);
   color: var(--color-white);
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: var(--radius);
 }
 
 .decision-tool p {
@@ -1008,32 +1110,86 @@ input:focus-visible,
 }
 
 /* Invite card: looks like a calendar invite (light card on the dark box) */
+/* Every invite (and the meeting summary) is an e-mail window, like a mail app's "new message":
+   a grey-blue title bar (channel icon + kind + window controls), field rows (נושא / אל / משך)
+   separated by hairlines, then the message body. */
 .invite-card {
   height: 100%;
-  padding: 1.5rem;
+  padding: 0 0 1.25rem;
+  overflow: hidden;
   background-color: var(--color-white);
   color: var(--color-dark);
+  border: 1px solid var(--color-mail-line);
   border-radius: var(--radius);
-  border-top: 8px solid var(--color-lime);
   transition: transform 0.3s ease;
 }
 
-/* Top line of the card: channel icon + label */
-.invite-top {
+/* Title bar */
+.mail-bar {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  margin-bottom: 0.75rem;
+  padding: 0.55rem 1rem;
+  background-color: var(--color-mail-bar);
 }
 
 .invite-icon {
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 1.9rem;
+  height: 1.9rem;
   border-radius: 50%;
-  background-color: var(--color-cream);
+  background-color: var(--color-white);
+}
+
+/* Minimize / expand / close – decorative, like a real mail window */
+.mail-controls {
+  display: flex;
+  gap: 0.7rem;
+  margin-inline-start: auto;
+  color: var(--color-muted-on-light);
+}
+
+.mail-controls svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* Field rows: grey label + value, a hairline under each */
+.mail-field {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--color-mail-line);
+}
+
+.mail-label {
+  flex: none;
+  min-width: 2.4rem;
+  color: var(--color-muted-on-light);
+  font-size: 0.95rem;
+}
+
+/* The first row of a body list sits right under a field hairline: no second line */
+.invite-card .fix-rows > .fix-row:first-child {
+  border-top: 0;
+}
+
+/* The message body: everything after the fields, with the window's side margins */
+.invite-card > :not(.mail-bar):not(.mail-field):not(.mail-meta) {
+  margin-inline: 1.25rem;
+}
+
+.invite-card > .mail-field + :not(.mail-field):not(.mail-meta),
+.invite-card > .mail-meta + * {
+  margin-top: 1rem;
 }
 
 /* Icons are line drawings in the text color */
@@ -1064,9 +1220,9 @@ input:focus-visible,
 
 .invite-kind {
   margin: 0;
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--color-muted-on-light);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-dark);
 }
 
 /* After the check: the card "changes" – dark label, lime icon circle, small pop */
@@ -1088,35 +1244,18 @@ input:focus-visible,
   background-color: var(--color-lime);
 }
 
+/* The subject: the value of the "נושא" field */
 .invite-title {
-  font-size: 1.5rem;
+  margin: 0;
+  font-size: 1.2rem;
   font-weight: 800;
-  margin-bottom: 0.5rem;
 }
 
-/* Duration · participants in one line */
-.invite-meta {
-  list-style: none;
-  margin: 0 0 1rem;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.invite-meta li {
-  padding: 0.15rem 0.7rem;
-  border-radius: 999px;
-  background-color: var(--color-cream);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-
-/* The organizer's note – the text the learner must read, so full contrast */
+/* The message body – the text the learner must read, so full contrast */
 .invite-note {
   margin-bottom: 1.25rem;
-  font-size: 1.1rem;
-  line-height: 1.6;
+  font-size: 1.05rem;
+  line-height: 1.7;
 }
 
 /* Clue words in the note (step 1) and the fixed agenda lines (step 2): the same hand-drawn marker as .mark-lime */
@@ -1217,7 +1356,8 @@ input:focus-visible,
 .checkpoint {
   padding: 1.25rem 1.5rem;
   background-color: var(--color-dark-raised);
-  border-inline-start: 6px solid var(--color-lime);
+  border: 1px solid rgba(255, 255, 255, 0.2);   /* thin frame instead of a side bar */
+  border-radius: var(--radius);
 }
 
 .checkpoint-title {
@@ -1287,13 +1427,15 @@ input:focus-visible,
 
 .practice-feedback.is-correct {
   background-color: var(--color-dark-raised);
-  border-inline-start: 6px solid var(--color-lime);
+  border: 1px solid rgba(255, 255, 255, 0.2);   /* thin frame instead of a side bar */
+  border-radius: var(--radius);
 }
 
 .practice-feedback.is-hint {
   background-color: var(--color-cream);
   color: var(--color-dark);
-  border-inline-start: 6px solid var(--color-dark);
+  border: 1px solid rgba(17, 24, 32, 0.15);     /* thin frame instead of a side bar */
+  border-radius: var(--radius);
 }
 
 /* Feedback title line ("✓ בדיוק." / "✗ עוד לא – ...") */
@@ -1416,7 +1558,7 @@ input:focus-visible,
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 1.6rem;
+  border-radius: var(--radius);
 }
 
 /* Back card (dark) and middle card (cream-deep) */
@@ -1437,16 +1579,12 @@ input:focus-visible,
   padding: clamp(1.25rem, 3.5vw, 2rem) clamp(1.25rem, 3.5vw, 2.15rem);
   background-color: var(--color-white);
   color: var(--color-dark);
-  border-radius: 1.6rem;
+  border-radius: var(--radius);
 }
 
 /* The invite inside the deck card: no card of its own (the deck card is the card) */
 .invite-card.in-deck {
   height: auto;
-  padding: 0;
-  border-top: 0;
-  border-radius: 0;
-  background-color: transparent;
 }
 
 .invite-card.in-deck.is-email,
@@ -1456,7 +1594,7 @@ input:focus-visible,
 }
 
 .invite-card.in-deck .invite-title {
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-size: 1.3rem;
 }
 
 /* Helper on the light card: dark text, dashed rows */
@@ -1486,7 +1624,7 @@ input:focus-visible,
 
 /* Choice buttons on a white card (step 1 deck, step 2 invite): dark filled, lime on hover */
 .deck-card .choice-btn {
-  border-radius: 0.9rem;
+  border-radius: var(--radius);
   border-color: var(--color-dark);
   background-color: var(--color-dark);
   color: var(--color-white);
@@ -1511,7 +1649,7 @@ input:focus-visible,
 /* Own-invite checkpoint on the light card */
 .deck-card .checkpoint {
   background-color: var(--color-cream);
-  border-inline-start-color: var(--color-dark);
+  border-color: rgba(17, 24, 32, 0.15);
 }
 
 .deck-card .checkpoint-title {
@@ -1545,8 +1683,9 @@ input:focus-visible,
   padding: 0.85rem 0 0;
   background-color: transparent;
   color: var(--color-dark);
-  border-inline-start: 0;
+  border: 0;
   border-top: 2px solid var(--color-dark);
+  border-radius: 0;
 }
 
 .deck-card .result-card {
@@ -1635,18 +1774,18 @@ input:focus-visible,
 .prep-invite {
   height: auto;
   border-top: 0;
-  border-radius: 1.6rem;
+  border-radius: var(--radius);
 }
 
 .prep-invite .invite-title {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: 1.3rem;
 }
 
 /* One point on the route per row: empty = to fix, lime full + ✓ = fixed.
    --row-out = distance from the row's edge to the card's edge. */
 .fix-row {
   position: relative;
-  --row-out: 1.5rem;
+  --row-out: 1.25rem;
 }
 
 .prep-invite.is-active .fix-row::before {
@@ -1718,7 +1857,7 @@ input:focus-visible,
   margin-top: 0.6rem;
   padding: 0.45rem 0.95rem;
   border: 2px solid var(--color-dark);
-  border-radius: 1.2rem;
+  border-radius: var(--radius);
   border-end-start-radius: 0.25rem;  /* the bubble's tail */
   background-color: var(--color-dark);
   color: var(--color-white);
@@ -1788,7 +1927,7 @@ input:focus-visible,
   flex-basis: 0;
   display: grid;
   place-items: center;
-  border-radius: 0.3rem;
+  border-radius: var(--radius);
   background-color: var(--color-dark);
   color: var(--color-lime);
   font-size: 0.8rem;
@@ -1937,7 +2076,7 @@ input:focus-visible,
   padding: 0.6rem 0.9rem;
   background-color: var(--color-white);
   color: var(--color-dark);
-  border-radius: 1rem;
+  border-radius: var(--radius);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.45;
@@ -2061,7 +2200,7 @@ input:focus-visible,
 .sim-options .choice-btn {
   text-align: start;
   padding: 0.8rem 1rem;
-  border-radius: 1rem 1rem 1rem 0.25rem;
+  border-radius: var(--radius) var(--radius) var(--radius) 0;
   line-height: 1.45;
 }
 
@@ -2126,7 +2265,7 @@ input:focus-visible,
     min-width: 1.7rem;
     height: 1.7rem;
     padding-inline: 0.3rem;
-    border-radius: 0.8rem 0.8rem 0.8rem 0.2rem;
+    border-radius: var(--radius) var(--radius) var(--radius) 0;
     background-color: var(--color-dark);
     color: var(--color-white);
     font-size: 0.8rem;
@@ -2202,7 +2341,7 @@ input:focus-visible,
 
 .summary-card {
   height: auto;
-  border: 2px solid var(--color-dark);
+  border: 1px solid var(--color-dark);
 }
 
 /* Phone: the fixed line sits right under the weak one */
@@ -2248,11 +2387,10 @@ input:focus-visible,
   height: auto;
   max-width: 34rem;
   margin-bottom: 1.25rem;
-  padding: 1.1rem 1.25rem;
 }
 
 .q-invite .invite-title {
-  margin-bottom: 0.5rem;
+  font-size: 1.15rem;
 }
 
 .q-invite-line {
@@ -2277,7 +2415,7 @@ input:focus-visible,
   padding: clamp(1.25rem, 3.5vw, 2rem);
   background-color: var(--color-dark-raised);
   border: 1px solid var(--color-line-on-dark);
-  border-radius: calc(var(--radius) * 1.5);
+  border-radius: var(--radius);
 }
 
 /* Incomplete question: border + text message (not color alone) */
@@ -2388,7 +2526,7 @@ input:focus-visible,
 .summary-quote {
   margin: 0 0 1.25rem;
   padding: 1rem 1.25rem;
-  border-inline-start: 4px solid var(--color-lime);
+  border: 1px solid rgba(255, 255, 255, 0.2);   /* thin frame instead of a side bar */
   background-color: var(--color-dark);
   border-radius: var(--radius);
   font-size: 1.1rem;
@@ -2444,7 +2582,7 @@ input:focus-visible,
   padding: 1.25rem 1.5rem;
   background-color: var(--color-cream);
   color: var(--color-dark);
-  border-inline-start: 6px solid var(--color-lime);
+  border: 1px solid rgba(17, 24, 32, 0.15);     /* thin frame instead of a side bar */
   border-radius: var(--radius);
 }
 
@@ -2480,7 +2618,7 @@ input:focus-visible,
   padding: 1rem 1.25rem;
   border-radius: var(--radius);
   background-color: var(--color-dark);
-  border: 2px solid var(--color-line-on-dark);
+  border: 1px solid var(--color-line-on-dark);
 }
 
 .feedback-box.is-full {
@@ -2525,7 +2663,7 @@ input:focus-visible,
   font-size: 1.15rem;
   font-weight: 700;
   background-color: var(--color-dark-raised);
-  border-inline-start: 6px solid var(--color-lime);
+  border: 1px solid rgba(255, 255, 255, 0.2);   /* thin frame instead of a side bar */
   border-radius: var(--radius);
 }
 
@@ -2548,7 +2686,7 @@ input:focus-visible,
   padding: 0.1rem 0.7rem;
   font-size: 0.85rem;
   font-weight: 800;
-  border-radius: 999px;
+  border-radius: var(--radius);
   background-color: var(--color-dark);
   color: var(--color-white);
 }
@@ -2589,8 +2727,8 @@ input:focus-visible,
 .takeaways {
   margin-top: 2rem;
   padding: clamp(1.25rem, 3.5vw, 2rem);
-  border: 2px solid var(--color-lime);
-  border-radius: calc(var(--radius) * 1.25);
+  border: 1px solid var(--color-lime);
+  border-radius: var(--radius);
 }
 
 .takeaway-list {
@@ -2709,25 +2847,90 @@ input:focus-visible,
   }
 }
 
-/* ---------- 9. Floating checklist (the unit's 4 parts) ---------- */
-/* A small white "sheet" at the bottom of the side margin (left in RTL), in the page's language:
-   white card, dark text, dark top rule; a part's box turns dark with a lime check when its practice is done. */
+/* ---------- 10b. Motion and editorial details (inspiration: SavoirFaire, Obys, Bōjka) ---------- */
+/* Decorative step number above the openings of steps 1–3 (hidden from screen readers) */
+.step-numeral {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-display-num);
+  font-size: clamp(4rem, 9vw, 7rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--color-dark);
+}
+
+/* A hairline above the eyebrow, the width of the column (Obys); it draws itself from right to left */
+.has-numeral .eyebrow {
+  position: relative;
+  padding-top: 0.9rem;
+}
+
+.has-numeral .eyebrow::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background-color: var(--color-dark);
+  transform-origin: right center;
+}
+
+/* Reveal on scroll: only after JS added "reveal-ready" (so nothing is hidden without JS) */
+.reveal-ready .reveal {
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-ready .reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(1.75rem);
+}
+
+.reveal-ready .has-numeral .eyebrow::after {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+}
+
+.reveal-ready .has-numeral:not(.is-revealed) .eyebrow::after {
+  transform: scaleX(0);
+}
+
+/* The number comes in a beat after the rest */
+.reveal-ready .has-numeral .step-numeral {
+  transition: opacity 0.9s ease 0.15s, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+.reveal-ready .has-numeral:not(.is-revealed) .step-numeral {
+  opacity: 0;
+  transform: translateY(1rem);
+}
+
+/* Reduced motion: no transitions at all */
+@media (prefers-reduced-motion: reduce) {
+  .btn-lime {
+    transition: none;
+  }
+}
+
+/* ---------- 11. Floating checklist (the unit's 4 parts) ---------- */
+/* A small white card at the bottom of the side (left in RTL), the same at every width, no lime:
+   head = label · count · open/fold · close; under it the 4 parts as numbered boxes (folded)
+   or as a list with their names (open). Done = dark box. Folded, the card is slightly see-through. */
 .progress-sheet {
   position: fixed;
-  inset-inline-end: 1.25rem;
-  bottom: 1.25rem;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
   z-index: 1020;                       /* under the fixed header (1030) */
-  width: 13.5rem;
-  padding: 0.9rem 1rem 1rem;
+  width: 15.5rem;
+  padding: 0.6rem 0.8rem 0.75rem;
   background-color: var(--color-white);
   color: var(--color-dark);
-  border-top: 4px solid var(--color-dark);
+  border: 1px solid rgba(17, 24, 32, 0.15);
   border-radius: var(--radius);
-  box-shadow: 0 0.75rem 2rem rgba(17, 24, 32, 0.18);
   visibility: hidden;                  /* hidden on the opening screen */
   opacity: 0;
   transform: translateY(1rem);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.3s ease;
 }
 
 .progress-sheet.is-visible {
@@ -2736,73 +2939,184 @@ input:focus-visible,
   transform: none;
 }
 
-.progress-sheet-title {
+/* Folded: slightly see-through – the page shows through, blurred (text stays dark, so contrast holds) */
+.progress-sheet:not(.is-open) {
+  width: auto;                         /* folded: only as wide as its content */
+  padding: 0.4rem 0.55rem 0.5rem;
+  background-color: rgba(255, 255, 255, 0.6);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Closed with the ✕: hidden until the next new part or the next check */
+.progress-sheet.is-visible.is-closed {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.sheet-head {
   display: flex;
-  justify-content: space-between;
-  margin: 0 0 0.6rem;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.progress-sheet-title {
+  flex: 1;
+  margin: 0;
   font-size: 0.85rem;
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .progress-sheet-count {
-  color: var(--color-muted-on-light);
+  margin: 0;
+  font-family: var(--font-display-num);
+  font-size: 1.05rem;
+  font-weight: 800;
+  direction: ltr;                      /* "1/4" reads left to right */
 }
 
+/* The two small buttons (open / close) */
+.sheet-btn {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: transparent;
+  color: inherit;
+}
+
+.sheet-btn:hover {
+  background-color: rgba(17, 24, 32, 0.08);
+}
+
+.sheet-btn svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.3s ease;
+}
+
+/* Open: the arrow turns down */
+.progress-sheet.is-open .sheet-toggle svg {
+  transform: rotate(180deg);
+}
+
+/* Folded: the 4 parts as a row of numbered boxes (the names are kept for screen readers) */
 .progress-sheet-list {
   list-style: none;
-  margin: 0;
+  margin: 0.4rem 0 0;
   padding: 0;
   display: grid;
-  gap: 0.45rem;
-  font-size: 0.95rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.3rem;
 }
 
 .progress-sheet-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  color: var(--color-muted-on-light);
+  display: grid;
+  place-items: center;
+  height: 1.6rem;
+  border: 1px solid rgba(17, 24, 32, 0.25);
+  border-radius: var(--radius);
 }
 
-/* The part the learner is in now */
-.progress-sheet-list li.is-current {
-  color: var(--color-dark);
+.sheet-num {
+  font-family: var(--font-display-num);
+  font-size: 0.8rem;
   font-weight: 800;
 }
 
-/* The check box: empty square → dark square with a lime check (drawn with two borders, not read) */
-.sheet-box {
-  position: relative;
-  flex: 0 0 auto;
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 2px solid currentColor;
-  border-radius: 0.25rem;
+.progress-sheet:not(.is-open) .sheet-name,
+.progress-sheet:not(.is-open) .sheet-box {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
+/* The part the learner is in now: a thicker dark frame */
+.progress-sheet-list li.is-current {
+  border: 2px solid var(--color-dark);
+}
+
+/* Done: dark box, white number */
 .progress-sheet-list li.is-done {
+  background-color: var(--color-dark);
+  border-color: var(--color-dark);
+  color: var(--color-white);
+}
+
+/* Open: a list – number · name · check box, hairlines between the rows (same white card) */
+.progress-sheet.is-open .progress-sheet-list {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.progress-sheet.is-open .progress-sheet-list li {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.6rem;
+  height: auto;
+  padding: 0.45rem 0.1rem;
+  border: 0;
+  border-top: 1px solid rgba(17, 24, 32, 0.12);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--color-muted-on-light);
+  font-size: 0.95rem;
+}
+
+.progress-sheet.is-open .progress-sheet-list li.is-current,
+.progress-sheet.is-open .progress-sheet-list li.is-done {
   color: var(--color-dark);
 }
 
-.progress-sheet-list li.is-done .sheet-box {
+.progress-sheet.is-open .progress-sheet-list li.is-current {
+  font-weight: 800;
+}
+
+.progress-sheet.is-open .sheet-num {
+  min-width: 1.5rem;
+}
+
+/* The check box at the end of an open row: empty square → dark square with a white check */
+.sheet-box {
+  position: relative;
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-inline-start: auto;
+  border: 1.5px solid currentColor;
+  border-radius: var(--radius);
+}
+
+.progress-sheet.is-open li.is-done .sheet-box {
   background-color: var(--color-dark);
   border-color: var(--color-dark);
 }
 
-.progress-sheet-list li.is-done .sheet-box::after {
+.progress-sheet.is-open li.is-done .sheet-box::after {
   content: "";
   position: absolute;
   left: 0.3rem;
   top: 0.08rem;
-  width: 0.3rem;
-  height: 0.6rem;
-  border-right: 2px solid var(--color-lime);
-  border-bottom: 2px solid var(--color-lime);
+  width: 0.28rem;
+  height: 0.55rem;
+  border-right: 2px solid var(--color-white);
+  border-bottom: 2px solid var(--color-white);
   transform: rotate(45deg);
-  animation: sheet-check 0.45s ease-out;
 }
 
-/* The pop: the sheet lifts, swings slightly and settles (each new part / each new check) */
+/* The pop: lifts, swings slightly and settles (first arrival at a part, or a new check) */
 .progress-sheet.is-visible.is-pop {
   animation: sheet-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
@@ -2822,50 +3136,13 @@ input:focus-visible,
   }
 }
 
-@keyframes sheet-check {
-  0% {
-    transform: rotate(45deg) scale(0);
-  }
-  70% {
-    transform: rotate(45deg) scale(1.3);
-  }
-  100% {
-    transform: rotate(45deg) scale(1);
-  }
-}
-
-/* Below 1340px the side margin is narrower than the sheet: it shrinks to a chip with the count */
-@media (max-width: 1339.98px) {
-  .progress-sheet {
-    width: auto;
-    padding: 0.45rem 0.85rem;
-    border-top: 0;
-    border-radius: 999px;
-    background-color: var(--color-dark);
-    color: var(--color-white);
-    box-shadow: 0 0.5rem 1.25rem rgba(17, 24, 32, 0.3);
-  }
-
-  .progress-sheet-title {
-    gap: 0.5rem;
-    margin: 0;
-  }
-
-  .progress-sheet-count {
-    color: var(--color-lime);
-  }
-
-  .progress-sheet-list {
-    display: none;
-  }
-}
-
-/* Reduced motion: no pop and no check animation – the sheet just appears */
+/* Reduced motion: no pop, no turning arrow */
 @media (prefers-reduced-motion: reduce) {
   .progress-sheet,
   .progress-sheet.is-visible.is-pop,
-  .progress-sheet-list li.is-done .sheet-box::after {
+  .sheet-btn svg {
     animation: none;
     transition: none;
   }
 }
+

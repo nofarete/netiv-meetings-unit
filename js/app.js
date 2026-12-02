@@ -7,6 +7,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     initNavigation();
     initChecklist();
+    initReveal();
     initDecisionTool();
     initPrepPractice();
     initMeetingPractice();
@@ -71,27 +72,66 @@ function highlightCurrentSection(navLinks) {
     observer.observe(document.getElementById("intro"));
 }
 
+// ---------- Reveal on scroll (openings and images of steps 2–3, the form's opening) ----------
+// Each ".reveal" element rises and fades in once, when it enters the screen.
+// Without JS, without IntersectionObserver or with "reduce motion" – nothing is hidden at all.
+function initReveal() {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+        return;
+    }
+    document.documentElement.classList.add("reveal-ready"); // from now on CSS hides ".reveal" until it is shown
+
+    const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target); // once is enough
+            }
+        });
+    }, { rootMargin: "0px 0px -12% 0px" });
+
+    document.querySelectorAll(".reveal").forEach(function (element) {
+        observer.observe(element);
+    });
+}
+
 // ---------- Floating checklist (the unit's 4 parts) ----------
 
 const checklistTexts = {
     doneText: " – בוצע"   // read by screen readers after a checked part
 };
 
-// Which part was shown last (so the sheet pops only when the part changes)
+// Which part is shown now, and which parts were already reached (the sheet pops only on a first arrival)
 let checklistCurrentPart = "";
+const checklistVisited = [];
 
-// Connects the pop animation: the class is removed when the animation ends, so the next part can pop again
+// Connects the sheet's buttons and the pop animation
 function initChecklist() {
     const sheet = document.getElementById("progressSheet");
     if (!sheet) {
         return;
     }
+    // The class is removed when the animation ends, so the next part can pop again
     sheet.addEventListener("animationend", function () {
         sheet.classList.remove("is-pop");
     });
+
+    // Open / fold the list with the parts' names
+    const toggle = document.getElementById("progressSheetToggle");
+    toggle.addEventListener("click", function () {
+        const isOpen = sheet.classList.toggle("is-open");   // toggle returns the new state
+        toggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    // The ✕ hides the sheet; it comes back by itself when the learner reaches the next part
+    document.getElementById("progressSheetClose").addEventListener("click", function () {
+        sheet.classList.add("is-closed");
+    });
 }
 
-// Called by the section observer: shows the sheet from step 1 on, marks the current part and pops
+// Called by the section observer: shows the sheet from step 1 on and marks the current part.
+// It pops (and comes back if it was closed) only the first time a part is reached.
 function showChecklistPart(sectionId) {
     const sheet = document.getElementById("progressSheet");
     if (!sheet || sectionId === checklistCurrentPart) {
@@ -104,7 +144,11 @@ function showChecklistPart(sectionId) {
         li.classList.toggle("is-current", li === item);
     });
     if (item) {
-        sheet.classList.add("is-pop");
+        sheet.classList.remove("is-closed"); // closed with the X: comes back on every part change
+    }
+    if (item && !checklistVisited.includes(sectionId)) {
+        checklistVisited.push(sectionId);
+        sheet.classList.add("is-pop"); // the pop only on the first visit to a part
     }
 }
 
@@ -119,6 +163,7 @@ function markChecklistDone(sectionId) {
     item.querySelector(".sheet-done-text").textContent = checklistTexts.doneText;
     const doneCount = sheet.querySelectorAll("li.is-done").length;
     document.getElementById("progressSheetCount").textContent = doneCount + "/4";
+    sheet.classList.remove("is-closed");
     sheet.classList.add("is-pop");
 }
 
