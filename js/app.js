@@ -885,6 +885,7 @@ function finishMeetingPractice() {
 const assessmentQuestions = [
     {
         id: "q1",
+        scormId: "Q1_meeting_prep_changes",   // interaction id in the LMS report (spec/scorm-spec.md, section 4)
         title: "שאלה 1",
         type: "multi",
         correct: ["1", "3", "6"],             // goal as a decision · the right people · materials two days ahead
@@ -897,6 +898,7 @@ const assessmentQuestions = [
     },
     {
         id: "q2",
+        scormId: "Q2_decision_in_dialogue",
         title: "שאלה 2",
         type: "single",
         correct: ["3"],                       // the only line with what + who + by when
@@ -908,6 +910,7 @@ const assessmentQuestions = [
     },
     {
         id: "q3",
+        scormId: "Q3_summary_missing_details",
         title: "שאלה 3",
         type: "multi",
         correct: ["2", "4"],                  // a single owner · a real deadline (the decision itself is already there)
@@ -924,6 +927,7 @@ const assessmentQuestions = [
 const reflectionField = {
     id: "q4-text",
     questionId: "q4",
+    scormId: "Q4_channel_reflection",
     title: "שאלה 4",
     minLength: 10,
     emptyText: "לא נכתבה תשובה לשאלה זו.",
@@ -1035,6 +1039,7 @@ function handleAssessmentSubmit() {
     showQuestionFeedback(results);
     showSummaryScreen(results);
     markChecklistDone("assessment");
+    reportInteractions(results);
 }
 
 // Returns the questions with no selected answer
@@ -1359,4 +1364,45 @@ function scormGet(field) {
         return "";
     }
     return String(value);
+}
+
+// ---------- LMS – milestone 2: every question is reported as a separate interaction ----------
+
+// Sends the 4 answers of one valid submission (spec/scorm-spec.md, sections 4–5).
+// New interactions are added after the existing ones (_count), so an earlier submission is never overwritten.
+function reportInteractions(results) {
+    if (!isScormConnected || !canReport) {
+        return; // outside the LMS or in review mode: nothing is sent
+    }
+
+    let index = parseInt(scormGet("cmi.interactions._count"), 10) || 0;
+
+    // Questions 1–3: choice; a partial answer is reported as "wrong" (the response itself shows it was partial)
+    assessmentQuestions.forEach(function (question) {
+        const prefix = "cmi.interactions." + index + ".";
+        scormSet(prefix + "id", question.scormId);
+        scormSet(prefix + "type", "choice");
+        scormSet(prefix + "student_response", getSelectedValues(question.id).join(","));
+        scormSet(prefix + "correct_responses.0.pattern", question.correct.join(","));
+        scormSet(prefix + "result", results[question.id].state === "full" ? "correct" : "wrong");
+        index++;
+    });
+
+    // Question 4: open text, not scored (the field is limited to 200 characters, under the 255 limit)
+    const prefix = "cmi.interactions." + index + ".";
+    scormSet(prefix + "id", reflectionField.scormId);
+    scormSet(prefix + "type", "fill-in");
+    scormSet(prefix + "student_response", document.getElementById(reflectionField.id).value.trim());
+    scormSet(prefix + "result", "neutral");
+
+    pipwerks.SCORM.save();
+}
+
+// Writes one LMS field; a failed write is logged for QA (set returns false and does not throw)
+function scormSet(field, value) {
+    const ok = pipwerks.SCORM.set(field, value);
+    if (!ok) {
+        console.warn("[SCORM] set failed: " + field + " (error " + pipwerks.SCORM.debug.getCode() + ")");
+    }
+    return ok;
 }
