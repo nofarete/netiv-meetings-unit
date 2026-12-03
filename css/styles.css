@@ -2051,6 +2051,7 @@ input:focus-visible,
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 1600 / 720;            /* explicit ratio for the lazy-loaded photo (no layout shift) */
   border-radius: var(--radius);
 }
 
@@ -3146,3 +3147,21 @@ input:focus-visible,
   }
 }
 
+/* ---------- 12. LMS (SCORM): learner greeting and notice ---------- */
+/* Greeting above the eyebrow in the opening screen: "שלום ‹name›" or "שלום לכם" */
+.learner-greeting {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  font-weight: 700;
+}
+
+/* One quiet line above the assessment: answers are not saved (outside the LMS / review mode) */
+.lms-notice {
+  margin: 0 0 1.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius);
+  color: var(--color-white);
+  font-size: 0.95rem;
+}

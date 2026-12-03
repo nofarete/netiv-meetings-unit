@@ -12,7 +12,12 @@ document.addEventListener("DOMContentLoaded", function () {
     initPrepPractice();
     initMeetingPractice();
     initAssessment();
+    initScorm();
 });
+
+// pagehide also fires on mobile; beforeunload is kept for older desktop browsers
+window.addEventListener("pagehide", closeScormSession);
+window.addEventListener("beforeunload", closeScormSession);
 
 // ---------- Navigation ----------
 
@@ -1269,4 +1274,89 @@ function joinHebrewList(items) {
         return items.join("");
     }
     return items.slice(0, -1).join(", ") + " וגם " + items[items.length - 1];
+}
+
+// ---------- LMS connection (SCORM 1.2, pipwerks) – spec/scorm-spec.md ----------
+// Milestone 1: open the session, show the learner name, tell the learner when answers are not saved.
+
+// Texts shown to the learner (spec/scorm-spec.md, sections 3, 5, 6)
+const scormTexts = {
+    greeting: "שלום",
+    generalGreeting: "שלום לכם",
+    standalone: "היחידה פתוחה מחוץ למערכת הלמידה, והתשובות לא יישמרו.",
+    review: "מצב צפייה – התשובות לא יישמרו."
+};
+
+let isScormConnected = false; // true while the LMS session is open
+let canReport = false;        // false outside the LMS and in review / browse mode
+
+// Runs once on load: connects to the LMS when there is one, otherwise the unit works on its own
+function initScorm() {
+    // The wrapper did not load: work without the LMS
+    if (!window.pipwerks || !pipwerks.SCORM) {
+        showLearnerName("");
+        showLmsNotice(scormTexts.standalone);
+        return;
+    }
+
+    pipwerks.SCORM.version = "1.2";
+    // init() also sets lesson_status to "incomplete" on the first launch (pipwerks)
+    isScormConnected = pipwerks.SCORM.init();
+    if (!isScormConnected) {
+        showLearnerName("");
+        showLmsNotice(scormTexts.standalone);
+        return;
+    }
+
+    // In review / browse mode the LMS does not save results
+    const lessonMode = scormGet("cmi.core.lesson_mode");
+    canReport = lessonMode !== "review" && lessonMode !== "browse";
+    if (!canReport) {
+        showLmsNotice(scormTexts.review);
+    }
+
+    showLearnerName(scormGet("cmi.core.student_name"));
+}
+
+// Moodle returns "Last, First" – shown with the first name only: "שלום First"; no name → a general greeting
+function showLearnerName(rawName) {
+    const greeting = document.getElementById("learnerName");
+    const name = rawName.trim();
+    const parts = name.split(",").map(function (part) {
+        return part.trim();
+    });
+
+    if (name === "") {
+        greeting.textContent = scormTexts.generalGreeting;
+    } else if (parts.length === 2) {
+        greeting.textContent = scormTexts.greeting + " " + parts[1];
+    } else {
+        greeting.textContent = scormTexts.greeting + " " + name;
+    }
+    greeting.hidden = false;
+}
+
+// The line above the assessment: answers are not saved (outside the LMS / review mode)
+function showLmsNotice(text) {
+    const notice = document.getElementById("lmsNotice");
+    notice.textContent = text;
+    notice.hidden = false;
+}
+
+// Closes the session once, when the page is closed (quit also saves and sets cmi.core.exit)
+function closeScormSession() {
+    if (!isScormConnected) {
+        return;
+    }
+    isScormConnected = false; // guard: pagehide and beforeunload can both fire
+    pipwerks.SCORM.quit();
+}
+
+// Reads one LMS field; always returns a string ("" when there is no value)
+function scormGet(field) {
+    const value = pipwerks.SCORM.get(field);
+    if (value === null || value === undefined) {
+        return "";
+    }
+    return String(value);
 }

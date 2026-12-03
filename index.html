@@ -17,6 +17,8 @@
 
     <!-- Bootstrap JS (navbar collapse) + site logic -->
     <script src="assets/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+    <!-- SCORM 1.2 wrapper (pipwerks, unchanged) – loaded before app.js -->
+    <script src="assets/vendor/pipwerks/SCORM_API_wrapper.js" defer></script>
     <script src="js/app.js" defer></script>
 </head>
 
@@ -100,6 +102,8 @@
                 </div>
 
                 <div class="col-lg-7 intro-text">
+                    <!-- Learner greeting: filled by initScorm() (name from the LMS, or a general greeting) -->
+                    <p class="learner-greeting" id="learnerName" hidden></p>
                     <p class="eyebrow intro-eyebrow">יחידת למידה למנהלים · 10 דקות · משוב אישי בסוף</p>
                     <h1 id="intro-title" class="intro-title">מסכמים ישיבה<br>ומתקדמים <span class="accent">לביצוע</span></h1>
                     <p class="intro-problem">שעה בחדר, הרבה רעיונות, ובסוף אף אחד לא בטוח מה הוחלט ומי אחראי. מוכר?</p>
@@ -565,6 +569,9 @@
                 <h2 id="assessment-title" class="section-title">האם אפשר להתקדם לביצוע?</h2>
                 <p class="lead-text mb-0">עכשיו נבדוק איך הייתם פועלים במצבים מהעבודה.<br><span class="instruction">קראו כל מקרה בעיון, ובחרו או כתבו את מה שמתאים בעיניכם.</span></p>
             </div>
+
+            <!-- LMS notice: shown outside the LMS or in review mode (initScorm) -->
+            <p class="lms-notice" id="lmsNotice" hidden></p>
 
             <!-- Assessment form: custom validation in js/app.js (novalidate disables the browser's default bubbles) -->
             <form id="assessmentForm" class="assessment-form" novalidate>
