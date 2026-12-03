@@ -668,7 +668,7 @@
                     <div class="question-feedback" id="q4-feedback" aria-live="polite"></div>
                 </fieldset>
 
-                <button type="submit" class="btn btn-lime btn-lg">קבלת משוב</button>
+                <button type="submit" class="btn btn-lime btn-lg" id="assessmentSubmit">קבלת משוב</button>
             </form>
 
             <!-- Summary feedback screen: shown after a valid submission -->
@@ -677,6 +677,9 @@
                     <h2 class="section-title" id="summary-title" tabindex="-1">סיימתם! כך אפשר להתקדם מכאן</h2>
                     <p class="lead-text mb-0">השלמתם את היחידה. התשובות שלכם משקפות עד כמה אתם מוכנים להיערך לישיבה, לזהות החלטה בתוך שיחה ולוודא שהסיכום מוביל לביצוע.</p>
                 </div>
+
+                <!-- LMS save status: shown when the answers were not saved (outside the LMS / save failed) -->
+                <p class="lms-notice" id="lmsSaveStatus" aria-live="polite" hidden></p>
 
                 <p class="summary-personal" id="summaryPersonal"></p>
 

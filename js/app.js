@@ -1039,7 +1039,8 @@ function handleAssessmentSubmit() {
     showQuestionFeedback(results);
     showSummaryScreen(results);
     markChecklistDone("assessment");
-    reportInteractions(results);
+    lockSubmitButton();
+    reportToLms(results);
 }
 
 // Returns the questions with no selected answer
@@ -1289,8 +1290,13 @@ const scormTexts = {
     greeting: "שלום",
     generalGreeting: "שלום לכם",
     standalone: "היחידה פתוחה מחוץ למערכת הלמידה, והתשובות לא יישמרו.",
-    review: "מצב צפייה – התשובות לא יישמרו."
+    review: "מצב צפייה – התשובות לא יישמרו.",
+    notSaved: "התשובות לא נשמרו, כי היחידה פתוחה מחוץ למערכת הלמידה.",
+    saveFailed: "השמירה במערכת הלמידה לא הצליחה. נסו לשלוח שוב."
 };
+
+// Score points per answer state (spec/scorm-spec.md, section 5): full = 1, partial = ½, wrong = 0
+const scorePoints = { full: 1, partial: 0.5, wrong: 0 };
 
 let isScormConnected = false; // true while the LMS session is open
 let canReport = false;        // false outside the LMS and in review / browse mode
@@ -1366,36 +1372,86 @@ function scormGet(field) {
     return String(value);
 }
 
-// ---------- LMS – milestone 2: every question is reported as a separate interaction ----------
+// ---------- LMS – milestones 2–3: interactions, score, status, save ----------
 
-// Sends the 4 answers of one valid submission (spec/scorm-spec.md, sections 4–5).
-// New interactions are added after the existing ones (_count), so an earlier submission is never overwritten.
-function reportInteractions(results) {
-    if (!isScormConnected || !canReport) {
-        return; // outside the LMS or in review mode: nothing is sent
+// Runs after every valid submission (spec/scorm-spec.md, sections 4–7)
+function reportToLms(results) {
+    const status = document.getElementById("lmsSaveStatus");
+    status.hidden = true;
+
+    // Outside the LMS: the learner is told that nothing was saved
+    if (!isScormConnected) {
+        status.textContent = scormTexts.notSaved;
+        status.hidden = false;
+        return;
+    }
+    // Review mode: the notice above the form already says so; nothing is sent
+    if (!canReport) {
+        return;
     }
 
+    const interactionsOk = reportInteractions(results);
+    const scoreOk = reportScore(results);
+    const saveOk = pipwerks.SCORM.save();
+
+    if (!interactionsOk || !scoreOk || !saveOk) {
+        status.textContent = scormTexts.saveFailed;
+        status.hidden = false;
+    }
+}
+
+// Sends the 4 answers of one valid submission as separate interactions; returns false if a write failed.
+// New interactions are added after the existing ones (_count), so an earlier submission is never overwritten.
+function reportInteractions(results) {
+    const writes = [];
     let index = parseInt(scormGet("cmi.interactions._count"), 10) || 0;
 
     // Questions 1–3: choice; a partial answer is reported as "wrong" (the response itself shows it was partial)
     assessmentQuestions.forEach(function (question) {
         const prefix = "cmi.interactions." + index + ".";
-        scormSet(prefix + "id", question.scormId);
-        scormSet(prefix + "type", "choice");
-        scormSet(prefix + "student_response", getSelectedValues(question.id).join(","));
-        scormSet(prefix + "correct_responses.0.pattern", question.correct.join(","));
-        scormSet(prefix + "result", results[question.id].state === "full" ? "correct" : "wrong");
+        writes.push(scormSet(prefix + "id", question.scormId));
+        writes.push(scormSet(prefix + "type", "choice"));
+        writes.push(scormSet(prefix + "student_response", getSelectedValues(question.id).join(",")));
+        writes.push(scormSet(prefix + "correct_responses.0.pattern", question.correct.join(",")));
+        writes.push(scormSet(prefix + "result", results[question.id].state === "full" ? "correct" : "wrong"));
         index++;
     });
 
     // Question 4: open text, not scored (the field is limited to 200 characters, under the 255 limit)
     const prefix = "cmi.interactions." + index + ".";
-    scormSet(prefix + "id", reflectionField.scormId);
-    scormSet(prefix + "type", "fill-in");
-    scormSet(prefix + "student_response", document.getElementById(reflectionField.id).value.trim());
-    scormSet(prefix + "result", "neutral");
+    writes.push(scormSet(prefix + "id", reflectionField.scormId));
+    writes.push(scormSet(prefix + "type", "fill-in"));
+    writes.push(scormSet(prefix + "student_response", document.getElementById(reflectionField.id).value.trim()));
+    writes.push(scormSet(prefix + "result", "neutral"));
 
-    pipwerks.SCORM.save();
+    return !writes.includes(false);
+}
+
+// Score 0–100 from questions 1–3 (not shown to the learner) + status "completed"; returns false if a write failed
+function reportScore(results) {
+    let points = 0;
+    assessmentQuestions.forEach(function (question) {
+        points += scorePoints[results[question.id].state];
+    });
+    const score = Math.round(points / assessmentQuestions.length * 100);
+
+    const writes = [
+        scormSet("cmi.core.score.min", "0"),
+        scormSet("cmi.core.score.max", "100"),
+        scormSet("cmi.core.score.raw", String(score)),
+        scormSet("cmi.core.lesson_status", "completed")
+    ];
+    return !writes.includes(false);
+}
+
+// Double-click guard: the submit button is locked for one second after a valid submission
+// (setTimeout – not taught in class; taken from the lesson 5 reference site, approved by Nofar)
+function lockSubmitButton() {
+    const button = document.getElementById("assessmentSubmit");
+    button.disabled = true;
+    setTimeout(function () {
+        button.disabled = false;
+    }, 1000);
 }
 
 // Writes one LMS field; a failed write is logged for QA (set returns false and does not throw)
