@@ -923,16 +923,24 @@ const assessmentQuestions = [
     }
 ];
 
-// Required open text (q4) rules (spec/content.md: min 10 chars; max 200 via maxlength; not scored)
+// Required open text (q4): AI meeting summary → concrete instructions (client request, stage 3).
+// Valid = at least 15 words + at least 2 different concepts; max 255 characters (SCORM 1.2 limit, via maxlength).
 const reflectionField = {
     id: "q4-text",
     questionId: "q4",
-    scormId: "Q4_channel_reflection",
+    scormId: "Q4_task_instructions",
     title: "שאלה 4",
-    minLength: 10,
+    minWords: 15,
+    minConcepts: 2,
+    // Each concept is found by its stem, so "ההחלטה", "החלטנו", "המשימות", "האחראית", "עד המועד" also count
+    concepts: [
+        { name: "החלטה", stems: ["החלט", "חליט", "הוחלט"] },
+        { name: "משימה", stems: ["משימ"] },
+        { name: "אחראי", stems: ["אחרא"] },
+        { name: "מועד", stems: ["מועד"] }
+    ],
     emptyText: "לא נכתבה תשובה לשאלה זו.",
-    errorText: "כתבו משפט של 10 תווים לפחות.",
-    thanksText: "תודה. כדאי לשאול את אותה שאלה גם על שאר הישיבות הקבועות ביומן."
+    thanksText: "תודה. ההנחיות שכתבתם נשמרות, ונחזור אליהן בייעוץ. בדקו: האם דנה, אורי ושירה יודעים בדיוק מה לעשות ועד מתי?"
 };
 
 // Visible text label for each state (feedback is never shown by color alone)
@@ -1015,6 +1023,10 @@ function initAssessment() {
     if (!form) {
         return;
     }
+    // Live counter for the open answer (question 4)
+    document.getElementById(reflectionField.id).addEventListener("input", updateReflectionCounter);
+    updateReflectionCounter();
+
     // Handle the submit ourselves instead of letting the browser reload the page
     form.addEventListener("submit", function (event) {
         event.preventDefault(); // stop the default page reload
@@ -1062,15 +1074,49 @@ function getSelectedValues(questionId) {
 
 // Text field (required): returns the error message, or "" when the answer is valid
 function getReflectionError() {
-    const field = document.getElementById(reflectionField.id);
-    const length = field.value.trim().length; // trim = ignore spaces at the start / end
-    if (length === 0) {
+    const text = document.getElementById(reflectionField.id).value;
+    if (text.trim() === "") {
         return reflectionField.emptyText;
     }
-    if (length < reflectionField.minLength) {
-        return reflectionField.errorText;
+
+    const wordCount = countWords(text);
+    const found = findConcepts(text);
+    const errors = [];
+    if (wordCount < reflectionField.minWords) {
+        errors.push("כתבו לפחות " + reflectionField.minWords + " מילים. כרגע כתבתם " + wordCount + ".");
     }
-    return "";
+    if (found.length < reflectionField.minConcepts) {
+        const now = found.length === 0 ? "כרגע לא זוהה אף מושג." : "כרגע זוהה: " + found.join(", ") + ".";
+        errors.push("הוסיפו לפחות שני מושגים מתוך: החלטה, משימה, אחראי, מועד. " + now);
+    }
+    return errors.join(" ");
+}
+
+// Words = groups of characters between spaces that contain at least one letter or digit
+function countWords(text) {
+    return text.trim().split(/\s+/).filter(function (word) {
+        return /[\u0590-\u05FFa-zA-Z0-9]/.test(word);
+    }).length;
+}
+
+// Returns the names of the concepts found in the text (each concept once)
+function findConcepts(text) {
+    return reflectionField.concepts.filter(function (concept) {
+        return concept.stems.some(function (stem) {
+            return text.includes(stem);
+        });
+    }).map(function (concept) {
+        return concept.name;
+    });
+}
+
+// Live counter under the field: words + concepts found so far (spec: immediate guidance while typing)
+function updateReflectionCounter() {
+    const text = document.getElementById(reflectionField.id).value;
+    const found = findConcepts(text);
+    const concepts = found.length === 0 ? "עדיין אין" : found.join(", ");
+    document.getElementById(reflectionField.id + "-counter").textContent =
+        countWords(text) + " מילים · מושגים: " + concepts + " · 255 תווים לכל היותר";
 }
 
 // Single place where answers are scored (ready for SCORM in stage 2)
@@ -1133,8 +1179,8 @@ function showErrorSummary(missing, textError) {
         field.setAttribute("aria-invalid", "true");
         showFieldError(reflectionField.id + "-error", textError);
         document.getElementById(reflectionField.questionId).classList.add("has-error");
-        // Same short wording as the other questions when the answer is empty
-        const linkText = textError === reflectionField.emptyText ? "לא נכתבה תשובה" : textError;
+        // Short wording in the summary, like the other questions; the full explanation is next to the field
+        const linkText = textError === reflectionField.emptyText ? "לא נכתבה תשובה" : "התשובה עדיין לא עומדת בתנאים";
         list.appendChild(createErrorLink(reflectionField.id, reflectionField.title + ": " + linkText));
     }
 
@@ -1197,7 +1243,7 @@ function showQuestionFeedback(results) {
         box.appendChild(card);
     });
 
-    // General acknowledgement for the open text (required but not scored, spec: no semantic check)
+    // Acknowledgement for the open text (only valid answers reach this point; not scored)
     const thanks = createTextElement("p", "feedback-thanks", reflectionField.thanksText);
     document.getElementById(reflectionField.questionId + "-feedback").appendChild(thanks);
 }
@@ -1417,12 +1463,12 @@ function reportInteractions(results) {
         index++;
     });
 
-    // Question 4: open text, not scored (the field is limited to 200 characters, under the 255 limit)
+    // Question 4: open text, not scored; the field is limited to 255 characters, so the full wording is saved
     const prefix = "cmi.interactions." + index + ".";
     writes.push(scormSet(prefix + "id", reflectionField.scormId));
     writes.push(scormSet(prefix + "type", "fill-in"));
     writes.push(scormSet(prefix + "student_response", document.getElementById(reflectionField.id).value.trim()));
-    writes.push(scormSet(prefix + "result", "neutral"));
+    writes.push(scormSet(prefix + "result", "correct")); // only an answer that meets both conditions can be sent
 
     return !writes.includes(false);
 }

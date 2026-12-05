@@ -656,13 +656,28 @@
                     <div class="question-feedback" id="q3-feedback" aria-live="polite"></div>
                 </fieldset>
 
-                <!-- Question 4: required open text (not scored); at least 10 characters -->
+                <!-- Question 4 (client request, stage 3): an automatic AI meeting summary → concrete instructions.
+                     Required: at least 15 words and at least 2 of the 4 concepts; checked on submit, live counter while typing. -->
                 <fieldset class="question-card" id="q4">
-                    <legend class="question-legend"><span class="q-num">שאלה 4</span> ישיבה, שיחה קצרה או מייל?</legend>
+                    <legend class="question-legend"><span class="q-num">שאלה 4</span> מסיכום אוטומטי להנחיות ביצוע</legend>
+                    <p class="question-text">לפניכם סיכום של פגישה, כפי שהפיק כלי AI. הוא נשמע מסודר, אבל לא ברור ממנו מי עושה מה ועד מתי.</p>
+                    <!-- The AI summary is plain text, linked to the answer field with aria-describedby -->
+                    <div class="ai-summary" id="q4-summary">
+                        <p class="ai-summary-title">סיכום פגישה: קליטת עובדים חדשים</p>
+                        <p class="ai-summary-meta">נוצר אוטומטית · משתתפים: דנה (תפעול), אורי (משאבי אנוש), שירה (מערכות מידע)</p>
+                        <ul class="ai-summary-list">
+                            <li>סוכם שצריך לשפר את היום הראשון של עובדים חדשים.</li>
+                            <li>משאבי אנוש ומערכות מידע יתאמו ביניהם את הכנת העמדות.</li>
+                            <li>כדאי להכין ערכת קליטה מסודרת בהקדם.</li>
+                            <li>נחזור לנושא בפגישה הבאה.</li>
+                        </ul>
+                    </div>
                     <div class="text-field is-question">
-                        <label for="q4-text" class="text-label">חשבו על ישיבה קבועה ביומן שלכם. האם היא באמת צריכה להיות ישיבה, או שאפשר להסתפק בשיחה קצרה או במייל?<br><span class="instruction">כתבו במשפט אחד מה תעשו ולמה.</span></label>
-                        <p class="text-hint" id="q4-text-hint">היעזרו בשאלות משלב 1: יש מה להחליט? יש מחלוקת או תלות?</p>
-                        <textarea class="form-control" id="q4-text" name="q4-text" rows="2" maxlength="200" aria-required="true" aria-describedby="q4-text-hint q4-text-error"></textarea>
+                        <label for="q4-text" class="text-label"><span class="instruction">כתבו לדנה, לאורי ולשירה הנחיות ביצוע ברורות: מה הוחלט, מי עושה מה ועד מתי.</span></label>
+                        <p class="text-hint" id="q4-text-hint">לפחות 15 מילים, ולפחות שניים מהמושגים: החלטה, משימה, אחראי, מועד.</p>
+                        <textarea class="form-control" id="q4-text" name="q4-text" rows="4" maxlength="255" aria-required="true" aria-describedby="q4-summary q4-text-hint q4-text-counter q4-text-error"></textarea>
+                        <!-- Live counter (updated on every keystroke; not aria-live, so it is not read on each key) -->
+                        <p class="text-hint text-counter" id="q4-text-counter"></p>
                         <p class="field-error" id="q4-text-error" hidden></p>
                     </div>
                     <div class="question-feedback" id="q4-feedback" aria-live="polite"></div>
