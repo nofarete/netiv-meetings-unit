@@ -402,10 +402,19 @@ function loadCase(index, moveFocus) {
     resetCard();
 
     if (moveFocus) {
-        // One smooth scroll that stops with the channel buttons at the bottom of the screen
-        // (the new invite is above them); focus without a second jump
+        scrollToNewInvite();
+        document.querySelector(".choice-btn").focus({ preventScroll: true }); // focus without a second jump
+    }
+}
+
+// One smooth scroll to the new invite (chosen by Nofar after testing on a computer and a phone):
+// computer / tablet – stop with the channel buttons at the bottom of the screen (the invite is above them);
+// phone – the invite does not fit, so start from the instruction line above it
+function scrollToNewInvite() {
+    if (window.innerWidth < 768) {
+        document.getElementById("toolIntro").scrollIntoView({ block: "start" });
+    } else {
         document.getElementById("toolChoiceButtons").scrollIntoView({ block: "end" });
-        document.querySelector(".choice-btn").focus({ preventScroll: true });
     }
 }
 
