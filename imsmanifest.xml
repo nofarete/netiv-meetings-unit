@@ -26,6 +26,7 @@
   <!-- Resources: every file in the package -->
   <resources>
     <resource identifier="resource1" type="webcontent" adlcp:scormType="sco" href="index.html">
+      <file href="README.md"/>
       <file href="assets/files/meeting-templates.docx"/>
       <file href="assets/fonts/assistant/OFL.txt"/>
       <file href="assets/fonts/assistant/assistant-hebrew-400-normal.woff2"/>
@@ -44,12 +45,13 @@
       <file href="assets/fonts/heebo/heebo-latin-700-normal.woff2"/>
       <file href="assets/fonts/heebo/heebo-latin-800-normal.woff2"/>
       <file href="assets/images/decisions-tasks.jpg"/>
+      <file href="assets/images/favicon.svg"/>
       <file href="assets/images/hero-meeting.jpg"/>
       <file href="assets/images/meeting-room.jpg"/>
       <file href="assets/images/prepare-agenda.jpg"/>
       <file href="assets/vendor/bootstrap/bootstrap.bundle.min.js"/>
       <file href="assets/vendor/bootstrap/bootstrap.rtl.min.css"/>
-      <file href="assets/vendor/pipwerks/SCORM_API_wrapper.js"/>
+      <file href="assets/vendor/pipwerks/scorm-api-wrapper.js"/>
       <file href="css/styles.css"/>
       <file href="index.html"/>
       <file href="js/app.js"/>
