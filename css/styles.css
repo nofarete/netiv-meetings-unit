@@ -2206,7 +2206,7 @@ input:focus-visible,
 }
 
 /* "Next invite" (step 1), "Next moment" and "To the summary" scroll here: just below the fixed header */
-#toolIntro,
+#inviteCard,
 #toolProgressText,
 #meetingProgressText,
 #summary-compare-title {

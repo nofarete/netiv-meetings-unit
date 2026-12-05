@@ -409,10 +409,10 @@ function loadCase(index, moveFocus) {
 
 // One smooth scroll to the new invite (chosen by Nofar after testing on a computer and a phone):
 // computer / tablet – stop with the channel buttons at the bottom of the screen (the invite is above them);
-// phone – the invite does not fit, so start from the instruction line above it
+// phone – the invite card ("זימון לישיבה" bar) at the top of the screen, the options below it
 function scrollToNewInvite() {
     if (window.innerWidth < 768) {
-        document.getElementById("toolIntro").scrollIntoView({ block: "start" });
+        document.getElementById("inviteCard").scrollIntoView({ block: "start" });
     } else {
         document.getElementById("toolChoiceButtons").scrollIntoView({ block: "end" });
     }
