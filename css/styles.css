@@ -2205,7 +2205,8 @@ input:focus-visible,
   line-height: 1.45;
 }
 
-/* "Next moment" and "To the summary" scroll here: just below the fixed header */
+/* "Next invite" (step 1), "Next moment" and "To the summary" scroll here: just below the fixed header */
+#toolProgressText,
 #meetingProgressText,
 #summary-compare-title {
   scroll-margin-top: calc(var(--header-height) + 1rem);
@@ -3201,4 +3202,10 @@ input:focus-visible,
 /* Live counter under the answer field */
 .text-counter {
   margin: 0.4rem 0 0;
+}
+
+/* Step 1 "next invite" scrolls the channel buttons to the bottom of the screen –
+   leave room above the floating checklist so it never covers them */
+#toolChoiceButtons {
+  scroll-margin-bottom: 6rem;
 }

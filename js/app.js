@@ -402,8 +402,10 @@ function loadCase(index, moveFocus) {
     resetCard();
 
     if (moveFocus) {
-        document.getElementById("inviteTitle").scrollIntoView({ block: "center" });
-        document.querySelector(".choice-btn").focus();
+        // One smooth scroll that stops with the channel buttons at the bottom of the screen
+        // (the new invite is above them); focus without a second jump
+        document.getElementById("toolChoiceButtons").scrollIntoView({ block: "end" });
+        document.querySelector(".choice-btn").focus({ preventScroll: true });
     }
 }
 
@@ -444,7 +446,9 @@ function chooseChannel(button) {
     if (channel !== practiceCase.correctChannel) {
         button.classList.add("is-tried");
         feedback.replaceChildren(buildWrongFeedback(channel, practiceCase));
-        feedback.focus(); // keyboard / screen-reader users hear the message first
+        // Focus stays on the buttons, so Tab reaches the other channels; the message is read by aria-live.
+        // The page scrolls just enough to show the explanation under the buttons.
+        feedback.scrollIntoView({ block: "nearest" });
         return;
     }
 
@@ -459,7 +463,9 @@ function chooseChannel(button) {
     const nextButton = document.getElementById("toolNext");
     nextButton.textContent = toolState.caseIndex < practiceCases.length - 1 ? "לזימון הבא" : "לסיכום"; // last invite leads to the summary
     nextButton.hidden = false;
-    nextButton.focus();
+    // The helper and the buttons were hidden above, so keep the result (card + why) in view instead of a jump
+    feedback.scrollIntoView({ block: "center" });
+    nextButton.focus({ preventScroll: true });
 }
 
 // Feedback box after a wrong choice: title, why it does not fit, what to look at, what to do
@@ -570,7 +576,8 @@ function showPracticeSummary() {
     markChecklistDone("meeting-or-email");
     const summary = document.getElementById("practiceSummary");
     summary.hidden = false;
-    summary.focus(); // screen readers read the summary
+    summary.scrollIntoView({ block: "center" });   // the summary in the middle of the screen, no sudden jump
+    summary.focus({ preventScroll: true });        // screen readers read the summary
 }
 
 // Progress dots (shared by both practices): done dots stay lime, the current one gets a ring
@@ -818,7 +825,7 @@ function chooseMeetingOption(button) {
         box.appendChild(createTextElement("p", "", option.feedback));
         box.appendChild(createTextElement("p", "feedback-action mb-0", meetingTexts.wrongAction));
         feedback.replaceChildren(box);
-        feedback.focus();
+        // Focus stays on the options, so Tab reaches the other answer; the message is read by aria-live
         return;
     }
 
