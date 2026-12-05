@@ -106,7 +106,7 @@
                     <p class="learner-greeting" id="learnerName" hidden></p>
                     <p class="eyebrow intro-eyebrow">יחידת למידה למנהלים · 10 דקות · משוב אישי בסוף</p>
                     <h1 id="intro-title" class="intro-title">מסכמים ישיבה<br>ומתקדמים <span class="accent">לביצוע</span></h1>
-                    <p class="intro-problem">שעה בחדר, הרבה רעיונות, ובסוף אף אחד לא בטוח מה הוחלט ומי אחראי. מוכר?</p>
+                    <p class="intro-problem">שעה בחדר, הרבה רעיונות, ובסוף לא ברור מה הוחלט ומי אחראי. מוכר?</p>
                     <a class="btn btn-lime btn-lg intro-cta" href="#meeting-or-email">
                         יוצאים לדרך
                         <!-- Arrow points left = forward in RTL (decorative) -->
@@ -160,7 +160,7 @@
                     <p class="channel-step">ערוץ 2</p>
                     <h4 class="channel-name">שיחה קצרה</h4>
                     <p class="channel-when"><strong>מתי:</strong> כשצריך להחליט או לתאם, אבל לא את כל הצוות.</p>
-                    <p class="channel-example"><span class="example-tag">למשל</span>צריך <strong>לאשר עם מנהל הרכש</strong> שינוי במועד ההזמנה.</p>
+                    <p class="channel-example"><span class="example-tag">למשל</span>צריך <strong>לאשר עם מחלקת הרכש</strong> שינוי במועד ההזמנה.</p>
                     <p class="channel-signal"><span class="signal-label">הסימן:</span> יש מה להחליט, אבל מעורבים רק שניים או שלושה אנשים.</p>
                 </li>
                 <li class="channel-card is-meeting">
@@ -297,7 +297,7 @@
             <!-- Image 2 (AI-generated with ChatGPT – see docs/image-prompts.md): wide frame, lime line under it -->
             <figure class="media-frame wide-media ratio ratio-21x9 mb-0 reveal">
                 <img src="assets/images/prepare-agenda.jpg" width="1200" height="900" loading="lazy"
-                     alt="מנהל כותב רשימה קצרה במחברת לפני ישיבה">
+                     alt="רשימה קצרה נכתבת במחברת לפני ישיבה">
             </figure>
 
             <!-- 2) Practice: "Fix the invite" – the draft invite answers none of the invitee's 4 questions.
@@ -309,7 +309,7 @@
                 <div class="tool-head">
                     <p class="eyebrow">עכשיו תורכם</p>
                     <h3 id="prep-tool-title" class="tool-title">תקנו את הזימון</h3>
-                    <p class="tool-intro">כשזימון מגיע, כל מוזמן שואל את עצמו ארבע שאלות. הזימון שלפניכם לא עונה על אף אחת מהן.<br><span class="instruction">לחצו על כל שאלה, וראו איך מתקנים את השורה.</span></p>
+                    <p class="tool-intro">כשזימון מגיע, כל מי שמקבל זימון שואל ארבע שאלות. הזימון שלפניכם לא עונה על אף אחת מהן.<br><span class="instruction">לחצו על כל שאלה, וראו איך מתקנים את השורה.</span></p>
                 </div>
 
                 <!-- Progress: "X of 4 fixed" + four dots (dots are decorative, the text is read) -->
@@ -343,7 +343,7 @@
                                     <p class="fix-label">1 · מטרה</p>
                                     <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>”נדבר על הרבעון הבא.”</p>
                                     <!-- The invitee's question: opens the fix of this row -->
-                                    <button type="button" class="invitee-q" id="prepQ1" aria-expanded="false" aria-controls="prepFix1"><span class="invitee-q-num" aria-hidden="true">1</span>למה אני בא?</button>
+                                    <button type="button" class="invitee-q" id="prepQ1" aria-expanded="false" aria-controls="prepFix1"><span class="invitee-q-num" aria-hidden="true">1</span>למה מזמינים אותי?</button>
                                     <div class="fix-after" id="prepFix1">
                                         <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">להחליט איך מחלקים את אנשי הצוות בין פרויקטי התפעול וההדרכה ברבעון הבא.</span></p>
                                         <p class="fix-why">מטרה שמנוסחת כהחלטה אומרת לכולם מה צריך לצאת מהישיבה.</p>
@@ -376,7 +376,7 @@
                                     <p class="fix-label">3 · משתתפים</p>
                                     <p class="fix-before"><span class="visually-hidden">לפני התיקון: </span>7 משתתפים: כל מי שעובד על הפרויקטים</p>
                                     <!-- The invitee's question: opens the fix of this row -->
-                                    <button type="button" class="invitee-q" id="prepQ3" aria-expanded="false" aria-controls="prepFix3"><span class="invitee-q-num" aria-hidden="true">3</span>אני באמת צריך להיות שם?</button>
+                                    <button type="button" class="invitee-q" id="prepQ3" aria-expanded="false" aria-controls="prepFix3"><span class="invitee-q-num" aria-hidden="true">3</span>הנוכחות שלי באמת נחוצה?</button>
                                     <div class="fix-after" id="prepFix3">
                                         <p class="mb-0"><span class="visually-hidden">אחרי התיקון: </span><span class="fix-summary">4 משתתפים: מנהלי שני הצוותים וראשי הצוותים, מי שמחליט, ומי שמכיר מקרוב את הפרויקטים ואת האנשים.</span></p>
                                         <p class="fix-why">בחדר יושבים רק מי שמחליט ומי שמכיר מקרוב את הפרויקטים ואת האנשים. שלושה אנשים קיבלו שעה בחזרה.</p>
@@ -402,14 +402,14 @@
 
                     <!-- After the 4th fix: the closing line + four tips to remember for the learner's own next invite (static list) -->
                     <div class="prep-own" id="prepOwn" hidden>
-                        <p class="invitee-answer">זימון טוב עונה מראש על ארבע השאלות של המוזמן.</p>
-                        <p class="prep-ready">המוזמן יודע למה הוא בא, כמה זמן זה ייקח, אם הוא צריך להיות שם ומה להכין.</p>
+                        <p class="invitee-answer">זימון טוב עונה מראש על ארבע השאלות של המוזמנים.</p>
+                        <p class="prep-ready">המוזמנים יודעים למה הם באים, כמה זמן זה ייקח, אם הם צריכים להיות שם ומה להכין.</p>
                         <h4 class="tool-choice-title" id="prepOwnTitle" tabindex="-1">ובפעם הבאה שתשלחו זימון: זכרו את הדברים הבאים</h4>
                         <ol class="prep-tips" aria-labelledby="prepOwnTitle">
                             <li><span class="prep-tip-name">מטרה</span>נסחו את המטרה כמשפט שמתחיל ב”להחליט”.</li>
                             <li><span class="prep-tip-name">נושאים וזמן</span>לכל נושא כתבו מה צריך לצאת ממנו, ושימו לו זמן.</li>
-                            <li><span class="prep-tip-name">משתתפים</span>על כל מוזמן שאלו: הוא מחליט, או רק צריך לדעת? מי שרק צריך לדעת יקבל סיכום.</li>
-                            <li><span class="prep-tip-name">שליחה והכנה</span>השתדלו לשלוח לפחות יומיים מראש, וכתבו מה כל משתתף צריך להכין.</li>
+                            <li><span class="prep-tip-name">משתתפים</span>על כל מי שמוזמן שאלו: מחליטים, או רק צריכים לדעת? מי שרק צריך לדעת יקבל סיכום.</li>
+                            <li><span class="prep-tip-name">שליחה והכנה</span>השתדלו לשלוח לפחות יומיים מראש, וכתבו מה המשתתפים צריכים להכין.</li>
                         </ol>
                     </div>
                 </div>
@@ -467,7 +467,7 @@
                 <div class="sim-stage">
                     <div class="sim-photo">
                         <img src="assets/images/meeting-room.jpg" width="1600" height="720" loading="lazy"
-                             alt="ישיבה בחדר ישיבות, בצלליות: המנהל, אתם, יושב בגבו אלינו בראש השולחן, ומשני צדי השולחן ארבעה משתתפים.">
+                             alt="ישיבה בחדר ישיבות, בצלליות: אתם, שמנהלים את הישיבה, יושבים בגבכם אלינו בראש השולחן, ומשני צדי השולחן ארבעה משתתפים.">
                         <!-- Speaker tags over the heads (phone only; same tag as in the bubble) -->
                         <span class="sim-mark at-omer" data-mark="omer" aria-hidden="true">ע</span>
                         <span class="sim-mark at-shiran" data-mark="shiran" aria-hidden="true">ש</span>
