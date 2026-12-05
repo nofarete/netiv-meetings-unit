@@ -940,7 +940,8 @@ const reflectionField = {
         { name: "מועד", stems: ["מועד"] }
     ],
     emptyText: "לא נכתבה תשובה לשאלה זו.",
-    thanksText: "תודה. ההנחיות שכתבתם נשמרות, ונחזור אליהן בייעוץ. בדקו: האם דנה, אורי ושירה יודעים בדיוק מה לעשות ועד מתי?"
+    thanksText: "תודה. בדקו: האם דנה, אורי ושירה יודעים בדיוק מה לעשות ועד מתי?",
+    notSavedText: "שימו לב: ההנחיות שכתבתם לא נשמרות, כי היחידה פתוחה מחוץ למערכת הלמידה."
 };
 
 // Visible text label for each state (feedback is never shown by color alone)
@@ -1246,6 +1247,11 @@ function showQuestionFeedback(results) {
     // Acknowledgement for the open text (only valid answers reach this point; not scored)
     const thanks = createTextElement("p", "feedback-thanks", reflectionField.thanksText);
     document.getElementById(reflectionField.questionId + "-feedback").appendChild(thanks);
+    // Outside the LMS (or in review mode) the answer is not saved – say so next to the answer
+    if (!isScormConnected || !canReport) {
+        const notSaved = createTextElement("p", "feedback-thanks", reflectionField.notSavedText);
+        document.getElementById(reflectionField.questionId + "-feedback").appendChild(notSaved);
+    }
 }
 
 // Layer 2: summary screen (personal paragraph, domain cards, consultation note)

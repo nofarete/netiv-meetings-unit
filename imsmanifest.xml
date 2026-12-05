@@ -28,7 +28,7 @@
     <resource identifier="resource1" type="webcontent" adlcp:scormType="sco" href="index.html">
       <file href="README.md"/>
       <file href="assets/files/meeting-templates.docx"/>
-      <file href="assets/fonts/assistant/OFL.txt"/>
+      <file href="assets/fonts/assistant/ofl.txt"/>
       <file href="assets/fonts/assistant/assistant-hebrew-400-normal.woff2"/>
       <file href="assets/fonts/assistant/assistant-hebrew-500-normal.woff2"/>
       <file href="assets/fonts/assistant/assistant-hebrew-700-normal.woff2"/>
@@ -37,7 +37,7 @@
       <file href="assets/fonts/assistant/assistant-latin-500-normal.woff2"/>
       <file href="assets/fonts/assistant/assistant-latin-700-normal.woff2"/>
       <file href="assets/fonts/assistant/assistant-latin-800-normal.woff2"/>
-      <file href="assets/fonts/heebo/OFL.txt"/>
+      <file href="assets/fonts/heebo/ofl.txt"/>
       <file href="assets/fonts/heebo/heebo-hebrew-400-normal.woff2"/>
       <file href="assets/fonts/heebo/heebo-hebrew-700-normal.woff2"/>
       <file href="assets/fonts/heebo/heebo-hebrew-800-normal.woff2"/>
