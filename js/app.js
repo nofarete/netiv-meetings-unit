@@ -402,8 +402,9 @@ function loadCase(index, moveFocus) {
     resetCard();
 
     if (moveFocus) {
+        // Focus first, then scroll: in Safari (iPhone) a focus call stops a smooth scroll that already started
+        document.querySelector(".choice-btn").focus({ preventScroll: true });
         scrollToNewInvite();
-        document.querySelector(".choice-btn").focus({ preventScroll: true }); // focus without a second jump
     }
 }
 
@@ -473,8 +474,8 @@ function chooseChannel(button) {
     nextButton.textContent = toolState.caseIndex < practiceCases.length - 1 ? "לזימון הבא" : "לסיכום"; // last invite leads to the summary
     nextButton.hidden = false;
     // The helper and the buttons were hidden above, so keep the result (card + why) in view instead of a jump
+    nextButton.focus({ preventScroll: true });   // focus first (Safari), then one smooth scroll
     feedback.scrollIntoView({ block: "center" });
-    nextButton.focus({ preventScroll: true });
 }
 
 // Feedback box after a wrong choice: title, why it does not fit, what to look at, what to do
@@ -585,8 +586,8 @@ function showPracticeSummary() {
     markChecklistDone("meeting-or-email");
     const summary = document.getElementById("practiceSummary");
     summary.hidden = false;
+    summary.focus({ preventScroll: true });        // screen readers read the summary (focus first – Safari)
     summary.scrollIntoView({ block: "center" });   // the summary in the middle of the screen, no sudden jump
-    summary.focus({ preventScroll: true });        // screen readers read the summary
 }
 
 // Progress dots (shared by both practices): done dots stay lime, the current one gets a ring
@@ -755,8 +756,8 @@ function initMeetingPractice() {
     // After the meeting: go to the summary
     document.getElementById("meetingToSummary").addEventListener("click", function () {
         const summaryTitle = document.getElementById("summary-compare-title");
+        summaryTitle.focus({ preventScroll: true });       // focus first (Safari stops a smooth scroll on focus)
         summaryTitle.scrollIntoView({ block: "start" });   // smooth scroll (CSS), stops below the header (scroll-margin)
-        summaryTitle.focus({ preventScroll: true });       // focus without a second, sudden jump
     });
 
     showMeetingStep(0, false); // first moment on page load (no focus or scroll)
@@ -792,8 +793,8 @@ function showMeetingStep(index, moveFocus) {
     // Keyboard / screen-reader users hear the new moment, then Tab reaches the options
     if (moveFocus) {
         // Scroll to the progress line, so the photo and the answers are on the screen together
+        moment.focus({ preventScroll: true });   // focus first (Safari), then one smooth scroll
         document.getElementById("meetingProgressText").scrollIntoView({ block: "start" });
-        moment.focus({ preventScroll: true });
     }
 }
 
@@ -888,11 +889,11 @@ function finishMeetingPractice() {
     document.getElementById("meetingFeedback").replaceChildren();
     document.getElementById("meetingNext").hidden = true;
     // Show the closing bubble on the photo (same scroll as every moment), then focus the button without jumping
-    document.getElementById("meetingProgressText").scrollIntoView({ block: "start" });
     markChecklistDone("decisions");
     const toSummary = document.getElementById("meetingToSummary");
     toSummary.hidden = false;
-    toSummary.focus({ preventScroll: true });
+    toSummary.focus({ preventScroll: true });   // focus first (Safari), then one smooth scroll
+    document.getElementById("meetingProgressText").scrollIntoView({ block: "start" });
 }
 
 // ---------- Assessment: configuration ----------
