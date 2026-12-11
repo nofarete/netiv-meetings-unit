@@ -347,15 +347,6 @@ input:focus-visible,
   color: var(--color-muted-on-light);
 }
 
-.display-title {
-  font-size: clamp(2.4rem, 5vw, 4rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
-  text-wrap: balance;
-}
-
 .section-title {
   font-size: clamp(1.75rem, 3.2vw, 2.25rem);
   font-weight: 800;
@@ -688,7 +679,7 @@ input:focus-visible,
 }
 
 /* Block labels: one visual language for the type of each block
-   is-example = "דוגמה" (outlined), is-tool = "קחו איתכם" (lime). Practice blocks use the "עכשיו תורכם" eyebrow. */
+   is-tool = "קחו איתכם" (lime). Practice blocks use the "עכשיו תורכם" eyebrow. */
 .block-label {
   display: inline-block;
   margin-bottom: 0.75rem;
@@ -697,10 +688,6 @@ input:focus-visible,
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-}
-
-.block-label.is-example {
-  border: 2px solid currentColor;
 }
 
 .block-label.is-tool {
@@ -1711,14 +1698,6 @@ input:focus-visible,
 }
 
 /* ---------- 7d. Prepare section: the invitee's questions + "fix the invite" practice ---------- */
-.muted-text {
-  color: var(--color-muted-on-dark);
-  max-width: var(--text-max);
-}
-
-.section-light .muted-text {
-  color: var(--color-muted-on-light);
-}
 
 /* ---- Step 2 opening (Claude Design H3): centered like step 1, image 2 wide under it ---- */
 /* Sub-titles that open a block inside a step */
@@ -1786,6 +1765,8 @@ input:focus-visible,
 .fix-row {
   position: relative;
   --row-out: 1.25rem;
+  padding-block: 0.85rem;
+  border-top: 2px solid var(--color-cream);
 }
 
 .prep-invite.is-active .fix-row::before {
@@ -1831,11 +1812,6 @@ input:focus-visible,
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-.fix-row {
-  padding-block: 0.85rem;
-  border-top: 2px solid var(--color-cream);
 }
 
 .fix-label {
@@ -2095,10 +2071,6 @@ input:focus-visible,
   animation-delay: 0.8s;
 }
 
-.sim-bubble.at-you {
-  animation-delay: 0s;
-}
-
 .sim-bubble::after {
   content: "";
   position: absolute;
@@ -2137,6 +2109,7 @@ input:focus-visible,
 }
 
 .sim-bubble.at-you {
+  animation-delay: 0s;
   left: 50%;
   top: 2%;
   transform: translateX(-50%);
@@ -2414,6 +2387,7 @@ input:focus-visible,
 }
 
 .question-card {
+  font-size: 1.15rem;
   margin: 0;
   padding: clamp(1.25rem, 3.5vw, 2rem);
   background-color: var(--color-dark-raised);
@@ -2441,10 +2415,6 @@ input:focus-visible,
 }
 
 /* Form text: a bit larger than the body, easier to read the cases and the options (the invite card keeps its size) */
-.question-card {
-  font-size: 1.15rem;
-}
-
 .question-card .q-invite {
   font-size: 1rem;
 }
