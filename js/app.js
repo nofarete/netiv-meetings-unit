@@ -1128,13 +1128,13 @@ function findConcepts(text) {
     });
 }
 
-// Live counter under the field: words + concepts found so far (spec: immediate guidance while typing)
+// Live counter under the field: words, concepts found so far and characters out of 255 (spec: immediate guidance while typing)
 function updateReflectionCounter() {
     const text = document.getElementById(reflectionField.id).value;
     const found = findConcepts(text);
     const concepts = found.length === 0 ? "עדיין אין" : found.join(", ");
     document.getElementById(reflectionField.id + "-counter").textContent =
-        countWords(text) + " מילים · מושגים: " + concepts + " · 255 תווים לכל היותר";
+        countWords(text) + " מילים · מושגים: " + concepts + " · " + text.length + " מתוך 255 תווים";
 }
 
 // Single place where answers are scored (ready for SCORM in stage 2)
