@@ -2178,11 +2178,12 @@ input:focus-visible,
   line-height: 1.45;
 }
 
-/* "Next invite" (step 1), "Next moment" and "To the summary" scroll here: just below the fixed header */
+/* "Next invite" (step 1), "Next moment", "To the summary" and the assessment summary scroll here: just below the fixed header */
 #inviteCard,
 #toolProgressText,
 #meetingProgressText,
-#summary-compare-title {
+#summary-compare-title,
+#summary-title {
   scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 

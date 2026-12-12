@@ -1289,7 +1289,10 @@ function showSummaryScreen(results) {
 
     const screen = document.getElementById("assessmentSummary");
     screen.hidden = false;
-    document.getElementById("summary-title").focus(); // take the user to the summary
+    // Take the user to the summary: focus first, then scroll (Safari stops a scroll when focus comes after it)
+    const summaryTitle = document.getElementById("summary-title");
+    summaryTitle.focus({ preventScroll: true });
+    summaryTitle.scrollIntoView({ block: "start" });
 }
 
 // Builds one domain feedback card: status, domain name and the matching feedback lines
