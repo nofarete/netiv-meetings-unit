@@ -408,7 +408,7 @@ function loadCase(index, moveFocus) {
     }
 }
 
-// One smooth scroll to the new invite (chosen by Nofar after testing on a computer and a phone):
+// One smooth scroll to the new invite (chosen after testing on a computer and a phone):
 // computer / tablet – stop with the channel buttons at the bottom of the screen (the invite is above them);
 // phone – the invite card ("זימון לישיבה" bar) at the top of the screen, the options below it
 function scrollToNewInvite() {
@@ -1517,7 +1517,7 @@ function reportScore(results) {
 }
 
 // Double-click guard: the submit button is locked for one second after a valid submission
-// (setTimeout – not taught in class; taken from the lesson 5 reference site, approved by Nofar)
+// (setTimeout – not taught in class; team decision, based on the lesson 5 reference site)
 function lockSubmitButton() {
     const button = document.getElementById("assessmentSubmit");
     button.disabled = true;

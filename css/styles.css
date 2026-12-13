@@ -756,7 +756,7 @@ input:focus-visible,
   color: var(--color-muted-on-dark);
 }
 
-/* ---- Step 1 (approved design, kept as is: E2a stairs + centered opening) ---- */
+/* ---- Step 1: stairs layout + centered opening ---- */
 /* Tighter padding – the big centered title carries the space */
 .channel-section {
   padding-top: clamp(1.5rem, 3vw, 2.25rem);
@@ -1504,8 +1504,8 @@ input:focus-visible,
   margin-bottom: 0.5rem;
 }
 
-/* ---------- 7c2. Step 1 practice as a deck of invites (Claude Design G1c) ---------- */
-/* Step 1 practice: centered head and progress (approved G1c deck, kept as is) */
+/* ---------- 7c2. Step 1 practice as a deck of invites ---------- */
+/* Step 1 practice: centered head and progress */
 .tool-centered .tool-head,
 .tool-centered .tool-intro {
   text-align: center;
@@ -1699,7 +1699,7 @@ input:focus-visible,
 
 /* ---------- 7d. Prepare section: the invitee's questions + "fix the invite" practice ---------- */
 
-/* ---- Step 2 opening (Claude Design H3): centered like step 1, image 2 wide under it ---- */
+/* ---- Step 2 opening: centered like step 1, image 2 wide under it ---- */
 /* Sub-titles that open a block inside a step */
 .section-sub {
   margin-top: 3rem;
