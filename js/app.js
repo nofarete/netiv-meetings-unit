@@ -174,7 +174,7 @@ function markChecklistDone(sectionId) {
 
 // ---------- Practice: "Just before sending" (classify three invites) ----------
 
-// The decision tree: two questions and three results (content: spec/content.md, section 2).
+// The decision tree: two questions and three results.
 // Used by "check your own invite"; the results also give the card label of each channel.
 const decisionTree = {
     start: "q1",
@@ -671,7 +671,7 @@ function finishPrepPractice() {
 
 // ---------- Practice: "Run the meeting" (step 3) ----------
 
-// The 4 moments, in the order of the move cards (content: spec/content.md, section 4).
+// The 4 moments, in the order of the move cards.
 // Each moment: two options of similar length – the wrong one is a mistake a good manager could really make.
 // The right option is not in a fixed place (2nd, 1st, 1st, 2nd). The participants' lines and the situation
 // live in the HTML (.moment); the move name and its signal are read from the move cards – not repeated here.
@@ -897,7 +897,7 @@ function finishMeetingPractice() {
 }
 
 // ---------- Assessment: configuration ----------
-// Answer keys and short feedback (spec/content.md section 5, spec/assessment.md section 4).
+// Answer keys and short feedback (spec/assessment.md, section 4).
 // States: "full" = all correct only, "partial" = some correct, no wrong, "wrong" = any wrong option.
 const assessmentQuestions = [
     {
