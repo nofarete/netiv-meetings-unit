@@ -13,7 +13,7 @@
 ## חיבור ל-LMS (SCORM 1.2)
 - ספריית העזר pipwerks (`assets/vendor/pipwerks/scorm-api-wrapper.js`) – ללא שינוי בתוכן; שם הקובץ הומר לאותיות קטנות לפי הנחיות הקורס.
 - שם הלומד: ”שלום ‹שם פרטי›”; בלי שם או מחוץ למערכת: ”שלום לכם”.
-- כל שאלה נשלחת כאינטראקציה נפרדת (`Q1_meeting_prep_changes`, `Q2_decision_in_dialogue`, `Q3_summary_missing_details`, `Q4_task_instructions`); שליחה חוזרת מתווספת לפי `cmi.interactions._count`.
+- כל שאלה נשלחת כאינטראקציה נפרדת (`Q1_meeting_prep_changes`, `Q2_decision_in_dialogue`, `Q3_summary_missing_details`, `Q4_task_instructions`); שליחה חוזרת עם שינוי מתווספת לפי `cmi.interactions._count`, ושליחה עם תשובות זהות לא נשלחת שוב (הלומד מקבל הודעה; בשאלה 4 הוספת רווחים בלבד לא נחשבת שינוי).
 - ציון 0–100 משאלות 1–3 (מלאה 1, חלקית ½, שגויה 0) וסטטוס `completed`. מצב צפייה (review) – הודעה, בלי שליחה.
 - המפרט המלא: `spec/scorm-spec.md` (בתיקיית התיעוד של הפרויקט).
 

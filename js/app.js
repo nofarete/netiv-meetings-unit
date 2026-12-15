@@ -1364,7 +1364,9 @@ const scormTexts = {
     standalone: "היחידה פתוחה מחוץ למערכת הלמידה, והתשובות לא יישמרו.",
     review: "מצב צפייה – התשובות לא יישמרו.",
     notSaved: "התשובות לא נשמרו, כי היחידה פתוחה מחוץ למערכת הלמידה.",
-    saveFailed: "השמירה במערכת הלמידה לא הצליחה. נסו לשלוח שוב."
+    saveFailed: "השמירה במערכת הלמידה לא הצליחה. נסו לשלוח שוב.",
+    saved: "התשובות נשמרו במערכת הלמידה.",
+    sameAnswers: "התשובות זהות לשליחה הקודמת, ולכן לא נשלחו שוב למערכת הלמידה."
 };
 
 // Score points per answer state (spec/scorm-spec.md, section 5): full = 1, partial = ½, wrong = 0
@@ -1446,6 +1448,20 @@ function scormGet(field) {
 
 // ---------- LMS – milestones 2–3: interactions, score, status, save ----------
 
+// The answers of the last submission that was saved in the LMS
+let lastReportedAnswers = "";
+
+// All 4 answers as one text, to compare one submission with the previous one.
+// Spaces in the open answer are ignored: only a change in the text itself counts as a new answer.
+function getAnswersSnapshot() {
+    const parts = [];
+    assessmentQuestions.forEach(function (question) {
+        parts.push(getSelectedValues(question.id).join(","));
+    });
+    parts.push(document.getElementById(reflectionField.id).value.replace(/\s/g, ""));
+    return parts.join("|");
+}
+
 // Runs after every valid submission (spec/scorm-spec.md, sections 4–7)
 function reportToLms(results) {
     const status = document.getElementById("lmsSaveStatus");
@@ -1462,6 +1478,14 @@ function reportToLms(results) {
         return;
     }
 
+    // Same answers as the last saved submission: tell the learner and do not report them again
+    const answers = getAnswersSnapshot();
+    if (answers === lastReportedAnswers) {
+        status.textContent = scormTexts.sameAnswers;
+        status.hidden = false;
+        return;
+    }
+
     const interactionsOk = reportInteractions(results);
     const scoreOk = reportScore(results);
     const saveOk = pipwerks.SCORM.save();
@@ -1469,7 +1493,13 @@ function reportToLms(results) {
     if (!interactionsOk || !scoreOk || !saveOk) {
         status.textContent = scormTexts.saveFailed;
         status.hidden = false;
+        return;
     }
+
+    // Saved: tell the learner, and remember these answers for the next submission
+    lastReportedAnswers = answers;
+    status.textContent = scormTexts.saved;
+    status.hidden = false;
 }
 
 // Sends the 4 answers of one valid submission as separate interactions; returns false if a write failed.
